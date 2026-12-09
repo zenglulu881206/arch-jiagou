@@ -5,13 +5,13 @@ description: >-
   再生成标准架构图套装（docs/架构图 01–09 Mermaid）、分层 AGENTS.md 约束（Agent Harness），
   并用「官方 init + 经验增量」生成可运行的项目脚手架（Vue 3 + Element Plus、GoFrame、Python 侧车、轻后端），
   配套 verify 验收与 check-harness 机器自检。适用：新项目定栈与目录、存量项目补齐 AGENTS 与架构图、换栈前选型。
-  点名使用：arch-jiagou、架构选型、选型访谈、生成 AGENTS、架构图套装、agent harness、项目脚手架、Web Push。
+  点名使用：arch-jiagou、架构选型、选型访谈、生成 AGENTS、架构图套装、agent harness、项目脚手架、Web Push、手机 PDF、钉钉企业应用。
 disable-model-invocation: true
 ---
 
 # arch-jiagou
 
-按场景做架构选型，输出**可执行的项目级 agent 约束**，并强制附带**标准架构图套装**。缺图 = 选型未完成。
+核心目标是**规范架构、规范选型、规范约束工程**：按场景定架构和技术栈，把项目规则写成可执行、可追溯、可验收的约束包，并附标准架构图。缺少任一核心产物 = 选型未完成。
 
 ## 身份与顾问立场（硬闸门）
 
@@ -41,7 +41,7 @@ disable-model-invocation: true
 
 1. **选型表**：13 轴每轴唯一选定 + 一句代价/否决（见 [axes.md](axes.md)）；同时输出 `SELECTION.json` 供脚手架脚本读取（字段见 [interview.md](interview.md) D 节）
 2. **标准架构图**：写入目标项目 `docs/架构图/`（见 [diagrams/README.md](diagrams/README.md)）
-3. **Agent Harness**：根 `AGENTS.md` + 按需 `agent/AGENTS-*.md` + 必备 `admin/AGENTS.md`（见 [templates/](templates/)）
+3. **完整约束工程**：根 `AGENTS.md` + 按需分层 `agent/AGENTS-*.md` + 必备 `admin/AGENTS.md` + `docs/约束登记表.md`；必须把选型/客户规范/仓库证据转成有触发条件、唯一入口、验证方式的项目约束（见 [constraint-engineering.md](constraint-engineering.md)）。仅复制通用模板不算完成。
 4. **项目特化入口（与架构 Agent 隔离）**：`docs/项目特化/README.md`（见 [project-specific.md](project-specific.md)）——只登记/索引，**禁止**把特化正文写入架构 AGENT
 5. **项目骨架与代码脚手架**：`init.py` 始终先生成统一根目录（`admin/`、`docs/`、`log/`、`scripts/`、`tests/`），再按选型运行已支持技术栈的官方 init + overlay；各栈由独立 adapter 定义。`verify.py` 验代码运行，`check-harness.py` 验目录与文档契约。详见 [scaffold/root.md](scaffold/root.md) 与对应栈说明。
 
@@ -50,7 +50,7 @@ disable-model-invocation: true
 
 1. **跑 skill**：遵守 [progressive-load.md](progressive-load.md) A 表；未触发勿整文件预读。
 2. **产物 harness**：根 `AGENTS.md` 必须以「0. 按需加载」表开头（文件|职责|何时读）；大说明书须注明 grep 后再读 §。
-3. 自检未含按需加载表 = 未完成。
+3. 自检未含按需加载表或约束登记表未覆盖所有约束域 = 未完成。
 
 禁止：只写散文不做定案；把业务 PRD 细则抄进通用 AGENT；在多处平行复制同一约束。
 
@@ -78,9 +78,11 @@ disable-model-invocation: true
 有独立前端：读 [frontend-engineering.md](frontend-engineering.md)（分页 / 异步竞态 / 队列 / 鉴权态 / 防抖防重 / 缓存）；有独立后端：读 [backend-engineering.md](backend-engineering.md)（并发锁 / 负载资源 / 性能 / 对抗审查）。
 选型表轴 1/2/6/9/10/11/12 写明升格范围。**清单均为举例，按场景扩展，禁止当成封闭枚举。**
 若要做手机系统通知 / 主屏幕推送：必读 [web-push-pwa.md](web-push-pwa.md)，前后端 AGENT 写入投递总线、订阅跟账号、深链同口径；事件目录与 openPath 落项目特化，禁止把业务事件码抄进通用 AGENT。
+若要做手机下载 PDF / 微信转发单据：必读 [mobile-print-pdf.md](mobile-print-pdf.md)（能力键 `mobile_print_pdf`），宽屏 print、窄屏 Headless PDF、CJK 字体与部署禁 snap 装浏览器写入前后端 AGENT 与部署说明。
+若要做钉钉工作台免登或工作通知：必读 [dingtalk-corp-app.md](dingtalk-corp-app.md)（能力键 `dingtalk_corp_app`），四键配置、userid 映射、投递失败不回滚写入系统设置/消息 PRD 与后端 AGENT；项目内另留一份实施 SOP，Secret 禁止进文档样例。
 若用户需要合同 PDF 岗位脱敏或仓储货位空间可视化：按 [capabilities.md](capabilities.md) 推荐候选方案，选用后写入选型表、对应架构边界和验收项；能力库中的 Demo 经验不等同生产能力，且不触发 `init.py` 生成代码。
 
-完成准则：13 轴无空格；前后矛盾已消解。
+同时在 `SELECTION.md` 与 `SELECTION.json` 的 `engineering` 中登记工程工具、skills（名称 + 触发条件 + 可用性）和研发工作流（路径 + 阶段 + 审查方式）；不得把「使用某技术/skill」当成完整选型。完成准则：13 轴无空格；工程工具、skill 与工作流已定案并映射到 AGENT/验收入口；前后矛盾已消解。
 
 ### 4. 锁定 archetype
 
@@ -101,23 +103,27 @@ disable-model-invocation: true
 
 ### 6. 生成 Harness
 
-按模板生成（占位符用选型事实替换）：
+先读 [constraint-engineering.md](constraint-engineering.md)，按模板生成并以项目事实补全（占位符用选型事实替换）：
 
 | 文件 | 何时生成 |
 |---|---|
 | `AGENTS.md` | 始终 |
-| `agent/AGENTS-继承准则.md` | **始终**（§2/§3/§4 全文，模板 `AGENTS.inherited.md`） |
-| `agent/AGENTS-前端.md` | 有独立前端 |
+| `agent/AGENTS-继承准则.md` | **始终**（§2/§3/§4 全文，含改既有能力/先后成果/未提交保护/排障/结晶，模板 `AGENTS.inherited.md`） |
+| `agent/AGENTS-前端.md` | 有前端界面（包括 light 单页；按技术栈使用对应前端模板）；须含**全局基底样式** |
 | `agent/AGENTS-后端.md` | 有独立后端 |
 | `agent/AGENTS-侧车.md` | 开了 Python 侧车（`backend.sidecar`） |
 | `agent/AGENTS-轻后端.md` | 轻后端原型（`light`） |
 | `agent/AGENTS-数据.md` | 有持久化库 |
 | `agent/AGENTS-测试.md` | 始终 |
-| `agent/AGENTS-研发流程.md` | 始终 |
+| `agent/AGENTS-研发流程.md` | 始终（含约束结晶完成审查勾项） |
+| `agent/AGENTS-流程.md` | 有跨模块长链 / 长进度条时**项目内全文**（模板 `AGENTS.flow.md`）；**禁止**根文件写「见 skill flow-family」 |
 | `admin/AGENTS.md` | **始终**；开发侧自留地根约束（目录可留空，但运行包必须排除） |
 | `docs/项目特化/README.md` | **始终**（可先空表）；与架构 AGENT 隔离 |
+| `docs/QA手册/README.md` | **始终**；踩坑复盘库（通用模式索引 + 项目追加） |
+| `docs/约束登记表.md` | **始终**；固定约束域逐项定为适用/暂缓/不适用，并登记唯一入口与验证方式 |
+| `admin/scripts/check-agreed-ui-defaults.py` | **始终**；已定案交互/样式基底闸；新定案同轮登记 |
 
-分层 AGENT 深度见 [scaffold.md](scaffold.md)：**前端/后端/测试/数据/研发流程**均须整份采用对应模板（目录或类别表 + 存放路径 + 禁令），禁止缩成摘要。前端另须含工程横切表（见 [frontend-engineering.md](frontend-engineering.md)），后端另须含工程横切表（见 [backend-engineering.md](backend-engineering.md)）。
+分层 AGENT 深度见 [scaffold.md](scaffold.md)：**前端/后端/测试/数据/研发流程**均须采用匹配原型的职责模板（目录或类别表 + 存放路径 + 禁令），禁止缩成摘要；随后必须用实际目录、API/函数/配置、触发条件和反例补成项目规则，不能把模板中的举例留作定案。轻后端的单页前端和测试职责分别使用 `templates/AGENTS.frontend-light.md`、`templates/AGENTS.test-light.md`，不得套用 Vue 或 ERP 测试假设；有独立前后端时再使用对应工程横切表（见 [frontend-engineering.md](frontend-engineering.md)、[backend-engineering.md](backend-engineering.md)）。
 
 根文件必须：**0. 按需加载表**（含 `agent/AGENTS-继承准则.md`）、**0.2 经验准则完整继承**、文档唯一入口、技术边界、顾问立场、指向分层 AGENT。继承准则须为 §2/§3/§4 **全文**（见 [global-agents.md](global-agents.md)、[templates/AGENTS.inherited.md](templates/AGENTS.inherited.md)），禁止摘要冒充。
 按需加载表必须含：分层 AGENT、架构图、双说明书、已有金样 PRD、测试/流程/admin；大文件写明 grep 再读。
@@ -150,6 +156,14 @@ disable-model-invocation: true
 - [ ] **架构图质量**：索引状态诚实；未把 `测试骨架`/`骨架` 写成「全部通过」；生产开发须持续推到 `与现状一致`
 - [ ] 根 AGENTS 链到架构图索引；活文档规则已登记（见 living-docs）
 - [ ] **完整继承**：已生成 `agent/AGENTS-继承准则.md`（§2/§3/§4 全文）；根按需加载已登记；非摘要
+- [ ] 约束工程通过：登记表 14 域全覆盖（含技术栈/工具与 Agent/技能/工作流）；每域有适用结论、唯一入口和验证方式；并按 constraint-engineering.md 逐域对照选型、真实路径、职责规则和可复现验证；无待定/占位/无证据硬规则
+- [ ] **项目内自洽**：根/分层 AGENT 无「见 skill xxx」外挂关键硬约束；流程专册（若适用）已落 `agent/AGENTS-流程.md`
+- [ ] **成熟度 ≥ L3**：按 [constraint-baseline.md](constraint-baseline.md) 反证；用户举例≠全集
+- [ ] **行为铁律**：改既有能力/先后成果+已交付清单/未提交保护/排障/结晶/手术刀；根摘要已点名
+- [ ] **测试硬闸**：唯一口径、开跑权、主题、断点、预填、真实进页、整包编译、测完即清已写入测试 AGENT（非一句摘要）
+- [ ] **样式基底**：前端 AGENT 有全局基底节；`styles` 含 margin 重置与 scrollbar-gutter；`check-agreed-ui-defaults` 可跑
+- [ ] **QA 手册**已建；未把业务模块词表塞进通用 AGENT
+- [ ] `check-harness.py` 语义锚点通过（测试/流程/后端/E2E theme）
 - [ ] 无平行副本（同一约束只一处）
 - [ ] admin / 运行时边界与容器图、部署图一致
 - [ ] 分层路径与后端/前端图一致
@@ -189,6 +203,8 @@ disable-model-invocation: true
 - 数据保护与落表：[data-protection.md](data-protection.md) 〔A〕
 - 加解密授权：[crypto-license.md](crypto-license.md) 〔A〕
 - 主屏幕 Web Push（苹果/PWA）：[web-push-pwa.md](web-push-pwa.md) 〔A〕
+- 手机端 PDF 下载（Chrome Headless）：[mobile-print-pdf.md](mobile-print-pdf.md) 〔A〕
+- 钉钉企业内部应用（免登/工作通知）：[dingtalk-corp-app.md](dingtalk-corp-app.md) 〔A〕
 - 样式与 UI：[frontend-ui.md](frontend-ui.md) 〔A〕
 - 前端工程横切：[frontend-engineering.md](frontend-engineering.md) 〔A〕
 - 后端工程横切：[backend-engineering.md](backend-engineering.md) 〔A〕
@@ -200,8 +216,13 @@ disable-model-invocation: true
 ### B · Agent Harness 工程（Agent 对话执行视角）
 
 - 分层 AGENT 深度门槛：[scaffold.md](scaffold.md) 〔B〕
+- 项目约束工程方法：[constraint-engineering.md](constraint-engineering.md) 〔B〕
+- 约束成熟度基线（反证审查全集）：[constraint-baseline.md](constraint-baseline.md) 〔B〕
+- 约束结晶协议：[constraint-crystallization.md](constraint-crystallization.md) 〔B〕
+- 通用踩坑经验（禁业务词表）：[pitfalls.md](pitfalls.md) 〔B〕
+- 测试验收硬闸：[test-acceptance.md](test-acceptance.md) 〔B〕
 - 项目根骨架与代码脚手架（统一目录 + 按栈官方 init + 增量）：[scaffold/root.md](scaffold/root.md)、[scaffold/vue3.md](scaffold/vue3.md)、[scaffold/goframe.md](scaffold/goframe.md)、[scaffold/python-sidecar.md](scaffold/python-sidecar.md)、[scaffold/light-python.md](scaffold/light-python.md)、`scaffold/init.py`、`scaffold/verify.py` 〔A/B〕
-- 机器自检：`scaffold/check-harness.py` 〔B〕
+- 机器自检：`scaffold/check-harness.py`（含项目内自洽、行为铁律锚点） 〔B〕
 - 选型访谈题库：[interview.md](interview.md) 〔A〕
 - 按需加载：[progressive-load.md](progressive-load.md) 〔B〕
 - 全局 AGENTS 结合：[global-agents.md](global-agents.md) 〔B〕

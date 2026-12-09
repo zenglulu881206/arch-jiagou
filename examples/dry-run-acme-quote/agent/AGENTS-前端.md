@@ -1,13 +1,13 @@
 # 通用前端规则
 
-> **硬门槛**：① 脚手架目录树 + 职责/存放路径表；② **全站 UI 统一表**；③ **PC / 手机（H5）策略表**。缺任一块视为未完成。  
-> UI 细则专册：[frontend-ui.md](skill:arch-jiagou/frontend-ui.md)（举例非穷举）。项目特化不写本文件。
+> **硬门槛**：① 脚手架目录树 + 职责/存放路径表；② **全局基底样式**；③ **全站 UI 统一表**；④ **PC / 手机（H5）策略表**。缺任一块视为未完成。  
+> 项目特化（品牌色等）不写本文件。
 
 ## 技术边界
 
 - 栈：`Vue 3 + TypeScript + Element Plus 2.14 + Vite（create-vue 3.24.0）`（默认 Vue 3 + TypeScript + Element Plus + Vite）
 - 应用根：`vue/`（默认 `vue/`）
-- 写/改前核对真实脚手架；复用优先；基础控件优先 Element Plus
+- 写/改前核对真实脚手架；**高复用、低冗余**：先检索公共组件/composables/全局样式再写；基础控件优先 Element Plus；禁止同构另造第二套壳或私算业务数字
 - 界面面向操作者；业务数字只展示后端源头结果
 - 架构图：`docs/架构图/04-frontend-shell.md`
 
@@ -56,6 +56,20 @@ vue//
 
 新功能：`views/<模块>/<功能>/index.vue` + `api/<模块>/` + `model/` + 路由；全站观感只改 `styles/` / `layouts/` / `components/common/`。
 
+## 全局基底样式（硬）
+
+| 项 | 本项目约定 |
+|---|---|
+| 文档根重置 | `html, body, #app { margin: 0; height: 100%; }`（见 `vue/src/styles/index.css`） |
+| 盒模型 | `box-sizing: border-box` 全站 |
+| 滚动条占位 | `html { scrollbar-gutter: stable; }` |
+| 主滚动 | 壳内滚主内容，不靠 body 滚业务 |
+| 设计令牌 | 只认 `vue/src/styles/tokens.css`；禁页内写死另一套主色 |
+| 样式入口 | `main` 只引入 `styles/index`；窄屏单文件放最后 |
+| 已定案闸 | `admin/scripts/check-agreed-ui-defaults.py`；改默认可观察行为须先同意并登记 |
+
+禁止：业务页覆盖 `body` margin「调布局」；各页平行全局 css；无登记就改已定案默认交互。
+
 ## 全站 UI 统一（举例，按项目扩展）
 
 生成时填写本项目**唯一入口文件/组件**（下表「落点」列）。
@@ -69,12 +83,33 @@ vue//
 | 消息 / 加载 | Toast、全屏加载 | `vue/src/api/request.ts`（ElMessage 统一报错） |
 | 表格 | 字号、表头、对齐、排序列宽 | `el-table`；公共表格皮首次出现时建 `styles/table.css` |
 | 筛选栏 | 间距与控件高度 | 首个筛选栏时建 `components/common/FilterBar.vue` |
-| 弹窗 / 抽屉 | 三类壳、宽度档位、遮罩关 | 首个弹窗时建 `styles/dialog.css`（新建编辑 / 查看 / 选择三类） |
+| 弹窗 / 抽屉 | 三类壳、宽度档位、遮罩关；**只认公共组件** | 首个弹窗时建 `styles/dialog.css`；壳组件进 `components/common/` |
+| 公共组件目录 | 全站壳/按钮/选择器等 | `vue/src/components/common/` |
 | 单据表单 | 信息卡、产品行、进度条 | 首张单据（报价单）时建 `styles/doc-form.css` |
 | 列表外壳 | 铺满、表体滚、底栏钉底 | `vue/src/components/common/PageCard.vue` |
 | （其它） | 页签/KPI/上传/树… | 先检索 styles 再扩展本表 |
 
-禁止：为图省事在单页 scoped 复制一套平行 class。
+禁止：为图省事在单页 scoped 复制一套平行 class；禁止业务页私造第二套弹窗/抽屉皮。
+
+## 高复用 · 统一样式 · 同源只读（硬）
+
+1. **尽可能复用组件**：写页面前检索 `components/common/`、业务复用组件、composables；能复用则复用，禁止页内一次性平行实现。  
+2. **统一样式规范**：令牌 + 样式唯一入口；改观感只改登记文件；禁业务页写死第二套主色/间距或 scoped 平行皮。  
+3. **同源只认唯一源**：可发/余量/进度态等只读后端现算或登记源头；禁止前端私算第二真相。  
+4. request / 分页 / 防抖等只认本文件「工程横切」表中的唯一入口。
+
+## 弹窗三类与公共组件复用（硬）
+
+| 类 | 何时 | 壳约定 | 金样（本项目） |
+|---|---|---|---|
+| A 新建/编辑 | 非单据或简单表单 | `styles/dialog.css` + common 弹窗壳 | 首个非单据弹窗页 |
+| B 业务单据 | 有表头+明细的单据新建/编辑/查看 | 右侧抽屉 + `doc-form.css` | 报价单（本 dry-run 首域） |
+| C 选择及其它 | 选档案/选单/确认原因等 | 居中选择窗 | 首个选择器组件 |
+
+1. 写/改打开壳前必须归入 A/B/C；未归类禁止开写。  
+2. **写前检索** `components/common/` 与金样页；能复用则复用；禁止页内一次性壳。  
+3. 样式只改全局登记 css；禁止 scoped 平行皮。  
+4. **跨域同构**：第二域复刻第一域金样壳与交互哲学，只换业务字段。
 
 ## PC / 手机端（举例，按项目扩展）
 
@@ -88,7 +123,7 @@ vue//
 
 双端验收：主列表 + 开抽屉在 PC 与窄屏各走一遍（见测试 AGENT「样式统一」）。
 
-## 工程横切（举例，按项目扩展；细则见 frontend-engineering.md）
+## 工程横切（举例，按项目扩展）
 
 | 类别 | 本项目唯一入口 / 口径 | 落点 |
 |---|---|---|

@@ -8,8 +8,8 @@
 1. **先问分岔题，后问细节题**：按 A → N 顺序。A–I 节会改原型或技术栈，必须先定；J–N 在原型定了之后再问。
 2. **预填默认值**：先按第 2 节的联动规则推出默认值，整张表预填好，只问「何时必问」命中的题，每轮 ≤5 题。用户说「按默认」就全部取默认。
 3. **一题一判定**：每题的答案都要落到「影响」列写的产物上：选型表某轴、`SELECTION.json` 某键、某份 AGENT、某幅图。答案不影响任何产物的题，删掉不问。
-4. **双写**：答案同时写进 `SELECTION.md`（13 轴：选定 / 否决 / 代价）和 `SELECTION.json`（第 3 节字段）。
-5. **惯例不问**：与金样同构的决策（闸门、回写、幂等下推、弹窗三类等）不进访谈，直接按默认定案。
+4. **双写**：答案同时写进 `SELECTION.md`（13 轴：选定 / 否决 / 代价，以及工程工具、skills、工作流）和 `SELECTION.json`（第 3 节字段）。
+5. **惯例不问**：与金样同构的决策（闸门、回写、幂等下推、弹窗三类、公共组件复用、跨域按金样复刻、函数复用与同源唯一源等）不进访谈，直接按默认定案。
 
 ## 1. 题库
 
@@ -120,9 +120,9 @@
 
 | # | 题 | 选项 / 默认 | 何时必问 | 判定与影响 | 键 |
 |---|---|---|---|---|---|
-| K1 | 怎么登录：账号密码、钉钉 / 企业微信、单点登录？ | 账号密码 + JWT | 客户有统一身份系统时 | 样板 ERP 接了钉钉登录；轻后端在 URL 不公开时可以先不做登录（单人办公项目），但暴露到公网前必须补 | `auth.login` |
+| K1 | 怎么登录：账号密码、钉钉 / 企业微信、单点登录？ | 账号密码 + JWT | 客户有统一身份系统时 | 样板 ERP 接了钉钉登录；选钉钉时读 dingtalk-corp-app.md 并问 N4；轻后端在 URL 不公开时可以先不做登录（单人办公项目），但暴露到公网前必须补 | `auth.login` |
 | K2 | 要给第三方系统开放接口吗？ | 否 | 有对接方时 | AppId + HMAC 签名 + 按 scope 限定路径（授权签发后台、Win7 内网项目）；行业有标准数据协议时优先用标准，不另起私有模型（AI 审核项目、AI 问答项目） | `integration.third_party` |
-| K3 | 要推送消息吗？推到哪里：站内、手机通知栏、邮件、钉钉？ | 站内消息 | 有待办、到期提醒时 | 手机通知栏见 E2；到期提醒可以用定时任务发邮件（授权签发后台用 gcron） | `integration.push` |
+| K3 | 要推送消息吗？推到哪里：站内、手机通知栏、邮件、钉钉？ | 站内消息 | 有待办、到期提醒时 | 手机通知栏见 E2 / web-push-pwa.md；钉钉工作通知见 N4 / dingtalk-corp-app.md；到期提醒可以用定时任务发邮件（授权签发后台用 gcron） | `integration.push` |
 | K4 | 文件和附件存在哪：本地磁盘还是对象存储？单个文件最大多大？ | 本地磁盘 | 附件多或要长期留档时 | nginx 的 `client_max_body_size` 要和后端上限一致（单人办公项目都是 100MB） | `storage.files` |
 | K5 | 要打印、Excel 导入导出、定时任务吗？ | 导入导出要 | 始终 | 导入模板对齐客户现有表格；打印凭证要不要归档 | `features.io` |
 
@@ -155,6 +155,8 @@
 |---|---|---|---|---|
 | N1 | 合同 PDF 是否需要原件与按岗位授权的脱敏件？遮盖结果是否必须不可还原？ | 不需要 | 涉及合同、报价或对外提供 PDF 时 | `capabilities.contract_pdf_redaction`；服务端鉴权边界、文件存储和脱敏验收；详见能力库 |
 | N2 | 仓储是否需要按货架/货位可视化占用并从图形定位？是否要求真实三维仿真？ | 不需要；若只需查找优先列表/平面图 | 涉及仓库空间定位、货位操作时 | `capabilities.warehouse_2_5d`；按规模选择列表、SVG 2.5D 或另行评估 WebGL/Three.js |
+| N3 | 手机是否必须下载/转发 PDF（含微信）？服务器能否预装 Chrome 与中文字体？ | 不需要；若只要 PC 打印则不上服务端 PDF | E1 含手机且有单据打印/下载时 | `capabilities.mobile_print_pdf`；专册 mobile-print-pdf.md；部署禁 snap 装浏览器 |
+| N4 | 是否要钉钉工作台免登？是否要钉钉工作通知？收件人是否与站内消息同一套事件？ | 不需要 | K1 含钉钉，或 K3 含钉钉推送时 | `capabilities.dingtalk_corp_app`；专册 dingtalk-corp-app.md；四键 + userid 映射；项目 SOP |
 
 ## 2. 联动规则（先推默认值，再决定问哪些题）
 
@@ -201,7 +203,12 @@
   "clients": { "pc": true, "mobile": "h5", "device": [], "browser_min": "chrome-109" },
   "license": { "enabled": true, "bind": "machine", "expire": true, "modules": false, "issuer": "admin" },
   "ai": { "enabled": false, "mode": "none", "data_egress": "aggregate-only", "rag": false, "stream": "sse" },
-  "capabilities": { "contract_pdf_redaction": false, "warehouse_2_5d": false },
+  "capabilities": {
+    "contract_pdf_redaction": false,
+    "warehouse_2_5d": false,
+    "mobile_print_pdf": false,
+    "dingtalk_corp_app": false
+  },
   "admin_zone": true,
   "frontend": {
     "dir": "vue", "port": 5173, "create_vue": "3.24.0",
@@ -212,11 +219,23 @@
     "sidecar": false, "keep_docker": false, "keep_kustomize": false
   },
   "light": null,
-  "database": { "engine": "pgsql", "name": "acme_quote", "user": "acme_quote" }
+  "database": { "engine": "pgsql", "name": "acme_quote", "user": "acme_quote" },
+  "engineering": {
+    "tools": ["create-vue 3.24.0", "Go 1.25 + GoFrame v2.10.5", "PostgreSQL 15", "Playwright + Chrome"],
+    "skills": {
+      "required": [{"name": "arch-jiagou", "trigger": "架构、选型或约束工程变更"}],
+      "conditional": [{"name": "code-editing", "trigger": "实际修改代码时", "availability": "按执行环境确认"}, {"name": "arch-jiagou/test-acceptance.md", "trigger": "制定或执行验收时", "availability": "技能内置专册"}]
+    },
+    "agent_workflow": {
+      "path": "按风险选择单 Agent 或完整多 Agent",
+      "stages": ["澄清", "只读调研", "任务书/PRD", "实现", "真实验收", "独立审查"],
+      "review": "遵循继承准则的模型差异要求；不满足时明确降级"
+    }
+  }
 }
 ```
 
-★ init.py 读取的键：`frontend.*`、`backend.*`、`database.engine/name/user`、`deploy.os/os_version`（Win7 校验）。`capabilities.*` 当前只用于选型文档、架构图和验收约束，不触发代码生成。旧字段 `admin_zone` 被忽略；所有项目统一生成 `admin/`，E2E 入口固定为 `admin/scripts/e2e_launch.py`。
+★ init.py 读取的键：`frontend.*`、`backend.*`、`database.engine/name/user`、`deploy.os/os_version`（Win7 校验）。`capabilities.*`、`engineering.*` 用于选型记录和验收约束，不触发代码生成。skills 记录名称、适用触发条件与可用性；工作流记录路径、阶段和审查方式，不得只列工具名。旧字段 `admin_zone` 被忽略；所有项目统一生成 `admin/`，E2E 入口固定为 `admin/scripts/e2e_launch.py`。
 
 - 后端托管前端（单 exe 交付，无 nginx）：`"deploy": { …, "shape": "single-binary" }`。
 - 浏览器下限：`"clients": { …, "browser_min": "chrome-109" }` 会写进前端 `build.target`。

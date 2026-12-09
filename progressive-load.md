@@ -19,7 +19,9 @@
 | `templates/AGENTS.sidecar.md` / `templates/AGENTS.light.md` | 生成侧车 / 轻后端 AGENT 时整份采用 |
 | `scaffold/overlay/**` | 只在改增量文件时读；生成时由 init.py 拷贝，不必预读 |
 | `axes.md` | 填选型表 |
-| `capabilities.md` | 访谈 N 节或项目需要合同 PDF 脱敏 / 仓储 2.5D 能力时；只读被选能力对应段落 |
+| `capabilities.md` | 访谈 N 节或项目需要合同 PDF 脱敏 / 仓储 2.5D / 手机 PDF / 钉钉企业应用时；只读被选能力对应段落 |
+| `mobile-print-pdf.md` | 手机下载 PDF / Chrome Headless / 中文方框 / 部署禁 snap 装浏览器时 |
+| `dingtalk-corp-app.md` | 钉钉免登 / 工作通知 / 四键配置 / 跨项目移植时 |
 | `crypto-license.md` | 轴 11 或出图 07 |
 | `flow-family.md` | ERP/多单据链；写流程摘要进 harness |
 | `module-gold.md` | 第二域/数据范围/金样入口 |
@@ -29,15 +31,21 @@
 | `extensions.md` | 根 AGENTS 演进索引行 |
 | `project-specific.md` | 生成/检查项目特化隔离时 |
 | `scaffold.md` | 写/审任一分层 AGENT 深度时 |
+| `constraint-engineering.md` | 生成/逆向补齐 Harness、约束登记表或审查约束是否可执行时 |
+| `constraint-crystallization.md` | 写结晶协议进研发流程、升格踩坑为硬约束或 checker 时 |
+| `constraint-baseline.md` | 反证审查 harness 成熟度、宣称 L3/L4、全盘补强自检时 |
+| `pitfalls.md` | 写入 QA 手册开局索引、强化样式/行为少走弯路条款时；**禁止**把业务模块词表抄进通用 AGENT |
+| `templates/AGENTS.flow.md` | 有长链时生成项目内 `agent/AGENTS-流程.md` |
+| `templates/QA手册.README.md` | 写入 `docs/QA手册/README.md` 时 |
 | `frontend-ui.md` | 写前端 UI/PC/手机节时 |
 | `frontend-engineering.md` | 写/审前端分页、异步竞态、队列、鉴权态、防抖防重、状态缓存节时 |
 | `backend-engineering.md` | 写/审后端并发与锁、负载资源、性能高效、对抗审查与安全韧性节时 |
-| `web-push-pwa.md` | 主屏幕 Web Push / 苹果通知 / 推送深链选型或写入前后端 AGENT 时 |
+| `web-push-pwa.md` | 主屏幕 Web Push / 苹果通知 / 推送深链选型或写入前后端 AGENT 时；与钉钉通知通道并列时对照读 |
 | `templates/项目特化.README.md` | 写入 `docs/项目特化/README.md` 时 |
 | `diagrams/README.md` | 出图步骤开始时 |
 | `living-docs.md` | 写完成审查/宣称文档完成时；改表/改链/改壳后 |
 | `架构设计到AI落地-讲解.html` | 查阅 skill 总览（人读；仅作者本地有，不随仓库发布） |
-| `surgical-reuse.md` | 轴8 复用与手术刀 |
+| `surgical-reuse.md` | 轴8：高复用低冗余、前后端复用、同源唯一源、手术刀 |
 | `audience.md` | 轴5 对象约束 |
 | `research-survey.md` | 轴4 / 旧系统或字段调研 |
 | `diagrams/0N-*.md` | 只读正在填的那一幅模板 |

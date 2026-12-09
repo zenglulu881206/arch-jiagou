@@ -7,7 +7,7 @@
 |---|---|
 | 选型表 | [SELECTION.md](SELECTION.md) + [SELECTION.json](SELECTION.json) |
 | 架构图 | [docs/架构图/README.md](docs/架构图/README.md) |
-| Harness | [AGENTS.md](AGENTS.md) + `agent/` + `admin/` + [docs/项目特化/README.md](docs/项目特化/README.md) |
+| Harness 与约束工程 | [AGENTS.md](AGENTS.md) + `agent/` + `admin/` + [约束登记表](docs/约束登记表.md) + [项目特化入口](docs/项目特化/README.md) |
 | 自检 | [CHECKLIST.md](CHECKLIST.md) |
 
 ## 复现（在沙箱目录）

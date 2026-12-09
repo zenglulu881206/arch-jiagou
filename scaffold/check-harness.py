@@ -29,7 +29,6 @@ OVERLAY = SKILL / "scaffold" / "overlay"
 
 LAYER_AGENTS = {
     # 继承准则用 check_root 做全文锚点检查（含 {{USER_ADDRESS}} 替换后标题会变，不走进分层标题全等）
-    "agent/AGENTS-前端.md": "AGENTS.frontend.md",
     "agent/AGENTS-后端.md": "AGENTS.backend.md",
     "agent/AGENTS-数据.md": "AGENTS.data.md",
     "agent/AGENTS-测试.md": "AGENTS.test.md",
@@ -43,6 +42,12 @@ DIAGRAMS = [
     "07-license-crypto.md", "08-deploy.md", "09-business-flow.md",
 ]
 STATUSES = ("测试骨架", "骨架", "与现状一致", "过期", "N/A")
+CONSTRAINT_DOMAINS = (
+    "项目范围与协作", "技术栈与工程工具", "Agent、技能与研发工作流",
+    "架构与目录", "数据与命名", "API 与集成",
+    "业务流程与权限", "前端", "后端", "测试与验收", "部署与运维",
+    "安全与隐私", "文档与变更跟踪", "开发自留地",
+)
 MERMAID_TYPES = (
     "flowchart", "graph", "sequenceDiagram", "classDiagram", "stateDiagram",
     "erDiagram", "journey", "gantt", "pie", "C4", "mindmap", "timeline",
@@ -72,7 +77,8 @@ def headings(text: str):
 
 def harness_docs(root: Path):
     """本脚本负责检查的文档集合：AGENT、架构图、项目特化、选型表。"""
-    docs = [root / "AGENTS.md", root / "SELECTION.md", root / "admin/AGENTS.md"]
+    docs = [root / "AGENTS.md", root / "SELECTION.md", root / "admin/AGENTS.md",
+            root / "docs/约束登记表.md"]
     docs += sorted((root / "agent").glob("*.md"))
     docs += sorted((root / "docs/架构图").glob("*.md"))
     docs += sorted((root / "docs/项目特化").glob("*.md"))
@@ -81,10 +87,15 @@ def harness_docs(root: Path):
 
 def check_required(root: Path, sel: dict):
     required = ["AGENTS.md", "SELECTION.md", "docs/项目特化/README.md", "docs/架构图/README.md",
+                "docs/约束登记表.md", "docs/QA手册/README.md",
                 "admin/scripts/e2e_launch.py",
+                "admin/scripts/check-agreed-ui-defaults.py",
                 "agent/AGENTS-继承准则.md", "admin/AGENTS.md",
                 "agent/AGENTS-数据.md", "agent/AGENTS-测试.md", "agent/AGENTS-研发流程.md"]
-    if sel.get("frontend"):
+    # 有跨模块长链选型时须项目内流程全文；无则登记表标不适用即可（不强制缺文件）
+    if (sel.get("axes") or {}).get("flow_family") or sel.get("flow_family"):
+        required.append("agent/AGENTS-流程.md")
+    if sel.get("frontend") or sel.get("light"):
         required.append("agent/AGENTS-前端.md")
     if sel.get("backend"):
         required.append("agent/AGENTS-后端.md")
@@ -103,7 +114,8 @@ def check_required(root: Path, sel: dict):
             fail(f"[必备文件] 缺 {rel}")
     directories = [
         "admin/scripts", "admin/release", "docs/架构图", "docs/PRD及测试用例",
-        "docs/项目特化", "docs/旧低代码系统调研记录", "agent", "log", "scripts", "tests",
+        "docs/项目特化", "docs/旧低代码系统调研记录", "docs/QA手册",
+        "agent", "log", "scripts", "tests",
     ]
     for rel in directories:
         if not (root / rel).is_dir():
@@ -135,6 +147,13 @@ def check_root(root: Path):
             ("全局行为准则", "§3 行为铁律"),
             ("通用编码准则", "§4 编码准则"),
             ("小闭环", "§3.15 小闭环"),
+            ("改既有能力", "§3.16 改既有能力先同意"),
+            ("先后成果保全", "§3.17 先后成果保全"),
+            ("未提交工作区保护", "§3.18 未提交工作区保护"),
+            ("排障先本地", "§3.19 排障先本地测通"),
+            ("约束结晶", "§3.20 约束结晶"),
+            ("删除代码", "§3.21 删除代码谨慎"),
+            ("举例", "§3.22 举例≠全集"),
             ("外科手术式改动", "§4.3 手术刀"),
         ]:
             if needle not in it:
@@ -143,17 +162,187 @@ def check_root(root: Path):
         fail("[根 AGENTS] 按需加载/正文未登记 agent/AGENTS-继承准则.md")
     if "0.2" not in text and "完整继承" not in text:
         fail("[根 AGENTS] 缺 §0.2 经验准则完整继承说明")
+    if "docs/约束登记表.md" not in text:
+        fail("[根 AGENTS] 未登记 docs/约束登记表.md")
+    if "docs/QA手册" not in text and "QA手册" not in text:
+        fail("[根 AGENTS] 未登记 docs/QA手册")
+    for needle, label in [
+        ("改既有能力", "改既有能力先同意"),
+        ("先后成果", "先后成果保全"),
+        ("check-agreed-ui-defaults", "已定案 UI 闸"),
+    ]:
+        if needle not in text:
+            fail(f"[根 AGENTS] 硬约束摘要缺少「{label}」")
 
 
-def check_layer_depth(root: Path):
-    for rel, template in LAYER_AGENTS.items():
+def check_project_self_contained(root: Path):
+    """关键硬约束须落在仓库内；禁止根/分层 AGENT 把规则外挂为「见 skill xxx」。"""
+    paths = [root / "AGENTS.md"] + sorted((root / "agent").glob("AGENTS-*.md"))
+    # 只拦「把规则正文外挂 skill」；允许「脚手架来源见 skill scaffold/*.md」这类溯源句
+    bad = re.compile(
+        r"(?:硬约束|流程族|流程专节|全文|专册).{0,16}(?:见|或)\s*skill|"
+        r"见\s*skill\s*`flow-family|"
+        r"或\s*skill\s*`flow-family|"
+        r"skill\s*`flow-family|"
+        r"skill\s*`pitfalls|"
+        r"skill\s*`constraint-crystallization|"
+        r"skill\s*`test-acceptance|"
+        r"举例见 skill living|"
+        r"细则见 skill `"
+    )
+    for path in paths:
+        if not path.exists():
+            continue
+        for no, line in enumerate(read(path).splitlines(), 1):
+            if bad.search(line):
+                fail(
+                    f"[项目内自洽] {path.relative_to(root)}:{no} "
+                    f"勿外挂 skill 正文，请写入项目 AGENT/QA 手册：{line.strip()[:72]}"
+                )
+
+
+def check_semantic_anchors(root: Path, sel: dict):
+    """语义硬闸锚点：防止专册很厚、项目模板被阉割成空壳。"""
+    test = read(root / "agent/AGENTS-测试.md")
+    if test:
+        for needle, label in [
+            ("唯一口径", "测试唯一口径"),
+            ("开跑", "开跑权"),
+            ("Playwright", "Playwright"),
+            ("Chrome", "Chrome"),
+            ("0.8", "动作间隔 0.8"),
+            ("测试主题", "测试主题"),
+            ("断点", "断点双端"),
+            ("预填", "数据预填"),
+            ("整包编译", "整包编译"),
+            ("测完即清", "测完即清"),
+        ]:
+            if needle not in test:
+                fail(f"[测试语义] AGENTS-测试.md 缺少「{label}」（疑似被阉割）")
+    workflow = read(root / "agent/AGENTS-研发流程.md")
+    if workflow:
+        for needle, label in [
+            ("已交付清单", "已交付清单"),
+            ("先后成果", "先后成果保全"),
+            ("整包编译", "整包编译"),
+            ("排障", "排障本地测通"),
+        ]:
+            if needle not in workflow:
+                fail(f"[流程语义] AGENTS-研发流程.md 缺少「{label}」")
+    if sel.get("backend"):
+        be = read(root / "agent/AGENTS-后端.md")
+        if "整包编译" not in be and "go build ./..." not in be:
+            fail("[后端语义] AGENTS-后端.md 缺少整包编译硬闸")
+        if be and ("复用" not in be and "唯一源" not in be and "源头" not in be):
+            fail("[后端语义] AGENTS-后端.md 缺少函数复用或同源唯一源/源头硬句")
+    if (root / "agent/AGENTS-前端.md").exists():
+        fe = read(root / "agent/AGENTS-前端.md")
+        if "全局基底样式" not in fe and "scrollbar-gutter" not in fe:
+            fail("[前端语义] AGENTS-前端.md 缺少全局基底样式")
+        if "弹窗三类" not in fe and "公共组件" not in fe:
+            fail("[前端语义] AGENTS-前端.md 缺少弹窗三类或公共组件复用硬闸")
+        if "复用" not in fe and "低冗余" not in fe:
+            fail("[前端语义] AGENTS-前端.md 缺少复用/低冗余硬句")
+    data_agent = read(root / "agent/AGENTS-数据.md")
+    if data_agent and "源头同步" not in data_agent and "唯一源" not in data_agent:
+        fail("[数据语义] AGENTS-数据.md 缺少源头同步或唯一源硬句")
+    # 有旧系统调研目录非空时，研发流程应提调研四段/打开≠完成
+    legacy_dir = root / "docs/旧低代码系统调研记录"
+    has_legacy = legacy_dir.is_dir() and any(legacy_dir.iterdir())
+    if has_legacy and workflow:
+        if "四段" not in workflow and "打开成功" not in workflow and "打开≠" not in workflow:
+            fail("[调研语义] 已有旧系统调研目录时，研发流程须含四段或「打开成功≠调研完成」类硬句")
+    launch = root / "admin/scripts/e2e_launch.py"
+    if launch.exists():
+        lt = read(launch)
+        if "theme" not in lt:
+            fail("[E2E] e2e_launch.py 须支持测试主题 theme")
+        if "800" not in lt and "STEP_MS" not in lt:
+            fail("[E2E] e2e_launch.py 须默认动作间隔约 0.8s")
+
+
+def check_constraint_register(root: Path):
+    """要求固定约束域逐一有明确结论、唯一入口和验证方式。"""
+    path = root / "docs/约束登记表.md"
+    text = read(path)
+    rows = {}
+    for line in text.splitlines():
+        if not line.startswith("|") or line.startswith("|---"):
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) >= 5 and cells[0] in CONSTRAINT_DOMAINS:
+            if cells[0] in rows:
+                fail(f"[约束登记表] 约束域「{cells[0]}」重复登记")
+            rows[cells[0]] = cells[1:5]
+    for domain in CONSTRAINT_DOMAINS:
+        if domain not in rows:
+            fail(f"[约束登记表] 缺少约束域「{domain}」")
+            continue
+        applicability, source, verification, status = rows[domain]
+        if not (applicability.startswith("适用") or applicability.startswith("暂缓：")
+                or applicability.startswith("不适用：")):
+            fail(f"[约束登记表] {domain} 未明确适用性或理由")
+        if not source or source.startswith("待项目定案"):
+            fail(f"[约束登记表] {domain} 缺唯一规范入口")
+        elif "](" not in source:
+            fail(f"[约束登记表] {domain} 的唯一规范入口不是可点击链接")
+        if not verification or verification.startswith("待项目定案"):
+            fail(f"[约束登记表] {domain} 缺验证方式")
+        if not (status == "已定案" or status.startswith("暂缓：") or status.startswith("不适用：")):
+            fail(f"[约束登记表] {domain} 状态未定案")
+        if applicability.startswith("不适用：") and not status.startswith("不适用："):
+            fail(f"[约束登记表] {domain} 的不适用状态缺少对应结论")
+
+
+def check_engineering_selection(root: Path):
+    """选型须明确工程工具、skill 触发条件与研发工作流，不只记录业务技术栈。"""
+    sel = json.loads(read(root / "SELECTION.json") or "{}")
+    engineering = sel.get("engineering") or {}
+    tools = engineering.get("tools") or []
+    if not tools:
+        fail("[工程选型] SELECTION.json 缺 engineering.tools")
+    skills = engineering.get("skills") or {}
+    skill_items = (skills.get("required") or []) + (skills.get("conditional") or [])
+    if not skill_items:
+        fail("[工程选型] SELECTION.json 缺 engineering.skills")
+    for item in skill_items:
+        if not item.get("name") or not item.get("trigger"):
+            fail("[工程选型] 每个 skill 均须登记 name 和 trigger")
+    workflow = engineering.get("agent_workflow") or {}
+    for key in ("path", "stages", "review"):
+        if not workflow.get(key):
+            fail(f"[工程选型] SELECTION.json 缺 engineering.agent_workflow.{key}")
+
+
+def check_layer_depth(root: Path, sel: dict):
+    templates = dict(LAYER_AGENTS)
+    if root.joinpath("agent/AGENTS-测试.md").exists() and sel.get("light"):
+        templates["agent/AGENTS-测试.md"] = "AGENTS.test-light.md"
+    if root.joinpath("agent/AGENTS-前端.md").exists():
+        template = "AGENTS.frontend-light.md" if sel.get("light") and not sel.get("frontend") else "AGENTS.frontend.md"
+        templates["agent/AGENTS-前端.md"] = template
+    for rel, template in templates.items():
         path = root / rel
         if not path.exists():
             continue
-        have = set(headings(read(path)))
-        for head in headings(read(TEMPLATES / template)):
+        have = headings(read(path))
+        expected = headings(read(TEMPLATES / template))
+        missing = [head for head in expected if head not in have]
+        cursor = 0
+        out_of_order = False
+        for head in expected:
             if head not in have:
+                continue
+            try:
+                cursor = have.index(head, cursor) + 1
+            except ValueError:
+                out_of_order = True
+                break
+        if missing:
+            for head in missing:
                 fail(f"[分层深度] {rel} 缺模板章节「{head}」")
+        elif out_of_order:
+            fail(f"[分层深度] {rel} 模板章节顺序异常，应遵循 {template}")
 
 
 def scaffold_pairs(sel: dict):
@@ -290,7 +479,11 @@ def main():
     check_required(root, sel)
     check_placeholders(root)
     check_root(root)
-    check_layer_depth(root)
+    check_project_self_contained(root)
+    check_semantic_anchors(root, sel)
+    check_constraint_register(root)
+    check_engineering_selection(root)
+    check_layer_depth(root, sel)
     if not args.docs_only:
         check_scaffold_dirs(root, sel)
     check_diagrams(root)

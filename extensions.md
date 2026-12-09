@@ -1,6 +1,6 @@
 # 演进扩展轴（bootstrap 之后）
 
-通用 harness 只保证绿场能跑。下列能力在 **erp-go-vue-pg / 样板 ERP** 已证明高价值。
+规范架构、规范选型、规范约束工程是每个项目的基础交付，不属于可选扩展。下列能力是在基础约束包之上，已由 **erp-go-vue-pg / 样板 ERP** 证明有价值的专题细化。
 
 ## 已细化进 skill 正文（选型即读）
 
@@ -10,10 +10,16 @@
 | 模块金样 PRD | [module-gold.md](module-gold.md) | 第二域复用范式 / 数据范围 |
 | 公式 + 数据库双事实源 | [dual-source-docs.md](dual-source-docs.md) | ERP/账本类立项即建骨架 |
 | 数据保护与落表（ID/模式/删除作废…） | [data-protection.md](data-protection.md) | 有持久化即读；类别可扩展 |
-| 测试与验收（脚本类别/维度/多帐） | [test-acceptance.md](test-acceptance.md) | 有 UI 闭环即读；清单可扩展 |
+| 测试与验收（唯一口径/开跑/主题/断点/预填/整包编译） | [test-acceptance.md](test-acceptance.md) | 有 UI 闭环即读；**全文进测试 AGENT**，禁阉割成摘要 |
+| 约束成熟度反证全集 | [constraint-baseline.md](constraint-baseline.md) | 绿场宣称完成前；逆向补齐时 |
 | 前端工程横切（分页/异步竞态/队列/鉴权态/防抖防重/缓存） | [frontend-engineering.md](frontend-engineering.md) | 有独立前端即读；类别可扩展 |
 | 后端工程横切（并发锁/负载资源/性能高效/对抗审查） | [backend-engineering.md](backend-engineering.md) | 有独立后端即读；类别可扩展 |
+| 全局样式基底 + 已定案 UI 闸 | [frontend-ui.md](frontend-ui.md)、`check-agreed-ui-defaults.py` | 有前端即写入；开局即用 |
+| 通用踩坑 + 约束结晶 | [pitfalls.md](pitfalls.md)、[constraint-crystallization.md](constraint-crystallization.md) | 绿场即建 QA 手册；第 2 次同类坑升格 |
+| 项目内流程全文（禁外挂 skill） | [templates/AGENTS.flow.md](templates/AGENTS.flow.md) | 有长链即写入 `agent/AGENTS-流程.md` |
 | 主屏幕 Web Push（苹果 / PWA） | [web-push-pwa.md](web-push-pwa.md) | 要做系统通知栏推送或事件总线加苹果通道 |
+| 手机端 PDF 下载（Chrome Headless） | [mobile-print-pdf.md](mobile-print-pdf.md) | 手机/微信要下载或转发 PDF；或生产中文方框、部署因装浏览器卡住 |
+| 钉钉企业内部应用（免登 / 工作通知） | [dingtalk-corp-app.md](dingtalk-corp-app.md) | 钉钉工作台免登或工作通知；跨项目移植四键与 userid 映射 |
 
 ## 仍属「长大再升格」（仅索引）
 
@@ -24,7 +30,7 @@
 | 新手引导 Tour 同步 | 有引导且改入口 | 新手引导 PRD + check-guides |
 | 列表字段配置（跟账号） | 多角色抱怨列 | 列表字段配置 PRD |
 | 全局搜索硬约束 | 有顶栏搜索 | 前端 AGENT + 后端命中序 |
-| QA 手册（复盘库） | 第二次踩同类坑 | `docs/QA手册/README.md` |
+| QA 手册（复盘库） | **已升格为绿场必备骨架**；第二次踩坑继续追加并结晶 | `docs/QA手册/README.md` |
 | PRD 文档标准分档 | 多份 PRD 质量漂移 | `docs/文档模板/PRD文档标准要求.md` |
 | 数据补齐 / 迁入舱 | 要承接旧账 | 数据补齐 PRD |
 | search_path / 非超户运行账号 | PG 多 schema 上线 | 数据 AGENT |

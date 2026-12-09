@@ -13,14 +13,16 @@
 | 研发流程 | 路径选择 + 阶段表 + 访谈默认 + PRD 分档 + 完成审查清单 + 文档落点（AGENT/PRD/特化） | [templates/AGENTS.workflow.md](templates/AGENTS.workflow.md) |
 | **继承准则** | §2 多 Agent + §3 铁律 + §4 编码准则 **全文**（随 skill 发布） | [templates/AGENTS.inherited.md](templates/AGENTS.inherited.md) → 项目 `agent/AGENTS-继承准则.md` |
 
-生成时 **整份采用对应模板**，按项目替换占位符；禁止缩成摘要后再声称 harness 完成。
+生成时 **整份采用对应模板**，按项目替换占位符，再把模板中的举例落为本项目真实目录/组件/API/函数/配置、触发条件、禁令和验收方法；禁止模板原样复制、缩成摘要后再声称 harness 完成。
+
+完整约束工程方法与覆盖登记见 [constraint-engineering.md](constraint-engineering.md)。`check-harness.py` 检查章节存在，`docs/约束登记表.md` 追踪全部约束域；两者都不能替代对规则是否真实、准确、可执行的人工核验。
 
 详则专册（按需读）：[test-acceptance.md](test-acceptance.md)、[data-protection.md](data-protection.md)、[dual-source-docs.md](dual-source-docs.md)、[flow-family.md](flow-family.md)、[frontend-engineering.md](frontend-engineering.md)、[backend-engineering.md](backend-engineering.md)。
 
 ## 绿场 vs 逆向
 
 - 绿场：`scaffold/init.py` 先生成统一根骨架（见 `scaffold/root.md`），再按已支持技术栈运行官方 init + overlay（见 `scaffold/vue3.md`、`scaffold/goframe.md` 等）；`check-harness.py` 验根级/文档契约，`verify.py` 验代码可用。无 adapter 的原型只交付根骨架与文档并明确标注未支持生成。
-- 深度由 `scaffold/check-harness.py` 机器检查：分层 AGENT 必须含对应模板全部二级标题。
+- 结构深度由 `scaffold/check-harness.py` 机器检查：分层 AGENT 必须含对应模板全部二级标题；约束登记表须覆盖 14 个固定域（含技术栈/工具、Agent/技能/工作流），且每域写明适用性、唯一规范入口、验证方式和定案状态。
 - 逆向：以实仓核对；多出的目录/帐种/阶段须补进 AGENT。
 
 ## 与项目特化隔离

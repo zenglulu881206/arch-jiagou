@@ -79,5 +79,17 @@
     "engine": "pgsql",
     "name": "acme_quote",
     "user": "acme_quote"
+  },
+  "engineering": {
+    "tools": ["create-vue 3.24.0", "Go 1.25 + GoFrame v2.10.5", "PostgreSQL 15", "Playwright + Chrome"],
+    "skills": {
+      "required": [{"name": "arch-jiagou", "trigger": "架构/选型/约束工程变更"}],
+      "conditional": [{"name": "code-editing", "trigger": "实际修改代码时", "availability": "按执行环境确认"}, {"name": "arch-jiagou/test-acceptance.md", "trigger": "制定或执行验收时", "availability": "技能内置专册"}]
+    },
+    "agent_workflow": {
+      "path": "按风险选择单 Agent 或完整多 Agent",
+      "stages": ["澄清", "只读调研", "任务书/PRD", "实现", "真实验收", "独立审查"],
+      "review": "遵循继承准则的模型差异要求；不满足时明确降级"
+    }
   }
 }

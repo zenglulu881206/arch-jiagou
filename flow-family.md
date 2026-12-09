@@ -58,6 +58,8 @@
 
 ## 写入 harness 的方式
 
-- 根 `AGENTS.md`：上述 A–H **条款级摘要**（可编号），细节指针到本 skill 文件或项目内「流程硬约束」专节。
-- 前端/后端 AGENT：各补「只渲染 / 唯一 builder / 双闸」一句 + 指针。
+- **必须项目内全文**：把 [templates/AGENTS.flow.md](templates/AGENTS.flow.md) 写入目标项目 `agent/AGENTS-流程.md`（可按项目删减不适用节，但不得改成「见 skill」）。
+- 根 `AGENTS.md`：A–H **条款级摘要** + 按需加载表登记 `agent/AGENTS-流程.md`。
+- 前端/后端 AGENT：各补「只渲染 / 唯一 builder / 双闸」一句 + 指针到项目流程 AGENT。
 - 架构图 09：画主链；图注写明「进度 = 现算，非 BPM」。
+- **禁止**根/分层 AGENT 长期外挂 `skill flow-family.md`——日常 Agent 不加载 skill 仓正文。

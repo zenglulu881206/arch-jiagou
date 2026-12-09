@@ -22,6 +22,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SKILL = HERE.parent
+TEMPLATES = SKILL / "templates"
 OVERLAY = HERE / "overlay"
 PLACEHOLDER = re.compile(r"__(APP|FE|DB|SIDECAR|LIGHT)_[A-Z_]*[A-Z]__")
 TEXT_SUFFIXES = {".go", ".ts", ".vue", ".css", ".yaml", ".sql", ".md", ".json", ".npmrc", ".py", ".toml", ".html", ""}
@@ -273,11 +275,13 @@ def init_light(sel: dict, target: Path):
     assert_no_placeholder(root)
 
 
-def init_root(target: Path, sel: dict):
+def init_root(target: Path, sel=None):
     """生成所有项目共用的根目录骨架；已存在文件一律不覆盖。"""
+    sel = sel or {}
     directories = [
         "admin/scripts", "admin/release", "docs/架构图",
         "docs/PRD及测试用例", "docs/项目特化", "docs/旧低代码系统调研记录",
+        "docs/QA手册",
         "agent", "log", "scripts", "tests",
     ]
     for rel in directories:
@@ -289,7 +293,7 @@ def init_root(target: Path, sel: dict):
 
     admin_agents = target / "admin/AGENTS.md"
     if not admin_agents.exists():
-        shutil.copy2(HERE / "templates/AGENTS.admin.md", admin_agents)
+        shutil.copy2(TEMPLATES / "AGENTS.admin.md", admin_agents)
 
     src_root = OVERLAY / "root"
     for path in src_root.rglob("*"):
@@ -308,7 +312,13 @@ def init_root(target: Path, sel: dict):
             dst = target / rel
             if not dst.exists():
                 dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(HERE / "templates" / default_name, dst)
+                shutil.copy2(TEMPLATES / default_name, dst)
+    constraints = target / "docs/约束登记表.md"
+    if not constraints.exists():
+        shutil.copy2(TEMPLATES / "约束登记表.md", constraints)
+    qa_readme = target / "docs/QA手册/README.md"
+    if not qa_readme.exists():
+        shutil.copy2(TEMPLATES / "QA手册.README.md", qa_readme)
     claude = target / "CLAUDE.md"
     if not claude.exists() and not claude.is_symlink():
         claude.symlink_to("AGENTS.md")
