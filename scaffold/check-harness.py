@@ -294,6 +294,17 @@ def check_constraint_register(root: Path):
             fail(f"[约束登记表] {domain} 的不适用状态缺少对应结论")
 
 
+COMPANION_REQUIRED_NAMES = (
+    "arch-jiagou",
+    "ponytail",
+    "grill-me",
+    "grilling",
+    "find-skills",
+    "karpathy-guidelines",
+    "codebase-design",
+)
+
+
 def check_engineering_selection(root: Path):
     """选型须明确工程工具、skill 触发条件与研发工作流，不只记录业务技术栈。"""
     sel = json.loads(read(root / "SELECTION.json") or "{}")
@@ -308,6 +319,14 @@ def check_engineering_selection(root: Path):
     for item in skill_items:
         if not item.get("name") or not item.get("trigger"):
             fail("[工程选型] 每个 skill 均须登记 name 和 trigger")
+    required_names = {
+        str(item.get("name") or "").strip()
+        for item in (skills.get("required") or [])
+        if isinstance(item, dict)
+    }
+    for name in COMPANION_REQUIRED_NAMES:
+        if name not in required_names:
+            fail(f"[工程选型] engineering.skills.required 缺默认伴生 {name}（见 companion-skills.md）")
     workflow = engineering.get("agent_workflow") or {}
     for key in ("path", "stages", "review"):
         if not workflow.get(key):

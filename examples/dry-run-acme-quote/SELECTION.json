@@ -83,8 +83,20 @@
   "engineering": {
     "tools": ["create-vue 3.24.0", "Go 1.25 + GoFrame v2.10.5", "PostgreSQL 15", "Playwright + Chrome"],
     "skills": {
-      "required": [{"name": "arch-jiagou", "trigger": "架构/选型/约束工程变更"}],
-      "conditional": [{"name": "code-editing", "trigger": "实际修改代码时", "availability": "按执行环境确认"}, {"name": "arch-jiagou/test-acceptance.md", "trigger": "制定或执行验收时", "availability": "技能内置专册"}]
+      "required": [
+        {"name": "arch-jiagou", "trigger": "架构/选型/约束工程变更", "availability": "本仓库"},
+        {"name": "ponytail", "trigger": "马尾辫 / be lazy / yagni", "availability": "companion/ponytail"},
+        {"name": "grill-me", "trigger": "grillme / 压测方案", "availability": "mattpocock/skills"},
+        {"name": "grilling", "trigger": "/grilling", "availability": "mattpocock/skills"},
+        {"name": "find-skills", "trigger": "发现安装技能", "availability": "vercel-labs/skills"},
+        {"name": "karpathy-guidelines", "trigger": "编码行为底线", "availability": "andrej-karpathy-skills"},
+        {"name": "codebase-design", "trigger": "模块接口设计", "availability": "mattpocock/skills"}
+      ],
+      "conditional": [
+        {"name": "vercel-react-best-practices", "trigger": "React/前端性能", "availability": "推荐"},
+        {"name": "code-editing", "trigger": "实际修改代码时", "availability": "按执行环境确认"},
+        {"name": "arch-jiagou/test-acceptance.md", "trigger": "制定或执行验收时", "availability": "技能内置专册"}
+      ]
     },
     "agent_workflow": {
       "path": "按风险选择单 Agent 或完整多 Agent",

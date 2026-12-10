@@ -53,7 +53,9 @@
 ## 8. 迁移与补数边界（举例）
 
 - 自动迁移：结构 + 幂等运行种子；禁自动删业务数据。  
-- 历史环节补数：启动 Ensure / 迁入钩子；禁读路径顺带 Ensure；禁迁移 SQL 补客户业务单。
+- 历史环节补数：启动 Ensure / 迁入钩子；禁读路径顺带 Ensure；禁迁移 SQL 补客户业务单。  
+- 预置种子被客户删除后：登记已删锚点，后续 Ensure/补种跳过（见 pitfalls P-BE-10）。  
+- **库级容灾**（异地镜像、清空硬闸、密钥成对）见 [data-disaster-recovery.md](data-disaster-recovery.md)，不在本册展开。
 
 ## 9. 账号与 search_path（举例，PG 多 schema）
 

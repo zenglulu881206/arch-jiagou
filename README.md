@@ -2,7 +2,7 @@
 
 把「怎么做架构选型」固化成 AI Agent 能照着执行、能被脚本检查的一套方法。它是一个 Agent Skill（技能名 `arch-jiagou`），在 Claude Code、Codex 等支持 SKILL.md 的工具里点名使用。
 
-一次运行交付五类产物，缺一项不算完成：
+一次架构交付包含以下产物，并附填写后的[标准验收清单](templates/验收清单.md)。
 
 | 产物 | 内容 | 落点 |
 |---|---|---|
@@ -19,7 +19,7 @@
 2. **定原型**：从 6 个原型里选一个（[archetypes.md](archetypes.md)），没有匹配的就列差分、命名新原型。
 3. **填选型表** → **出架构图** → **生成分层 AGENT**（模板在 [templates/](templates/)）。
 4. **生成脚手架并验收**：`scaffold/init.py` 生成，`scaffold/verify.py` 验收。
-5. **机器自检**：`scaffold/check-harness.py --render`，退出码为 0 才算完成。
+5. **机器自检与交付验收**。运行 `scaffold/check-harness.py --render`，再按[标准验收清单](templates/验收清单.md)核对交付范围、文件与运行证据，提交逐项结论。功能增量与生产上线继续使用这份清单。
 
 ## 原型与脚手架支持
 
@@ -64,7 +64,9 @@ python3 $S/scaffold/verify.py --selection $S/examples/dry-run-acme-quote/SELECTI
 | `templates/` | 分层 AGENT 模板 |
 | `global-agents.md` + `templates/AGENTS.inherited.md` | **完整继承**§2/§3/§4（GitHub 用户不依赖作者 `~/AGENTS.md`） |
 | `scaffold/` | 脚手架说明、overlay 增量、`init.py` / `verify.py` / `check-harness.py` |
-| 其余 `*.md` | 专册：流程族、模块金样、双说明书、数据保护、前后端工程横切、Web Push、测试验收、活文档等 |
+| 其余 `*.md` | 专册：流程族、模块金样、双说明书、数据保护、**数据容灾**、**部署运维**、**伴生 skills**、前后端工程横切、Web Push、手机 PDF、钉钉、测试验收、踩坑、活文档等 |
+| `companion/ponytail/` | 马尾辫（ponytail）随仓分发；`install-companion-skills.sh` 链到各 Agent |
+| `scaffold/install-companion-skills.sh` / `check-companion-skills.py` | 默认安装/自检 grillme、马尾辫、find-skills 等 |
 | `examples/` | 绿场演练（acme-quote）与样板 ERP 金样说明 |
 
 ## 来源

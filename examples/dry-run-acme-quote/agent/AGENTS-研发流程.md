@@ -33,6 +33,17 @@
 与已上线习惯一致的闸门、回写、幂等、草稿删除、弹窗三类、公共组件复用、金样同构、函数复用与同源唯一源等 → **直接定案**。  
 **不等于**可默默改既有能力或已定交互——见继承准则「改既有能力须先征得同意」。
 
+## 默认伴生 skills（硬）
+
+| 触发说法 | 技能 | 用途 |
+|---|---|---|
+| 马尾辫 / ponytail / be lazy / yagni | `ponytail` | 实现极简，禁止过度设计 |
+| grillme / grill me / 压测这个方案 | `grill-me` → `grilling` | 方案逐题拷问 |
+| 有没有 skill / find skill | `find-skills` | 发现并安装技能 |
+| 模块边界 / 加深设计 | `codebase-design` | 深模块词汇 |
+
+安装与自检：skill 仓 `companion-skills.md`；`bash …/install-companion-skills.sh`；`python3 …/check-companion-skills.py`。断链或不可读 = 未装好。禁止用伴生 skill 跳过本仓库硬约束。
+
 ## 复用优先与少冗余（硬）
 
 1. 写码前检索已有组件/函数/样式/源头；能复用则复用。  

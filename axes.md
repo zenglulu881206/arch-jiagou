@@ -10,7 +10,7 @@
 | 4 | 规范调研 | 菜单路径、字段集(编码/名称/示例/含义)、布局、交互；有旧系统则只读四段 | 01；[research-survey.md](research-survey.md) | 生产零写入；字段进 PRD/说明书不进通用 AGENT |
 | 5 | 对象约束 | 行业、专业视角、部门、岗位；读者=操作者 | 01,06；[audience.md](audience.md) | 对象错则文案/权限/验收全漂；细表进特化 |
 | 6 | 权限 | 菜单粗线、按钮、字段分组、**数据范围金样**（员/主管） | 06；[module-gold.md](module-gold.md) | 员收窄、主管全量；双闸；第二域复用先立金样 |
-| 7 | 打包部署 | nginx；版本对齐；部署范围；库更新；回滚；config 深合并 | 08 | 开发自留地不进包 |
+| 7 | 打包部署 | nginx；版本对齐；部署范围；库更新；**config 深合并**；**静默切换+失败回滚**；**数据容灾双轨**（异地镜像+清空硬闸；密钥成对） | 08；[deploy-ops.md](deploy-ops.md)；[data-disaster-recovery.md](data-disaster-recovery.md) | 开发自留地不进包；有生产库则容灾不可否决无理由 |
 | 8 | 复用/手术刀 | 标准目录；**高复用低冗余**；前端复用组件+统一样式；后端复用函数；**公共源同源只认唯一源**；手术刀禁扩范围 | 03,04；[surgical-reuse.md](surgical-reuse.md)；[scaffold.md](scaffold.md) | 写前检索；禁同构另造；禁平行真相 |
 | 9 | 数据硬约束 | 模式划分；内部ID(nanoid等)+外部code；落表/删除作废/前缀/业务日/迁移边界；源头同步；**双说明书** | 05；[data-protection.md](data-protection.md)；[dual-source-docs.md](dual-source-docs.md) | 类别可扩展，举例非穷举；ERP 强制双说明书 |
 | 10 | 文档唯一入口 | PRD / 双说明书 / 金样 / 架构图 / **项目特化** 分入口；架构 Agent ≠ 特化目录 | 架构图；dual-source；module-gold；[project-specific.md](project-specific.md) | 禁平行副本；特化不进 agent/AGENTS-* |

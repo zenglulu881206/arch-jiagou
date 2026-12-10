@@ -20,6 +20,9 @@
 | 主屏幕 Web Push（苹果 / PWA） | [web-push-pwa.md](web-push-pwa.md) | 要做系统通知栏推送或事件总线加苹果通道 |
 | 手机端 PDF 下载（Chrome Headless） | [mobile-print-pdf.md](mobile-print-pdf.md) | 手机/微信要下载或转发 PDF；或生产中文方框、部署因装浏览器卡住 |
 | 钉钉企业内部应用（免登 / 工作通知） | [dingtalk-corp-app.md](dingtalk-corp-app.md) | 钉钉工作台免登或工作通知；跨项目移植四键与 userid 映射 |
+| 数据容灾与备份（双轨 · 密钥成对） | [data-disaster-recovery.md](data-disaster-recovery.md) | 有生产持久化库；清空/异地镜像/成对恢复 |
+| 打包部署运维（深合并 · 静默切换） | [deploy-ops.md](deploy-ops.md) | 有一键部署；升级保 config、短切、失败回滚 |
+| 默认伴生 skills（马尾辫 · Grill · 前端） | [companion-skills.md](companion-skills.md) | 装 arch 后必检；真实场景可触发 |
 
 ## 仍属「长大再升格」（仅索引）
 

@@ -13,6 +13,10 @@
 4. E2E 只认本目录统一 launch（默认 `scripts/e2e_launch.py`）；已定案 UI 闸 `scripts/check-agreed-ui-defaults.py`。  
 5. 架构图：02 容器虚线外、07 密钥、08 部署须与本边界一致。
 
+## 部署与容灾（演练占位）
+
+- 本演练无真实异地机；有生产库的项目须落容灾双轨与深合并（见 skill `deploy-ops.md` / `data-disaster-recovery.md`）。
+
 ## 验证
 
 - 打包清单人工核对：无 admin 整树、无私钥、无旧原始数据。  

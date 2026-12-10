@@ -5,7 +5,7 @@ description: >-
   再生成标准架构图套装（docs/架构图 01–09 Mermaid）、分层 AGENTS.md 约束（Agent Harness），
   并用「官方 init + 经验增量」生成可运行的项目脚手架（Vue 3 + Element Plus、GoFrame、Python 侧车、轻后端），
   配套 verify 验收与 check-harness 机器自检。适用：新项目定栈与目录、存量项目补齐 AGENTS 与架构图、换栈前选型。
-  点名使用：arch-jiagou、架构选型、选型访谈、生成 AGENTS、架构图套装、agent harness、项目脚手架、Web Push、手机 PDF、钉钉企业应用。
+  点名使用：arch-jiagou、架构选型、选型访谈、生成 AGENTS、架构图套装、agent harness、项目脚手架、Web Push、手机 PDF、钉钉企业应用、数据容灾、异地备份、部署深合并、马尾辫、ponytail、grillme、伴生 skills。
 disable-model-invocation: true
 ---
 
@@ -45,6 +45,8 @@ disable-model-invocation: true
 4. **项目特化入口（与架构 Agent 隔离）**：`docs/项目特化/README.md`（见 [project-specific.md](project-specific.md)）——只登记/索引，**禁止**把特化正文写入架构 AGENT
 5. **项目骨架与代码脚手架**：`init.py` 始终先生成统一根目录（`admin/`、`docs/`、`log/`、`scripts/`、`tests/`），再按选型运行已支持技术栈的官方 init + overlay；各栈由独立 adapter 定义。`verify.py` 验代码运行，`check-harness.py` 验目录与文档契约。详见 [scaffold/root.md](scaffold/root.md) 与对应栈说明。
 
+架构、脚手架或功能开发交付时一并提交填写后的[标准验收清单](templates/验收清单.md)。按第 8 步提交实际证据和结论。
+
 
 ## 按需读取（硬闸门）
 
@@ -80,9 +82,12 @@ disable-model-invocation: true
 若要做手机系统通知 / 主屏幕推送：必读 [web-push-pwa.md](web-push-pwa.md)，前后端 AGENT 写入投递总线、订阅跟账号、深链同口径；事件目录与 openPath 落项目特化，禁止把业务事件码抄进通用 AGENT。
 若要做手机下载 PDF / 微信转发单据：必读 [mobile-print-pdf.md](mobile-print-pdf.md)（能力键 `mobile_print_pdf`），宽屏 print、窄屏 Headless PDF、CJK 字体与部署禁 snap 装浏览器写入前后端 AGENT 与部署说明。
 若要做钉钉工作台免登或工作通知：必读 [dingtalk-corp-app.md](dingtalk-corp-app.md)（能力键 `dingtalk_corp_app`），四键配置、userid 映射、投递失败不回滚写入系统设置/消息 PRD 与后端 AGENT；项目内另留一份实施 SOP，Secret 禁止进文档样例。
+若有生产持久化库、整库清空或跨机同步：必读 [data-disaster-recovery.md](data-disaster-recovery.md)（能力键 `data_disaster_recovery`），异地镜像 + 清空前定点包硬闸、密钥与库成对、镜像库名隔离写入 admin AGENT 与架构图 08；项目内另留 CLOUD/部署备忘，凭据禁止进文档样例。
+若有一键打包升级：必读 [deploy-ops.md](deploy-ops.md)，config 深合并、静默切换与失败回滚、SSH 流式日志写入 admin AGENT；与容灾册叠加、不互相替代。
 若用户需要合同 PDF 岗位脱敏或仓储货位空间可视化：按 [capabilities.md](capabilities.md) 推荐候选方案，选用后写入选型表、对应架构边界和验收项；能力库中的 Demo 经验不等同生产能力，且不触发 `init.py` 生成代码。
 
-同时在 `SELECTION.md` 与 `SELECTION.json` 的 `engineering` 中登记工程工具、skills（名称 + 触发条件 + 可用性）和研发工作流（路径 + 阶段 + 审查方式）；不得把「使用某技术/skill」当成完整选型。完成准则：13 轴无空格；工程工具、skill 与工作流已定案并映射到 AGENT/验收入口；前后矛盾已消解。
+同时在 `SELECTION.md` 与 `SELECTION.json` 的 `engineering` 中登记工程工具、skills（名称 + 触发条件 + 可用性）和研发工作流（路径 + 阶段 + 审查方式）；不得把「使用某技术/skill」当成完整选型。
+**默认伴生 skills（硬）**：必装 ponytail（马尾辫）、grill-me、grilling、find-skills、karpathy-guidelines、codebase-design；按 [companion-skills.md](companion-skills.md) 写入 `engineering.skills.required`，并跑 `scaffold/check-companion-skills.py`（缺则 `install-companion-skills.sh`）。「列表有名」但断链/不可读 = 未装好。完成准则：13 轴无空格；工程工具、skill 与工作流已定案并映射到 AGENT/验收入口；伴生自检通过；前后矛盾已消解。
 
 ### 4. 锁定 archetype
 
@@ -147,7 +152,7 @@ disable-model-invocation: true
 
 ### 7. 自检
 
-先跑 `python3 <skill>/scaffold/check-harness.py --target <项目根> --render`，退出码 0 才进入下列人工项；脚本已覆盖的项不再人工打勾。`--render` 用真实 mermaid 在浏览器里渲染每一块架构图，语法错误逐条报出。
+先跑 `python3 <skill>/scaffold/check-companion-skills.py`（伴生 skill 可读；缺则 `bash …/install-companion-skills.sh`），再跑 `python3 <skill>/scaffold/check-harness.py --target <项目根> --render`，退出码 0 才进入下列人工项；脚本已覆盖的项不再人工打勾。`--render` 用真实 mermaid 在浏览器里渲染每一块架构图，语法错误逐条报出。
 
 - [ ] 选型表 13 轴填齐；`SELECTION.json` 已生成
 - [ ] `check-harness.py` 根级骨架与 Harness 检查通过；有受支持技术 adapter 时 `verify.py` 通过
@@ -180,6 +185,10 @@ disable-model-invocation: true
 - [ ] 架构 AGENT 无大段项目词表/ROLE 细表（特化内容在项目特化目录）
 
 未勾满不得宣称完成。**目录齐 ≠ 图质量通过 ≠ 活文档已跟开发。**
+
+### 8. 提交验收清单
+
+使用 [标准验收清单](templates/验收清单.md) 填写概览、逐项结果与证据。新建项目验全部适用项，存量补齐写明与目标约束的差异，功能增量核本轮变更、受影响链路和前序回归，生产上线补齐部署与恢复验证。记录落目标项目 `log/` 或客户已指定的唯一验收入口，提交时附路径与版本。每项须有证据或注明失败、未验证、不适用的理由。有头交互遵守用户点名开跑，未执行须列待补验。通过条件按清单判定。
 
 ## 分支
 

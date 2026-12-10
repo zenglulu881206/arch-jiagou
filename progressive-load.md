@@ -19,9 +19,13 @@
 | `templates/AGENTS.sidecar.md` / `templates/AGENTS.light.md` | 生成侧车 / 轻后端 AGENT 时整份采用 |
 | `scaffold/overlay/**` | 只在改增量文件时读；生成时由 init.py 拷贝，不必预读 |
 | `axes.md` | 填选型表 |
-| `capabilities.md` | 访谈 N 节或项目需要合同 PDF 脱敏 / 仓储 2.5D / 手机 PDF / 钉钉企业应用时；只读被选能力对应段落 |
+| `capabilities.md` | 访谈 N 节或项目需要合同 PDF 脱敏 / 仓储 2.5D / 手机 PDF / 钉钉企业应用 / 数据容灾时；只读被选能力对应段落 |
 | `mobile-print-pdf.md` | 手机下载 PDF / Chrome Headless / 中文方框 / 部署禁 snap 装浏览器时 |
 | `dingtalk-corp-app.md` | 钉钉免登 / 工作通知 / 四键配置 / 跨项目移植时 |
+| `data-disaster-recovery.md` | 异地备份 / 清空前硬闸 / 密钥与库成对 / 生产→备用镜像时 |
+| `deploy-ops.md` | 一键升级、config 深合并、静默切换与回滚、SSH 流式日志时 |
+| `companion-skills.md` | 默认伴生 skill（马尾辫/grillme/调研前端）安装、自检、真实可用判定时 |
+| `companion/ponytail/SKILL.md` | 安装或审查 ponytail（马尾辫）伴生包时 |
 | `crypto-license.md` | 轴 11 或出图 07 |
 | `flow-family.md` | ERP/多单据链；写流程摘要进 harness |
 | `module-gold.md` | 第二域/数据范围/金样入口 |
@@ -44,6 +48,7 @@
 | `templates/项目特化.README.md` | 写入 `docs/项目特化/README.md` 时 |
 | `diagrams/README.md` | 出图步骤开始时 |
 | `living-docs.md` | 写完成审查/宣称文档完成时；改表/改链/改壳后 |
+| `templates/验收清单.md` | 架构/脚手架、功能开发或生产上线交付时，用于逐项填证据及判定 |
 | `架构设计到AI落地-讲解.html` | 查阅 skill 总览（人读；仅作者本地有，不随仓库发布） |
 | `surgical-reuse.md` | 轴8：高复用低冗余、前后端复用、同源唯一源、手术刀 |
 | `audience.md` | 轴5 对象约束 |

@@ -69,7 +69,7 @@
 | F2 | 会不会有多人同时写同一批数据？ | 跟 C1 | 想选 SQLite 时 | SQLite 同一时刻只能一个连接写；多人并发写就算数据量小也选 PostgreSQL。单人办公项目是单人使用，所以 SQLite 够用 | `database.engine` |
 | F3 | 要对接客户已有的数据库吗（客户业务系统、旧 ERP）？是只读还是要写回？对方是什么库？ | 否 | 替换旧系统或对接客户既有系统时 | Win7 内网项目有两种取数方式：厂商提供视图，或者厂商推送 JSON；客户库可能是 Oracle 或 PG，要另装驱动；连接串必须加密存放 | `integration.customer_db` |
 | F4 | 有旧数据要迁入吗？有没有现成的样表？ | 否 | 始终 | 迁入要按旧表原样承接、整行保留不丢列（单人办公项目）；有旧系统时按只读四段调研（research-survey.md） | `data.legacy` |
-| F5 | 数据要不要跨设备同步、防止丢失？谁来备份，多久备一次？ | 要；每日备份 | 始终 | 数据只存在浏览器 localStorage 会丢（单人办公项目后来改成服务器保存）；部署脚本绝不能删数据目录 | `data.backup` |
+| F5 | 数据要不要跨设备同步、防止丢失？谁来备份，多久备一次？有没有**另一台机**？清空/覆盖前要不要硬闸备份？ | 要；每日异地镜像 + 清空前定点包 | 始终 | 仅本机或仅 localStorage 会丢；有生产库则读 [data-disaster-recovery.md](data-disaster-recovery.md)：异地镜像库名隔离、密钥成对、失败拒清；部署脚本绝不能删数据目录 | `data.backup` / `capabilities.data_disaster_recovery` |
 | F6 | 有没有向量检索、全文检索或缓存需求？ | 否 | H 节选了 RAG 时 | 向量库用 Chroma，配 BM25；会话、缓存、防重放用 Redis（AI 问答项目） | `database.extras` |
 | F7 | 本地库和云端库要不要同步？ | 否 | 一客一实例且要集中管理时 | AI 问答项目：本地 SQLite 做主库，单向异步同步到云端 PG，云端挂了业务也不受影响 | `database.sync` |
 
@@ -113,7 +113,7 @@
 | J5 | 用 nginx 吗？ | Linux 用 nginx 托管静态页面并反代 `/api`，后端只监听 127.0.0.1；Windows 内网由后端进程直接托管 | 始终 | 决定 D2 和架构图 08 | `deploy.nginx` |
 | J6 | 进程怎么常驻：systemd、Windows 服务、launchd，还是容器？ | Linux 用 systemd | 始终 | 不要用 nohup 常驻（授权签发后台的现状：重启后不会自动拉起）；Windows 要不要注册成服务要问客户 | `deploy.service` |
 | J7 | 要用 Docker 吗？ | 否；依赖多（AI 模型、OCR）时用 Docker Compose | H 节有本地 AI，或客户要求容器时 | 镜像源走 daocloud、阿里云；本机 Clash fake-ip 会污染镜像构建（AI 审核项目） | `backend.keep_docker` |
-| J8 | 升级时怎么保住现场数据和配置？怎么回滚？ | 保留现场 config，按示例深合并补缺键；数据目录、license 永不覆盖；保留上一版本用于回滚 | 始终 | 架构图 08、admin AGENT | `deploy.upgrade` |
+| J8 | 升级时怎么保住现场数据和配置？怎么回滚？ | 保留现场 config，按示例**深合并**补缺键；数据目录、license、密钥永不覆盖；**静默切换**（先落盘再短切）+ 失败拉 `*.prev`；有生产库则叠加容灾双轨 | 始终 | 架构图 08、admin AGENT；详 [deploy-ops.md](deploy-ops.md)、[data-disaster-recovery.md](data-disaster-recovery.md) | `deploy.upgrade` |
 | J9 | 后端和前端用哪个端口？本机这些端口有没有被占用？ | 后端 8000、前端开发服 5173 | 本机已有其它服务时 | `verify.py` 遇到端口被占用直接失败，不换端口另起一份 | `backend.port`、`frontend.port` |
 
 ### K. 集成
@@ -157,6 +157,7 @@
 | N2 | 仓储是否需要按货架/货位可视化占用并从图形定位？是否要求真实三维仿真？ | 不需要；若只需查找优先列表/平面图 | 涉及仓库空间定位、货位操作时 | `capabilities.warehouse_2_5d`；按规模选择列表、SVG 2.5D 或另行评估 WebGL/Three.js |
 | N3 | 手机是否必须下载/转发 PDF（含微信）？服务器能否预装 Chrome 与中文字体？ | 不需要；若只要 PC 打印则不上服务端 PDF | E1 含手机且有单据打印/下载时 | `capabilities.mobile_print_pdf`；专册 mobile-print-pdf.md；部署禁 snap 装浏览器 |
 | N4 | 是否要钉钉工作台免登？是否要钉钉工作通知？收件人是否与站内消息同一套事件？ | 不需要 | K1 含钉钉，或 K3 含钉钉推送时 | `capabilities.dingtalk_corp_app`；专册 dingtalk-corp-app.md；四键 + userid 映射；项目 SOP |
+| N5 | 生产库是否要异地镜像 + 清空前备份硬闸？密钥是否与库成对备份？ | 有云/客户生产库则要 | B1 为云或客户侧且有持久化库时 | `capabilities.data_disaster_recovery`；专册 data-disaster-recovery.md；与 F5/J8 联动 |
 
 ## 2. 联动规则（先推默认值，再决定问哪些题）
 
@@ -223,8 +224,21 @@
   "engineering": {
     "tools": ["create-vue 3.24.0", "Go 1.25 + GoFrame v2.10.5", "PostgreSQL 15", "Playwright + Chrome"],
     "skills": {
-      "required": [{"name": "arch-jiagou", "trigger": "架构、选型或约束工程变更"}],
-      "conditional": [{"name": "code-editing", "trigger": "实际修改代码时", "availability": "按执行环境确认"}, {"name": "arch-jiagou/test-acceptance.md", "trigger": "制定或执行验收时", "availability": "技能内置专册"}]
+      "required": [
+        {"name": "arch-jiagou", "trigger": "架构、选型或约束工程变更", "availability": "本仓库"},
+        {"name": "ponytail", "trigger": "马尾辫 / be lazy / yagni / 写改审代码要极简", "availability": "companion/ponytail → install-companion-skills"},
+        {"name": "grill-me", "trigger": "grillme / 压测方案或设计", "availability": "mattpocock/skills@grill-me"},
+        {"name": "grilling", "trigger": "/grilling 逐题拷问", "availability": "mattpocock/skills@grilling"},
+        {"name": "find-skills", "trigger": "有没有 skill / 发现安装技能", "availability": "vercel-labs/skills@find-skills"},
+        {"name": "karpathy-guidelines", "trigger": "编码行为底线", "availability": "andrej-karpathy-skills"},
+        {"name": "codebase-design", "trigger": "模块接口 / 加深设计", "availability": "mattpocock/skills@codebase-design"}
+      ],
+      "conditional": [
+        {"name": "grill-with-docs", "trigger": "压测并落 ADR", "availability": "推荐"},
+        {"name": "vercel-react-best-practices", "trigger": "React/前端性能写法", "availability": "推荐"},
+        {"name": "code-editing", "trigger": "实际修改代码时", "availability": "按执行环境确认"},
+        {"name": "arch-jiagou/test-acceptance.md", "trigger": "制定或执行验收时", "availability": "技能内置专册"}
+      ]
     },
     "agent_workflow": {
       "path": "按风险选择单 Agent 或完整多 Agent",
