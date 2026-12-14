@@ -95,7 +95,7 @@ disable-model-invocation: true
 选型表轴 1/2/6/9/10/11/12 写明升格范围。**清单均为举例，按场景扩展，禁止当成封闭枚举。**
 若要做手机系统通知 / 主屏幕推送：必读 [web-push-pwa.md](web-push-pwa.md)，前后端 AGENT 写入投递总线、订阅跟账号、深链同口径；事件目录与 openPath 落项目特化，禁止把业务事件码抄进通用 AGENT。
 若要做手机下载 PDF / 微信转发单据：必读 [mobile-print-pdf.md](mobile-print-pdf.md)（能力键 `mobile_print_pdf`），宽屏 print、窄屏 Headless PDF、CJK 字体与部署禁 snap 装浏览器写入前后端 AGENT 与部署说明。
-若要做钉钉工作台免登或工作通知：必读 [dingtalk-corp-app.md](dingtalk-corp-app.md)（能力键 `dingtalk_corp_app`），四键配置、userid 映射、投递失败不回滚写入系统设置/消息 PRD 与后端 AGENT；项目内另留一份实施 SOP，Secret 禁止进文档样例。
+若要做钉钉工作台免登或工作通知：必读 [dingtalk-corp-app.md](dingtalk-corp-app.md)（能力键 `dingtalk_corp_app`），四键配置、userid 映射、投递失败不回滚写入系统设置/消息 PRD 与后端 AGENT；项目内另留一份实施 SOP，Secret 禁止进文档样例。电脑端打印还须核客户端「链接/工作台页外开」（§4.1），否则 openLink 会吞成端内页。
 若有生产持久化库、整库清空或跨机同步：必读 [data-disaster-recovery.md](data-disaster-recovery.md)（能力键 `data_disaster_recovery`），异地镜像 + 清空前定点包硬闸、密钥与库成对、镜像库名隔离写入 admin AGENT 与架构图 08；项目内另留 CLOUD/部署备忘，凭据禁止进文档样例。
 若有一键打包升级：必读 [deploy-ops.md](deploy-ops.md)，config 深合并、静默切换与失败回滚、SSH 流式日志写入 admin AGENT；与容灾册叠加、不互相替代。
 若用户需要合同 PDF 岗位脱敏或仓储货位空间可视化：按 [capabilities.md](capabilities.md) 推荐候选方案，选用后写入选型表、对应架构边界和验收项；能力库中的 Demo 经验不等同生产能力，且不触发 `init.py` 生成代码。
