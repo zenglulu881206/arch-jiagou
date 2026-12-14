@@ -90,6 +90,9 @@ def check_required(root: Path, sel: dict):
                 "docs/约束登记表.md", "docs/QA手册/README.md",
                 "admin/scripts/e2e_launch.py",
                 "admin/scripts/check-agreed-ui-defaults.py",
+                "admin/scripts/check-sealed-locks.py",
+                "admin/sealed/registry.yaml",
+                "admin/sealed/active-unlocks.yaml",
                 "agent/AGENTS-继承准则.md", "admin/AGENTS.md",
                 "agent/AGENTS-数据.md", "agent/AGENTS-测试.md", "agent/AGENTS-研发流程.md"]
     # 有跨模块长链选型时须项目内流程全文；无则登记表标不适用即可（不强制缺文件）
@@ -154,6 +157,8 @@ def check_root(root: Path):
             ("约束结晶", "§3.20 约束结晶"),
             ("删除代码", "§3.21 删除代码谨慎"),
             ("举例", "§3.22 举例≠全集"),
+            ("定稿锁", "§3.23 定稿锁"),
+            ("客户要求与验收标准硬守", "§3.24 客户要求与验收标准硬守"),
             ("外科手术式改动", "§4.3 手术刀"),
         ]:
             if needle not in it:
@@ -170,6 +175,9 @@ def check_root(root: Path):
         ("改既有能力", "改既有能力先同意"),
         ("先后成果", "先后成果保全"),
         ("check-agreed-ui-defaults", "已定案 UI 闸"),
+        ("定稿锁", "定稿锁"),
+        ("check-sealed-locks", "定稿锁硬闸"),
+        ("客户要求与验收标准硬守", "客户要求与验收标准硬守"),
     ]:
         if needle not in text:
             fail(f"[根 AGENTS] 硬约束摘要缺少「{label}」")
@@ -219,11 +227,17 @@ def check_semantic_anchors(root: Path, sel: dict):
         ]:
             if needle not in test:
                 fail(f"[测试语义] AGENTS-测试.md 缺少「{label}」（疑似被阉割）")
+        if "客户要求与验收标准硬守" not in test and "验收只认" not in test:
+            fail("[测试语义] AGENTS-测试.md 缺少「客户要求与验收标准硬守」或等价「验收只认」硬句")
     workflow = read(root / "agent/AGENTS-研发流程.md")
     if workflow:
         for needle, label in [
             ("已交付清单", "已交付清单"),
             ("先后成果", "先后成果保全"),
+            ("定稿锁", "定稿锁"),
+            ("check-sealed-locks", "定稿锁硬闸"),
+            ("销解锁须先核对提交", "销解锁须先核对提交"),
+            ("客户要求与验收标准硬守", "客户要求与验收标准硬守"),
             ("整包编译", "整包编译"),
             ("排障", "排障本地测通"),
         ]:
@@ -303,6 +317,20 @@ COMPANION_REQUIRED_NAMES = (
     "karpathy-guidelines",
     "codebase-design",
 )
+
+
+def check_identity_address(root: Path):
+    """A1 称呼：SELECTION 须有客户实填；项目 AGENT 不得残留 {{USER_ADDRESS}}。"""
+    sel = json.loads(read(root / "SELECTION.json") or "{}")
+    address = str((sel.get("identity") or {}).get("address") or "").strip()
+    if not address:
+        fail("[称呼 A1] SELECTION.json 缺 identity.address（须访谈实填，禁止空）")
+    elif address.startswith("<") or "实填" in address or address == "{{USER_ADDRESS}}":
+        fail(f"[称呼 A1] identity.address 仍是占位/说明，不是客户实填：{address!r}")
+    for rel in ("AGENTS.md", "agent/AGENTS-继承准则.md"):
+        text = read(root / rel)
+        if "{{USER_ADDRESS}}" in text:
+            fail(f"[称呼 A1] {rel} 仍含未替换占位 {{{{USER_ADDRESS}}}}")
 
 
 def check_engineering_selection(root: Path):
@@ -501,6 +529,7 @@ def main():
     check_project_self_contained(root)
     check_semantic_anchors(root, sel)
     check_constraint_register(root)
+    check_identity_address(root)
     check_engineering_selection(root)
     check_layer_depth(root, sel)
     if not args.docs_only:

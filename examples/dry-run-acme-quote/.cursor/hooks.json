@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hooks": {
+    "subagentStop": [
+      {
+        "command": ".cursor/hooks/guard-agreed-ui-defaults.sh",
+        "loop_limit": 1
+      },
+      {
+        "command": ".cursor/hooks/guard-sealed-locks.sh",
+        "loop_limit": 1
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/guard-agreed-ui-defaults.sh"
+      },
+      {
+        "command": ".cursor/hooks/guard-sealed-locks.sh"
+      }
+    ]
+  }
+}

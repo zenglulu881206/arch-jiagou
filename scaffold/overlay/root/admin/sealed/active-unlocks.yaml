@@ -1,0 +1,12 @@
+# 定稿锁：当前有效解锁（可移植模板）
+# 用户说「解锁 / 打开定稿锁 / 允许改某某」时：Agent 须先询问范围，确认后才增条目。
+# 任务收工默认清空对应项（除非用户要求保留）。
+#
+# 条目字段：
+#   id              对应 registry.yaml 的 id
+#   reason          本轮为何改
+#   allowed_paths   本轮允许改的路径（可窄于定稿 paths；缺省=该定稿全部 paths）
+#   unlocked_at     解锁时刻 YYYY-MM-DD 或带时分
+#   log             解锁 log 相对仓库根路径
+
+entries: []

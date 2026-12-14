@@ -36,8 +36,8 @@
 | `project-specific.md` | 生成/检查项目特化隔离时 |
 | `scaffold.md` | 写/审任一分层 AGENT 深度时 |
 | `constraint-engineering.md` | 生成/逆向补齐 Harness、约束登记表或审查约束是否可执行时 |
-| `constraint-crystallization.md` | 写结晶协议进研发流程、升格踩坑为硬约束或 checker 时 |
-| `constraint-baseline.md` | 反证审查 harness 成熟度、宣称 L3/L4、全盘补强自检时 |
+| `constraint-crystallization.md` | 写结晶协议进研发流程、升格踩坑为硬约束或 checker 时；含定稿锁升格 |
+| `constraint-baseline.md` | 反证审查 harness 成熟度、宣称 L3/L4、全盘补强自检时（含定稿锁） |
 | `pitfalls.md` | 写入 QA 手册开局索引、强化样式/行为少走弯路条款时；**禁止**把业务模块词表抄进通用 AGENT |
 | `templates/AGENTS.flow.md` | 有长链时生成项目内 `agent/AGENTS-流程.md` |
 | `templates/QA手册.README.md` | 写入 `docs/QA手册/README.md` 时 |
@@ -48,7 +48,7 @@
 | `templates/项目特化.README.md` | 写入 `docs/项目特化/README.md` 时 |
 | `diagrams/README.md` | 出图步骤开始时 |
 | `living-docs.md` | 写完成审查/宣称文档完成时；改表/改链/改壳后 |
-| `templates/验收清单.md` | 架构/脚手架、功能开发或生产上线交付时，用于逐项填证据及判定 |
+| `templates/标准验收清单.xlsx` | 架构/脚手架、功能开发或生产上线交付时，复制到项目并逐项填证据及判定 |
 | `架构设计到AI落地-讲解.html` | 查阅 skill 总览（人读；仅作者本地有，不随仓库发布） |
 | `surgical-reuse.md` | 轴8：高复用低冗余、前后端复用、同源唯一源、手术刀 |
 | `audience.md` | 轴5 对象约束 |

@@ -2,7 +2,7 @@
 
 把「怎么做架构选型」固化成 AI Agent 能照着执行、能被脚本检查的一套方法。它是一个 Agent Skill（技能名 `arch-jiagou`），在 Claude Code、Codex 等支持 SKILL.md 的工具里点名使用。
 
-一次架构交付包含以下产物，并附填写后的[标准验收清单](templates/验收清单.md)。
+一次架构交付包含以下产物，并附填写后的[标准验收清单](templates/标准验收清单.xlsx)。
 
 | 产物 | 内容 | 落点 |
 |---|---|---|
@@ -10,7 +10,7 @@
 | 标准架构图 | 上下文、容器、后端分层、前端外壳、数据域、权限、授权、部署、业务主链共 9 幅 Mermaid，索引里标明每幅的状态 | `docs/架构图/` |
 | Agent 约束（Harness） | 根 `AGENTS.md`（按需加载）+ 分层 AGENT；含行为铁律、样式基底、项目内流程全文（有长链时） | `AGENTS.md`、`agent/` |
 | 项目特化入口 | 词表、角色细表、脚本清单，与架构约束隔离 | `docs/项目特化/` |
-| 踩坑与结晶 | QA 手册 + 已定案 UI 闸；同类坑升格硬约束 | `docs/QA手册/`、`admin/scripts/check-agreed-ui-defaults.py` |
+| 踩坑与结晶 | QA 手册 + 已定案 UI 闸 + 定稿锁硬闸；同类坑升格硬约束 | `docs/QA手册/`、`admin/scripts/check-agreed-ui-defaults.py`、`admin/sealed/` + `check-sealed-locks.py` |
 | 代码脚手架 | 官方 init 基线 + 经验增量，生成后用浏览器真实验收 | `vue/`、`server/` 等 |
 
 ## 流程
@@ -19,7 +19,7 @@
 2. **定原型**：从 6 个原型里选一个（[archetypes.md](archetypes.md)），没有匹配的就列差分、命名新原型。
 3. **填选型表** → **出架构图** → **生成分层 AGENT**（模板在 [templates/](templates/)）。
 4. **生成脚手架并验收**：`scaffold/init.py` 生成，`scaffold/verify.py` 验收。
-5. **机器自检与交付验收**。运行 `scaffold/check-harness.py --render`，再按[标准验收清单](templates/验收清单.md)核对交付范围、文件与运行证据，提交逐项结论。功能增量与生产上线继续使用这份清单。
+5. **机器自检与交付验收**。运行 `scaffold/check-harness.py --render`，再复制[标准验收清单](templates/标准验收清单.xlsx)到目标项目，核对交付范围、文件与运行证据，提交逐项结论。功能增量与生产上线继续使用这份清单。
 
 ## 原型与脚手架支持
 

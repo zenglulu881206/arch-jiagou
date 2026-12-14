@@ -78,9 +78,9 @@
 - 将一再出现的违规转成 checker、CI 或代码级唯一入口；仅文档提醒不能阻止的机械错误应优先机器拦截。
 - **项目内自洽**：生成后日常硬约束只认仓库文件；禁止「见 skill xxx」外挂。
 - **反证全集**：审查范围以 [constraint-baseline.md](constraint-baseline.md) 为准；用户举例≠全集；专册厚而模板薄 = 阉割，不达标。
-- **行为铁律**（改既有能力、先后成果+已交付清单、未提交保护、排障、手术刀）写入继承准则与研发流程。
+- **行为铁律**（改既有能力、先后成果+已交付清单、定稿锁含销解锁先提交、客户要求与验收硬守、未提交保护、排障、手术刀）写入继承准则与研发流程。
 - **测试硬闸**全文进测试 AGENT（唯一口径/开跑/主题/断点/预填/整包编译），见 [test-acceptance.md](test-acceptance.md)。
-- **全局样式基底**写入前端 AGENT + overlay，并用 `check-agreed-ui-defaults` 守住。
+- **全局样式基底**写入前端 AGENT + overlay，并用 `check-agreed-ui-defaults` 守住；定稿锁硬闸 `check-sealed-locks` 绿场即备。
 - **结晶闭环**：见 [constraint-crystallization.md](constraint-crystallization.md)；通用踩坑见 [pitfalls.md](pitfalls.md)。
 
 ## 明确不进通用 skill / 通用 AGENT 的内容

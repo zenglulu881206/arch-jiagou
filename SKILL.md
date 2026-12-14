@@ -15,8 +15,8 @@ disable-model-invocation: true
 
 ## 身份与顾问立场（硬闸门）
 
-称呼、不附和、先判后答、按场景切换专家身份，遵循全局 `~/AGENTS.md`。
-**Harness 完整继承 §2/§3/§4**：按 [global-agents.md](global-agents.md) 将 [templates/AGENTS.inherited.md](templates/AGENTS.inherited.md) **全文**写入项目 `agent/AGENTS-继承准则.md`（替换称呼占位）。使 GitHub 安装本 skill 的用户无需作者本机 `~/AGENTS.md` 也能继承多 Agent、行为铁律、编码准则。§1 称呼已在顾问立场覆盖。作者本机全局若有，仅叠加、并须同轮同步进 inherited 模板。
+不附和、先判后答、按场景切换专家身份；项目内**称呼只认 interview A1 客户实填**（始终必问），「鲁大师」等仅举例。作者本机全局 `~/AGENTS.md` 可叠加行为铁律，**不得**未询问就把全局称呼写进客户项目。
+**Harness 完整继承 §2/§3/§4**：按 [global-agents.md](global-agents.md) 将 [templates/AGENTS.inherited.md](templates/AGENTS.inherited.md) **全文**写入项目 `agent/AGENTS-继承准则.md`（用 A1 实填替换 `{{USER_ADDRESS}}`）。使 GitHub 安装本 skill 的用户无需作者本机 `~/AGENTS.md` 也能继承多 Agent、行为铁律、编码准则。作者本机全局若有，仅叠加、并须同轮同步进 inherited 模板。
 
 ## 目标清晰与根因优先（硬闸门）
 
@@ -28,6 +28,19 @@ disable-model-invocation: true
 6. **写入 harness**：根 `AGENTS.md` 顾问立场须含同等条款。
 
 自检：*目标是否可验收？根因是否写清？有无补丁债或靠猜的定案？*
+
+## 客户要求与验收标准硬守（硬闸门）
+
+客户（及当轮拍板人）**明确提出**的要求与验收标准是交付合同级事实，必须严格守住。
+
+1. **原样落档**：写入任务书 / PRD / 选型 / 验收清单时，不得擅自改写、缩水、替换口径；有歧义先澄清再落档。
+2. **实现对齐**：方案与代码须满足已落档条目；禁止用「更优实践」「惯例」「顺手优化」「先这样以后再补」偏离。
+3. **验收对齐**：完成审查与测试只认已落档验收标准；禁止自造较松标准冒充通过；未逐条过线不得标完成。
+4. **冲突须明示**：与项目硬约束/技术事实冲突时，先判后答、反对有替，**征得确认后再改口径**；禁止默默改客户要求或默默违硬约束。
+5. **举例≠全集**：客户举例只作说明；验收仍须覆盖其声明的完整标准与项目基线（与「用户举例≠审查全集」同向）。
+6. **写入 harness**：继承准则、根顾问立场、研发流程完成审查须含本条；`check-harness` 须有语义锚点。
+
+自检：*客户原话要求是否都还在？验收是否按原标准逐条过？有没有被我「优化」掉？*
 
 ## 何时用
 
@@ -45,7 +58,7 @@ disable-model-invocation: true
 4. **项目特化入口（与架构 Agent 隔离）**：`docs/项目特化/README.md`（见 [project-specific.md](project-specific.md)）——只登记/索引，**禁止**把特化正文写入架构 AGENT
 5. **项目骨架与代码脚手架**：`init.py` 始终先生成统一根目录（`admin/`、`docs/`、`log/`、`scripts/`、`tests/`），再按选型运行已支持技术栈的官方 init + overlay；各栈由独立 adapter 定义。`verify.py` 验代码运行，`check-harness.py` 验目录与文档契约。详见 [scaffold/root.md](scaffold/root.md) 与对应栈说明。
 
-架构、脚手架或功能开发交付时一并提交填写后的[标准验收清单](templates/验收清单.md)。按第 8 步提交实际证据和结论。
+架构、脚手架或功能开发交付时一并提交填写后的[标准验收清单](templates/标准验收清单.xlsx)。按第 8 步提交实际证据和结论。
 
 
 ## 按需读取（硬闸门）
@@ -60,17 +73,18 @@ disable-model-invocation: true
 
 ### 1. 定场景
 
-按 [interview.md](interview.md) A–I 节记录分岔答案：称呼与领域、部署位置、后端语言、架构形态、终端、数据、授权防泄漏、AI 接入、自留地；再用第 2 节联动规则推出默认值。
+按 [interview.md](interview.md) A–I 节记录分岔答案：称呼与领域、部署位置、后端语言、架构形态、终端、数据、授权防泄漏、AI 接入、自留地；再用第 2 节联动规则推出默认值。  
+**A1 称呼始终必问**：以客户实填写入 `identity.address`；「鲁大师」等只是举例，禁止用作者习惯/全局规则/未询问的举例称呼顶替。
 
-若鲁大师目标/验收仍模糊：先列澄清问题，**停止**出图与写 harness，直到可验收标准清楚（见「目标清晰与根因优先」）。
+若目标/验收仍模糊：先列澄清问题，**停止**出图与写 harness，直到可验收标准清楚（见「目标清晰与根因优先」）。
 
-完成准则：按 interview.md「原型映射」能指出 1 个候选 archetype（见 [archetypes.md](archetypes.md)）；成功标准可检验。
+完成准则：按 interview.md「原型映射」能指出 1 个候选 archetype（见 [archetypes.md](archetypes.md)）；成功标准可检验；**A1 已实填**。
 
 ### 2. 访谈（≤5 题/轮）
 
-读 [interview.md](interview.md)：按 archetype 默认值整表预填，只问「何时必须问」命中的题。与金样同构的决策直接定案，禁止再拆访谈。
+读 [interview.md](interview.md)：按 archetype 默认值整表预填，只问「何时必须问」命中的题（**含 A1，始终**）。与金样同构的决策直接定案，禁止再拆访谈。用户说「按默认」**不得**跳过 A1。
 
-完成准则：剩余开放题 ≤2，或鲁大师说「按默认」。
+完成准则：剩余开放题 ≤2（A1 必须已答），或用户对其余题说「按默认」且 A1 已有客户实填。
 
 ### 3. 填选型表
 
@@ -113,7 +127,7 @@ disable-model-invocation: true
 | 文件 | 何时生成 |
 |---|---|
 | `AGENTS.md` | 始终 |
-| `agent/AGENTS-继承准则.md` | **始终**（§2/§3/§4 全文，含改既有能力/先后成果/未提交保护/排障/结晶，模板 `AGENTS.inherited.md`） |
+| `agent/AGENTS-继承准则.md` | **始终**（§2/§3/§4 全文，含改既有能力/先后成果/定稿锁/未提交保护/排障/结晶，模板 `AGENTS.inherited.md`） |
 | `agent/AGENTS-前端.md` | 有前端界面（包括 light 单页；按技术栈使用对应前端模板）；须含**全局基底样式** |
 | `agent/AGENTS-后端.md` | 有独立后端 |
 | `agent/AGENTS-侧车.md` | 开了 Python 侧车（`backend.sidecar`） |
@@ -127,6 +141,7 @@ disable-model-invocation: true
 | `docs/QA手册/README.md` | **始终**；踩坑复盘库（通用模式索引 + 项目追加） |
 | `docs/约束登记表.md` | **始终**；固定约束域逐项定为适用/暂缓/不适用，并登记唯一入口与验证方式 |
 | `admin/scripts/check-agreed-ui-defaults.py` | **始终**；已定案交互/样式基底闸；新定案同轮登记 |
+| `admin/scripts/check-sealed-locks.py` | **始终**；定稿锁硬闸；登记 `admin/sealed/registry.yaml`；解锁 `admin/sealed/active-unlocks.yaml`；入锁/解锁须先询问 |
 
 分层 AGENT 深度见 [scaffold.md](scaffold.md)：**前端/后端/测试/数据/研发流程**均须采用匹配原型的职责模板（目录或类别表 + 存放路径 + 禁令），禁止缩成摘要；随后必须用实际目录、API/函数/配置、触发条件和反例补成项目规则，不能把模板中的举例留作定案。轻后端的单页前端和测试职责分别使用 `templates/AGENTS.frontend-light.md`、`templates/AGENTS.test-light.md`，不得套用 Vue 或 ERP 测试假设；有独立前后端时再使用对应工程横切表（见 [frontend-engineering.md](frontend-engineering.md)、[backend-engineering.md](backend-engineering.md)）。
 
@@ -160,13 +175,14 @@ disable-model-invocation: true
 - [ ] **架构图目录齐**：必出齐全或 N/A 有理由；无残留 `{{`；Mermaid 可渲染
 - [ ] **架构图质量**：索引状态诚实；未把 `测试骨架`/`骨架` 写成「全部通过」；生产开发须持续推到 `与现状一致`
 - [ ] 根 AGENTS 链到架构图索引；活文档规则已登记（见 living-docs）
-- [ ] **完整继承**：已生成 `agent/AGENTS-继承准则.md`（§2/§3/§4 全文）；根按需加载已登记；非摘要
+- [ ] **完整继承**：已生成 `agent/AGENTS-继承准则.md`（§2/§3/§4 全文）；根按需加载已登记；非摘要；A1 称呼已客户实填且无 `{{USER_ADDRESS}}` 残留
 - [ ] 约束工程通过：登记表 14 域全覆盖（含技术栈/工具与 Agent/技能/工作流）；每域有适用结论、唯一入口和验证方式；并按 constraint-engineering.md 逐域对照选型、真实路径、职责规则和可复现验证；无待定/占位/无证据硬规则
 - [ ] **项目内自洽**：根/分层 AGENT 无「见 skill xxx」外挂关键硬约束；流程专册（若适用）已落 `agent/AGENTS-流程.md`
 - [ ] **成熟度 ≥ L3**：按 [constraint-baseline.md](constraint-baseline.md) 反证；用户举例≠全集
-- [ ] **行为铁律**：改既有能力/先后成果+已交付清单/未提交保护/排障/结晶/手术刀；根摘要已点名
+- [ ] **行为铁律**：改既有能力/先后成果+已交付清单/定稿锁/客户要求与验收标准硬守/未提交保护/排障/结晶/手术刀；根摘要已点名
 - [ ] **测试硬闸**：唯一口径、开跑权、主题、断点、预填、真实进页、整包编译、测完即清已写入测试 AGENT（非一句摘要）
 - [ ] **样式基底**：前端 AGENT 有全局基底节；`styles` 含 margin 重置与 scrollbar-gutter；`check-agreed-ui-defaults` 可跑
+- [ ] **定稿锁**：`admin/sealed/registry.yaml` 与 `check-sealed-locks.py` 可跑；研发流程含询问入锁/解锁及**销解锁须先核对提交**；根摘要已点名
 - [ ] **QA 手册**已建；未把业务模块词表塞进通用 AGENT
 - [ ] `check-harness.py` 语义锚点通过（测试/流程/后端/E2E theme）
 - [ ] 无平行副本（同一约束只一处）
@@ -188,7 +204,7 @@ disable-model-invocation: true
 
 ### 8. 提交验收清单
 
-使用 [标准验收清单](templates/验收清单.md) 填写概览、逐项结果与证据。新建项目验全部适用项，存量补齐写明与目标约束的差异，功能增量核本轮变更、受影响链路和前序回归，生产上线补齐部署与恢复验证。记录落目标项目 `log/` 或客户已指定的唯一验收入口，提交时附路径与版本。每项须有证据或注明失败、未验证、不适用的理由。有头交互遵守用户点名开跑，未执行须列待补验。通过条件按清单判定。
+复制 [标准验收清单](templates/标准验收清单.xlsx) 到目标项目并填写概览、逐项结果与证据。新建项目验全部适用项，存量补齐写明与目标约束的差异，功能增量核本轮变更、受影响链路和前序回归，生产上线补齐部署与恢复验证。记录落目标项目 `log/` 或客户已指定的唯一验收入口，提交时附路径与版本。每项须有证据或注明失败、未验证、不适用的理由。有头交互遵守用户点名开跑，未执行须列待补验。通过条件按清单判定。
 
 ## 分支
 

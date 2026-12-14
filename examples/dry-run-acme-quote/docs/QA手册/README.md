@@ -14,8 +14,8 @@
 
 | 编号 | 摘要 | 项目固化入口 |
 |---|---|---|
-| P-BEH-01～06 | 先判后答；改既有能力先同意；先后成果保全；未提交保护；排障先本地测通；端口占用不另起 | 根 AGENTS / 继承准则 / 研发流程 |
-| P-UI-01～07 | body margin 重置；scrollbar-gutter；令牌；窄屏单入口；视口可滚；弹窗三类+公共组件；输入对齐 | 前端 AGENT + `styles/` / `components/common` |
+| P-BEH-01～07 | 先判后答；改既有能力先同意；先后成果保全；定稿锁（含销解锁先提交）；客户要求与验收硬守；未提交保护；排障先本地测通；端口占用不另起 | 根 AGENTS / 继承准则 / 研发流程 / sealed |
+| P-UI-01～09 | body margin 重置；scrollbar-gutter；令牌；窄屏单入口；视口可滚；弹窗三类+公共组件；输入对齐；禁内部说明；筛控件看全不压盖 | 前端 AGENT + `styles/` / `components/common` |
 | P-SVY-01～03 | 打开≠调研完成；菜单同名≠已复刻；第二域须按金样同构 | 研发流程 + research-survey / module-gold |
 | P-FE-01～05 | 前端不硬编码业务数据；筛选默认一致；搜索定位；请求竞态；高亮哨兵 | 前端 AGENT |
 | P-BE-01～05 | 禁 N+1；大 body；search_path；迁移不碰业务补数；前后端双闸 | 后端/数据 AGENT |

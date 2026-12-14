@@ -10,7 +10,7 @@
 1. **不进部署包**：整树 `admin/`、签发私钥、客户旧原始数据、本机调试库 dump。  
 2. **业务运行不得依赖 admin 中的文件**；现场无 `admin/` 时业务仍须可运行。  
 3. 禁止在业务代码树下平行堆放自留地能力（如 `server/**/deploy` 再藏签发私钥）。  
-4. E2E 只认本目录统一 launch（默认 `scripts/e2e_launch.py`）；已定案 UI 闸 `scripts/check-agreed-ui-defaults.py`。  
+4. E2E 只认本目录统一 launch（默认 `scripts/e2e_launch.py`）；已定案 UI 闸 `scripts/check-agreed-ui-defaults.py`；定稿锁硬闸 `scripts/check-sealed-locks.py`（登记 `admin/sealed/registry.yaml`，解锁 `admin/sealed/active-unlocks.yaml`；入锁/解锁须用户询问确认）。  
 5. 架构图：02 容器虚线外、07 密钥、08 部署须与本边界一致。
 
 ## 部署与容灾（有生产库时必写落点）
