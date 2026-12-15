@@ -71,6 +71,17 @@ disable-model-invocation: true
 
 ## 步骤
 
+### 0. 对齐 GitHub 版本（分发后硬建议）
+
+其他使用者从 GitHub 安装本 skill 后，须能与官方仓持续对齐。详见 [docs/安装与更新.md](docs/安装与更新.md)。
+
+1. 确认本 skill 目录是 **git clone**（存在 `.git`，`origin` 指向 `https://github.com/zenglulu881206/arch-jiagou.git`）。zip / 无 git 拷贝 → 无法自动对齐，先按文档改装。
+2. 有网络时先跑：`python3 <skill>/scaffold/update-skill.py`（落后则 fast-forward；已最新则无操作）。
+3. 仅探测：`python3 <skill>/scaffold/update-skill.py --check`（落后退出码 2）。
+4. **对齐的是 skill 本身**，不会自动改写使用者已生成的业务项目 harness；模板大变时按发版说明增量回写项目。
+
+无网 / 用户拒绝更新：注明「未对齐官方」后可继续，但不得假装已是最新版。
+
 ### 1. 定场景
 
 按 [interview.md](interview.md) A–I 节记录分岔答案：称呼与领域、部署位置、后端语言、架构形态、终端、数据、授权防泄漏、AI 接入、自留地；再用第 2 节联动规则推出默认值。  

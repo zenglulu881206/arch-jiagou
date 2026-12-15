@@ -9,6 +9,7 @@
 | 文件 | 何时读 |
 |---|---|
 | `SKILL.md` | 点名本 skill 后始终先读 |
+| `docs/安装与更新.md` / `scaffold/update-skill.py` | 步骤 0 对齐 GitHub；分发安装说明 |
 | `global-agents.md` | 生成/审查「§2–4 完整继承」时 |
 | `templates/AGENTS.inherited.md` | 生成 `agent/AGENTS-继承准则.md` 时**整份采用** |
 | `archetypes.md` | 定场景 / 锁原型 |
