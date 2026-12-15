@@ -73,6 +73,8 @@
 | 样式/壳唯一入口；禁平行皮；展示数字只读源头 | 前端 AGENT | 审查 + 双端验收 |
 | 工程横切：request/分页/竞态/防抖/鉴权态 | 前端 AGENT | 有唯一入口登记 |
 | 正式环境不硬编码业务字典/菜单 | 前端 AGENT | 审查 |
+| **目标客户立场**（禁内部黑话）+ `check-operator-copy` | 前端 AGENT + 根 AGENTS | 完成审查必跑 |
+| **commons 优先**（抽屉/空态加品/选择器） | 前端 AGENT + CATALOG | check-commons + agreed-ui |
 
 ### C2. 调研（有旧系统/复刻时）
 
