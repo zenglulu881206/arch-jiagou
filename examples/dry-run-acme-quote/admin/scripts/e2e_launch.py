@@ -15,7 +15,7 @@ from contextlib import contextmanager
 
 from playwright.sync_api import sync_playwright
 
-STEP_MS = 800
+STEP_MS = 500
 # 窄屏断点与前端 AGENT / tokens 对齐（验收双端时用）
 PHONE_BP_PX = 768
 

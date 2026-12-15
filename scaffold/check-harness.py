@@ -218,7 +218,7 @@ def check_semantic_anchors(root: Path, sel: dict):
             ("开跑", "开跑权"),
             ("Playwright", "Playwright"),
             ("Chrome", "Chrome"),
-            ("0.8", "动作间隔 0.8"),
+            ("0.5", "动作间隔 0.5"),
             ("测试主题", "测试主题"),
             ("断点", "断点双端"),
             ("预填", "数据预填"),
@@ -271,8 +271,8 @@ def check_semantic_anchors(root: Path, sel: dict):
         lt = read(launch)
         if "theme" not in lt:
             fail("[E2E] e2e_launch.py 须支持测试主题 theme")
-        if "800" not in lt and "STEP_MS" not in lt:
-            fail("[E2E] e2e_launch.py 须默认动作间隔约 0.8s")
+        if "500" not in lt and "STEP_MS" not in lt:
+            fail("[E2E] e2e_launch.py 须默认动作间隔约 0.5s")
 
 
 def check_constraint_register(root: Path):

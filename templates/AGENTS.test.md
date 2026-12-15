@@ -15,7 +15,7 @@
 
 1. `channel="chrome"`，有头。  
 2. 最大化 + `no_viewport=True`；窗在对话旁对照。  
-3. 间隔默认 **{{STEP_SEC}}** 秒（默认 **0.8**）；禁默改加速。  
+3. 间隔默认 **{{STEP_SEC}}** 秒（默认 **0.5**）；禁默改加速。  
 4. 完整权限；系统打印框须 stub。  
 5. 新脚本必须复用统一 launch 与间隔；禁第二套。  
 6. 先脚本后点测。  
@@ -43,7 +43,7 @@
 
 ```text
 {{ADMIN_OR_TEST_ROOT}}/          # 常为 admin/scripts/（不进客户包）
-|-- e2e_launch.py               # 统一 launch（须支持 theme、0.8s、Chrome 有头）
+|-- e2e_launch.py               # 统一 launch（须支持 theme、0.5s、Chrome 有头）
 |-- closed_loop/                 # 或等价闭环脚本
 |   |-- e2e_common.py
 |   `-- <域>_*.py

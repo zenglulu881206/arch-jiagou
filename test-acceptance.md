@@ -20,7 +20,7 @@
 
 1. Playwright + 本机 Chrome（`channel="chrome"`），有头。  
 2. 最大化（`--start-maximized` + `no_viewport=True`）；窗在对话侧旁对照。  
-3. 动作间隔默认 **0.8s**（`slow_mo=800` 与步骤 pause 同口径）；禁默改加速。  
+3. 动作间隔默认 **0.5s**（`slow_mo=500` 与步骤 pause 同口径）；禁默改加速。  
 4. 完整权限；会弹系统打印时须 stub `window.print`。  
 5. 统一 launch（默认 `admin/scripts/e2e_launch.py`）；禁私造第二套。  
 6. 先脚本后点测；禁空手点页面冒充闭环。  
@@ -74,4 +74,4 @@
 
 ## 7. 写入 harness
 
-测试 AGENT 须含 §0～6 二级标题与硬句；研发流程须链开跑权与整包编译；launch 支持 `theme` 与 0.8s。
+测试 AGENT 须含 §0～6 二级标题与硬句；研发流程须链开跑权与整包编译；launch 支持 `theme` 与 0.5s。
