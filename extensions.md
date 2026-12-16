@@ -29,7 +29,7 @@
 
 | 扩展 | 何时升格 | 样板 ERP 入口 |
 |---|---|---|
-| 能力装配（开闭已登记环） | 一客一流程差异 | 能力装配 PRD |
+| 能力装配（开闭已登记环） | 一客一流程/交互差异 | 能力装配 PRD；skill 金样 [capability-assembly.md](capability-assembly.md)（三分 Tab） |
 | 模块流程图（讲解图≠进度） | 要对业务讲清链 | 模块流程图 PRD + moduleflow |
 | 新手引导 Tour 同步 | 有引导且改入口 | 新手引导 PRD + check-guides |
 | 列表字段配置（跟账号） | 多角色抱怨列 | 列表字段配置 PRD |

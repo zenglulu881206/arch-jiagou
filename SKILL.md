@@ -101,7 +101,7 @@ disable-model-invocation: true
 
 对 [axes.md](axes.md) 每一轴给出：**选定 / 否决项 / 代价一句**。加密见 [crypto-license.md](crypto-license.md)。
 
-若项目有持久化数据：必读 [dual-source-docs.md](dual-source-docs.md)，按客户既有规范或底座模板建立唯一入口与字段词典；若为 ERP/多单据链，另读 [flow-family.md](flow-family.md)、[module-gold.md](module-gold.md)、[data-protection.md](data-protection.md)、[test-acceptance.md](test-acceptance.md)；
+若项目有持久化数据：必读 [dual-source-docs.md](dual-source-docs.md)，按客户既有规范或底座模板建立唯一入口与字段词典；若为 ERP/多单据链，另读 [flow-family.md](flow-family.md)、[module-gold.md](module-gold.md)、[data-protection.md](data-protection.md)、[test-acceptance.md](test-acceptance.md)；若轴 13 选定开闭已登记业务能力，另读 [capability-assembly.md](capability-assembly.md)（设置页「能力装配」三分 Tab、四套同源；与 [capabilities.md](capabilities.md) 技术能力库分轨）；
 有独立前端：读 [frontend-engineering.md](frontend-engineering.md)（分页 / 异步竞态 / 队列 / 鉴权态 / 防抖防重 / 缓存）；有独立后端：读 [backend-engineering.md](backend-engineering.md)（并发锁 / 负载资源 / 性能 / 对抗审查）。
 选型表轴 1/2/6/9/10/11/12 写明升格范围。**清单均为举例，按场景扩展，禁止当成封闭枚举。**
 若要做手机系统通知 / 主屏幕推送：必读 [web-push-pwa.md](web-push-pwa.md)，前后端 AGENT 写入投递总线、订阅跟账号、深链同口径；事件目录与 openPath 落项目特化，禁止把业务事件码抄进通用 AGENT。

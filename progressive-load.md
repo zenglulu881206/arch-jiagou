@@ -29,6 +29,7 @@
 | `companion/ponytail/SKILL.md` | 安装或审查 ponytail（马尾辫）伴生包时 |
 | `crypto-license.md` | 轴 11 或出图 07 |
 | `flow-family.md` | ERP/多单据链；写流程摘要进 harness |
+| `capability-assembly.md` | 轴 13 选定「开闭已登记能力」、写能力装配设置页/三分 Tab/四套同源，或样板 ERP 回写轴 13 时 |
 | `module-gold.md` | 第二域/数据范围/金样入口 |
 | `dual-source-docs.md` | 有持久化数据项目的双说明书；写数据 AGENT、字段词典或新增字段规范 |
 | `data-protection.md` | 轴 9；写数据 AGENT 落表/ID/模式 |

@@ -19,7 +19,7 @@
 | 10 文档入口 | AGENTS 按需加载表 + docs 唯一入口 |
 | 11 授权 | 申请码 RSA-OAEP；license 验签；私钥 admin/encrypt |
 | 12 验收 | Chrome+Playwright；多帐核对；测完即清 |
-| 13 能力装配 | 开闭已登记能力，非 BPM |
+| 13 能力装配 | 开闭已登记能力，非 BPM；设置页「能力装配」三分 Tab（流程/可视化/全局）；配置 `process.capabilities`；PRD=`系统设置-能力装配PRD` |
 
 ## 仓库入口映射
 

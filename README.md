@@ -82,7 +82,7 @@ python3 $S/scaffold/verify.py --selection $S/examples/dry-run-acme-quote/SELECTI
 | `global-agents.md` + `templates/AGENTS.inherited.md` | **完整继承**§2/§3/§4（GitHub 用户不依赖作者 `~/AGENTS.md`） |
 | `scaffold/` | 脚手架说明、overlay 增量、`init.py` / `verify.py` / `check-harness.py` / **`update-skill.py`** |
 | `docs/安装与更新.md` | 分发契约、clone 安装、对齐 GitHub、可选定时任务 |
-| 其余 `*.md` | 专册：流程族、模块金样、双说明书、数据保护、**数据容灾**、**部署运维**、**伴生 skills**、前后端工程横切、Web Push、手机 PDF、钉钉、测试验收、踩坑、活文档等 |
+| 其余 `*.md` | 专册：流程族、**能力装配**（业务开闭三分 Tab）、模块金样、双说明书、数据保护、**数据容灾**、**部署运维**、**伴生 skills**、前后端工程横切、Web Push、手机 PDF、钉钉、测试验收、踩坑、活文档等 |
 | `companion/ponytail/` | 马尾辫（ponytail）随仓分发；`install-companion-skills.sh` 链到各 Agent |
 | `scaffold/install-companion-skills.sh` / `check-companion-skills.py` | 默认安装/自检 grillme、马尾辫、find-skills 等 |
 | `examples/` | 绿场演练（acme-quote）与样板 ERP 金样说明 |
