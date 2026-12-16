@@ -36,6 +36,7 @@
 | 公式 | `docs/计算公式说明书.md` |
 | 库结构 | `docs/数据库说明书.md` |
 | 权限 PRD | `docs/PRD及测试用例/系统设置-用户角色权限PRD.md` |
+| 能力装配 PRD | `docs/PRD及测试用例/系统设置-能力装配PRD.md`（v2 三分 Tab；skill 金样 `capability-assembly.md`） |
 | 部署 SOP | `docs/打包部署/打包部署SOP.md` |
 
 ## 已填标准图（金样正文）
