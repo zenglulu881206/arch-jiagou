@@ -191,7 +191,7 @@ disable-model-invocation: true
 - [ ] **项目内自洽**：根/分层 AGENT 无「见 skill xxx」外挂关键硬约束；流程专册（若适用）已落 `agent/AGENTS-流程.md`
 - [ ] **成熟度 ≥ L3**：按 [constraint-baseline.md](constraint-baseline.md) 反证；用户举例≠全集
 - [ ] **行为铁律**：改既有能力/先后成果+已交付清单/定稿锁/客户要求与验收标准硬守/未提交保护/排障/结晶/手术刀；根摘要已点名
-- [ ] **测试硬闸**：唯一口径、开跑权、主题、断点、预填、真实进页、整包编译、测完即清已写入测试 AGENT（非一句摘要）
+- [ ] **测试硬闸**：唯一口径、开跑权、主题、断点双端（视口）、**已通过落档与步骤断点续测**、预填、真实进页、整包编译、测完即清已写入测试 AGENT（非一句摘要；两「断点」须分词）
 - [ ] **样式基底**：前端 AGENT 有全局基底节；`styles` 含 margin 重置与 scrollbar-gutter；`check-agreed-ui-defaults` 可跑
 - [ ] **定稿锁**：`admin/sealed/registry.yaml` 与 `check-sealed-locks.py` 可跑；研发流程含询问入锁/解锁及**销解锁须先核对提交**；根摘要已点名
 - [ ] **QA 手册**已建；未把业务模块词表塞进通用 AGENT

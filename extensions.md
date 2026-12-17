@@ -10,7 +10,7 @@
 | 模块金样 PRD | [module-gold.md](module-gold.md) | 第二域复用范式 / 数据范围 |
 | 公式 + 数据库双事实源 | [dual-source-docs.md](dual-source-docs.md) | ERP/账本类立项即建骨架 |
 | 数据保护与落表（ID/模式/删除作废…） | [data-protection.md](data-protection.md) | 有持久化即读；类别可扩展 |
-| 测试与验收（唯一口径/开跑/主题/断点/预填/整包编译） | [test-acceptance.md](test-acceptance.md) | 有 UI 闭环即读；**全文进测试 AGENT**，禁阉割成摘要 |
+| 测试与验收（唯一口径/开跑/主题/视口断点/步骤断点续测/预填/整包编译） | [test-acceptance.md](test-acceptance.md) | 有 UI 闭环即读；**全文进测试 AGENT**，禁阉割成摘要 |
 | 约束成熟度反证全集 | [constraint-baseline.md](constraint-baseline.md) | 绿场宣称完成前；逆向补齐时 |
 | 前端工程横切（分页/异步竞态/队列/鉴权态/防抖防重/缓存） | [frontend-engineering.md](frontend-engineering.md) | 有独立前端即读；类别可扩展 |
 | 后端工程横切（并发锁/负载资源/性能高效/对抗审查） | [backend-engineering.md](backend-engineering.md) | 有独立后端即读；类别可扩展 |
