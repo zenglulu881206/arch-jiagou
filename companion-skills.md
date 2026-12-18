@@ -12,6 +12,7 @@
 | 找第三方 skill | 无发现面 | **find-skills** |
 | 模块边界/加深设计 | 有 scaffold 分层 | **codebase-design** / **domain-modeling** |
 | React/组合式前端性能 | 本 skill 默认 Vue 金样，跨栈前端仍要主流实践 | **vercel-react-best-practices** 等 |
+| 外部 UI skill 编排（落地页/评审/质检） | `frontend-ui` 只管项目壳令牌，不选 taste 等 | **ui-skill-router**；日常写页不触发 |
 | 编码行为底线 | 继承准则已含 Karpathy 精神 | **karpathy-guidelines** 作可点名 skill |
 
 ## 2. 默认必装包（Required）
@@ -38,9 +39,11 @@
 | **prototype** | 多方案 UI 原型对比 | `mattpocock/skills@prototype` |
 | **vercel-react-best-practices** | React/Next 性能与写法 | `vercel-labs/agent-skills@vercel-react-best-practices` |
 | **vercel-composition-patterns** | 组件组合 API、布尔 prop 膨胀 | `vercel-labs/agent-skills@vercel-composition-patterns` |
+| **ui-skill-router** | 前端 UI/UX 任务选主 skill 与流水线 | 本仓库 `companion/ui-skill-router/`（见 [ui-skill-router.md](ui-skill-router.md)） |
 | **code-editing** | Codex/多 Agent 改码路径声明 | 作者 Codex 技能树（按环境） |
 
-Vue 为主的项目仍建议装 Vercel React 两包作**跨栈参考**，不强制改栈；写 Vue 时优先本 skill 的 `frontend-ui.md` / `frontend-engineering.md`。
+Vue 为主的项目仍建议装 Vercel React 两包作**跨栈参考**，不强制改栈；写 Vue / B 端页时优先本 skill 的 `frontend-ui.md` / `frontend-engineering.md`，**不要**为此打开 ui-skill-router。  
+仅落地页质感、外部设计系统、正式 UX 评审、无障碍专项（或用户点名）时触发 `ui-skill-router`，再进入其选定的 managed skill；缺包则 `find-skills` 或按路由降级。
 
 ## 4. 真实可用判定（硬）
 
@@ -76,7 +79,7 @@ bash <arch-jiagou>/scaffold/install-companion-skills.sh
 ## 6. 安装纪律
 
 1. 优先官方 `skills` CLI（`-g -y`，按需 `-a` 指定 Agent）。  
-2. ponytail 无 registry 包：由 `install-companion-skills.sh` 从本仓库 `companion/ponytail` **链到** `~/.agents/skills/ponytail`（并尽量链到 Claude/Codex）。  
+2. ponytail / ui-skill-router 无 registry 包：由 `install-companion-skills.sh` 从本仓库 `companion/<name>` **链到** `~/.agents/skills/<name>`（并尽量链到 Claude/Codex）；推荐包需加 `--with-recommended`。  
 3. 修断链：若 `~/.claude/skills/grill-me` 指向不存在的路径，安装脚本须重建。  
 4. 国内网络：`skills add` 走 GitHub；失败则提示手动 clone 到 `~/.agents/repos/` 再链。  
 5. 不把第三方 skill 私钥或客户项目路径写进本专册。
@@ -88,3 +91,5 @@ bash <arch-jiagou>/scaffold/install-companion-skills.sh
 - [ ] 新开对话：用户说「用马尾辫改这段」→ Agent 读取 ponytail `SKILL.md`  
 - [ ] 用户说「grillme 压测这个方案」→ 进入逐题拷问，一次一问  
 - [ ] 与 arch-jiagou 同会话：选型仍走 arch；压测走 grill；实现极简走 ponytail  
+- [ ] 用户说「做个落地页 / 正式评审这个页 / 无障碍走查」→ 先读 `ui-skill-router` 再进选定 UI skill  
+- [ ] 用户说「按金样改销售订单抽屉 / 补 AGENTS-前端 UI 表」→ **只**走 `frontend-ui`，不加载 ui-skill-router  

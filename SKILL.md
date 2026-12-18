@@ -241,7 +241,8 @@ disable-model-invocation: true
 - 主屏幕 Web Push（苹果/PWA）：[web-push-pwa.md](web-push-pwa.md) 〔A〕
 - 手机端 PDF 下载（Chrome Headless）：[mobile-print-pdf.md](mobile-print-pdf.md) 〔A〕
 - 钉钉企业内部应用（免登/工作通知）：[dingtalk-corp-app.md](dingtalk-corp-app.md) 〔A〕
-- 样式与 UI：[frontend-ui.md](frontend-ui.md) 〔A〕
+- 样式与 UI（项目壳/令牌/双端硬闸）：[frontend-ui.md](frontend-ui.md) 〔A〕
+- 外部 UI skill 路由（落地页/评审/质检；日常写页不读）：[ui-skill-router.md](ui-skill-router.md) 〔B〕
 - 前端工程横切：[frontend-engineering.md](frontend-engineering.md) 〔A〕
 - 后端工程横切：[backend-engineering.md](backend-engineering.md) 〔A〕
 - 规范调研：[research-survey.md](research-survey.md) 〔A〕

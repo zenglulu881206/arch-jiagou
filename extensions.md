@@ -14,7 +14,8 @@
 | 约束成熟度反证全集 | [constraint-baseline.md](constraint-baseline.md) | 绿场宣称完成前；逆向补齐时 |
 | 前端工程横切（分页/异步竞态/队列/鉴权态/防抖防重/缓存） | [frontend-engineering.md](frontend-engineering.md) | 有独立前端即读；类别可扩展 |
 | 后端工程横切（并发锁/负载资源/性能高效/对抗审查） | [backend-engineering.md](backend-engineering.md) | 有独立后端即读；类别可扩展 |
-| 全局样式基底 + 已定案 UI 闸 | [frontend-ui.md](frontend-ui.md)、`check-agreed-ui-defaults.py` | 有前端即写入；开局即用 |
+| 全局样式基底 + 已定案 UI 闸 | [frontend-ui.md](frontend-ui.md)、`check-agreed-ui-defaults.py` | 有前端即写入；开局即用；日常写页只认本条 |
+| 外部 UI skill 路由（防与 frontend-ui 打架） | [ui-skill-router.md](ui-skill-router.md)、`companion/ui-skill-router/` | 仅落地页/外部设计系统/正式评审/无障碍专项；不替代壳令牌 |
 | 定稿锁（询问入锁 + 硬闸） | `admin/sealed/`、`check-sealed-locks.py`；继承准则 §3.23；研发流程 | 绿场即写入空 registry；功能完善后询问入锁 |
 | 通用踩坑 + 约束结晶 | [pitfalls.md](pitfalls.md)、[constraint-crystallization.md](constraint-crystallization.md) | 绿场即建 QA 手册；第 2 次同类坑升格 |
 | 项目内流程全文（禁外挂 skill） | [templates/AGENTS.flow.md](templates/AGENTS.flow.md) | 有长链即写入 `agent/AGENTS-流程.md` |

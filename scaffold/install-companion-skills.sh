@@ -75,6 +75,12 @@ ensure_ponytail() {
   link_skill "$src" "ponytail"
 }
 
+ensure_ui_skill_router() {
+  local src="${ROOT}/companion/ui-skill-router"
+  [[ -f "${src}/SKILL.md" ]] || die "仓库缺少 companion/ui-skill-router/SKILL.md"
+  link_skill "$src" "ui-skill-router"
+}
+
 skills_add() {
   # skills_add <package@skill>
   local pkg="$1"
@@ -144,6 +150,8 @@ fi
 
 log "== 安装伴生 skills =="
 ensure_ponytail
+# 本仓库自带 companion：零网络成本，默认链接；check 仍标 recommended（缺则 WARN）
+ensure_ui_skill_router
 relink_arch
 install_required_via_cli
 relink_from_mattpocock

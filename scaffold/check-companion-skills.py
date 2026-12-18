@@ -39,6 +39,7 @@ RECOMMENDED = [
     ("prototype", ("prototype",)),
     ("vercel-react-best-practices", ("vercel-react-best-practices",)),
     ("vercel-composition-patterns", ("vercel-composition-patterns",)),
+    ("ui-skill-router", ("ui-skill-router", "UI路由")),
 ]
 
 

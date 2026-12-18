@@ -27,6 +27,7 @@
 | `deploy-ops.md` | 一键升级、config 深合并、静默切换与回滚、SSH 流式日志时 |
 | `companion-skills.md` | 默认伴生 skill（马尾辫/grillme/调研前端）安装、自检、真实可用判定时 |
 | `companion/ponytail/SKILL.md` | 安装或审查 ponytail（马尾辫）伴生包时 |
+| `ui-skill-router.md` / `companion/ui-skill-router/SKILL.md` | **仅**落地页质感/外部设计系统/正式 UX 评审/无障碍专项或点名 UI 路由时读；日常 B 端写页与写前端 AGENT **不读**（走 frontend-ui） |
 | `crypto-license.md` | 轴 11 或出图 07 |
 | `flow-family.md` | ERP/多单据链；写流程摘要进 harness |
 | `capability-assembly.md` | 轴 13 选定「开闭已登记能力」、写能力装配设置页/三分 Tab/四套同源，或样板 ERP 回写轴 13 时 |
@@ -43,7 +44,7 @@
 | `pitfalls.md` | 写入 QA 手册开局索引、强化样式/行为少走弯路条款时；**禁止**把业务模块词表抄进通用 AGENT |
 | `templates/AGENTS.flow.md` | 有长链时生成项目内 `agent/AGENTS-流程.md` |
 | `templates/QA手册.README.md` | 写入 `docs/QA手册/README.md` 时 |
-| `frontend-ui.md` | 写前端 UI/PC/手机节时 |
+| `frontend-ui.md` | 写/改前端 AGENT 的 UI/PC/手机节、业务页对齐壳与令牌、修平行皮肤时；**不含**外部 UI skill 选型（那是 ui-skill-router） |
 | `frontend-engineering.md` | 写/审前端分页、异步竞态、队列、鉴权态、防抖防重、状态缓存节时 |
 | `backend-engineering.md` | 写/审后端并发与锁、负载资源、性能高效、对抗审查与安全韧性节时 |
 | `web-push-pwa.md` | 主屏幕 Web Push / 苹果通知 / 推送深链选型或写入前后端 AGENT 时；与钉钉通知通道并列时对照读 |
