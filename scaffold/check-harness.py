@@ -154,11 +154,13 @@ def check_root(root: Path):
             ("先后成果保全", "§3.17 先后成果保全"),
             ("未提交工作区保护", "§3.18 未提交工作区保护"),
             ("排障先本地", "§3.19 排障先本地测通"),
-            ("约束结晶", "§3.20 约束结晶"),
-            ("删除代码", "§3.21 删除代码谨慎"),
-            ("举例", "§3.22 举例≠全集"),
-            ("定稿锁", "§3.23 定稿锁"),
-            ("客户要求与验收标准硬守", "§3.24 客户要求与验收标准硬守"),
+            ("动生产库", "§3.20 动生产库须先本地还原测通"),
+            ("updated_at", "§3.21 数据修复禁止改业务更新时间"),
+            ("约束结晶", "§3.22 约束结晶"),
+            ("删除代码", "§3.23 删除代码谨慎"),
+            ("举例", "§3.24 举例≠全集"),
+            ("定稿锁", "§3.25 定稿锁"),
+            ("客户要求与验收标准硬守", "§3.26 客户要求与验收标准硬守"),
             ("外科手术式改动", "§4.3 手术刀"),
         ]:
             if needle not in it:
@@ -242,10 +244,17 @@ def check_semantic_anchors(root: Path, sel: dict):
             ("客户要求与验收标准硬守", "客户要求与验收标准硬守"),
             ("整包编译", "整包编译"),
             ("排障", "排障本地测通"),
+            ("动生产库", "动生产库本地还原测通"),
+            ("动前", "动生产库 Excel 动前底账"),
             ("步骤断点续测", "步骤断点续测完成审查"),
         ]:
             if needle not in workflow:
                 fail(f"[流程语义] AGENTS-研发流程.md 缺少「{label}」")
+    data_agent = root / "agent/AGENTS-数据.md"
+    if data_agent.exists():
+        data_txt = read(data_agent)
+        if data_txt and "updated_at" not in data_txt and "更新时间" not in data_txt:
+            fail("[数据语义] AGENTS-数据.md 缺少业务更新时间/`updated_at` 修复禁改硬句（疑似未继承）")
     if sel.get("backend"):
         be = read(root / "agent/AGENTS-后端.md")
         if "整包编译" not in be and "go build ./..." not in be:

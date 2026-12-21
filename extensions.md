@@ -15,7 +15,8 @@
 | 前端工程横切（分页/异步竞态/队列/鉴权态/防抖防重/缓存） | [frontend-engineering.md](frontend-engineering.md) | 有独立前端即读；类别可扩展 |
 | 后端工程横切（并发锁/负载资源/性能高效/对抗审查） | [backend-engineering.md](backend-engineering.md) | 有独立后端即读；类别可扩展 |
 | 全局样式基底 + 已定案 UI 闸 | [frontend-ui.md](frontend-ui.md)、`check-agreed-ui-defaults.py` | 有前端即写入；开局即用；日常写页只认本条 |
-| 外部 UI skill 路由（防与 frontend-ui 打架） | [ui-skill-router.md](ui-skill-router.md)、`companion/ui-skill-router/` | 仅落地页/外部设计系统/正式评审/无障碍专项；不替代壳令牌 |
+| DESIGN.md 视觉语种种子（awesome-design-md） | [design-md-seed.md](design-md-seed.md) | 无客户 VI、要「像某品牌」时先选种；Stage 0，不与 taste/ui-ux-pro-max 抢生成 |
+| 外部 UI skill 路由（防与 frontend-ui / 种子打架） | [ui-skill-router.md](ui-skill-router.md)、`companion/ui-skill-router/` | 仅落地页/外部设计系统/正式评审/无障碍专项；不替代壳令牌；服从已有 DESIGN.md |
 | 定稿锁（询问入锁 + 硬闸） | `admin/sealed/`、`check-sealed-locks.py`；继承准则 §3.23；研发流程 | 绿场即写入空 registry；功能完善后询问入锁 |
 | 通用踩坑 + 约束结晶 | [pitfalls.md](pitfalls.md)、[constraint-crystallization.md](constraint-crystallization.md) | 绿场即建 QA 手册；第 2 次同类坑升格 |
 | 项目内流程全文（禁外挂 skill） | [templates/AGENTS.flow.md](templates/AGENTS.flow.md) | 有长链即写入 `agent/AGENTS-流程.md` |
@@ -23,6 +24,7 @@
 | 手机端 PDF 下载（Chrome Headless） | [mobile-print-pdf.md](mobile-print-pdf.md) | 手机/微信要下载或转发 PDF；或生产中文方框、部署因装浏览器卡住 |
 | 钉钉企业内部应用（免登 / 工作通知） | [dingtalk-corp-app.md](dingtalk-corp-app.md) | 钉钉工作台免登或工作通知；跨项目移植四键与 userid 映射 |
 | 数据容灾与备份（双轨 · 密钥成对） | [data-disaster-recovery.md](data-disaster-recovery.md) | 有生产持久化库；清空/异地镜像/成对恢复 |
+| 动生产库修复纪律（备份·本地还原·Excel） | [prod-data-repair.md](prod-data-repair.md) | 凡写生产库修数/改号/清洗；与排障「答部署」分轨 |
 | 打包部署运维（深合并 · 静默切换） | [deploy-ops.md](deploy-ops.md) | 有一键部署；升级保 config、短切、失败回滚 |
 | 默认伴生 skills（马尾辫 · Grill · 前端） | [companion-skills.md](companion-skills.md) | 装 arch 后必检；真实场景可触发 |
 

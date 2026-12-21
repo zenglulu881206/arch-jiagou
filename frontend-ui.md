@@ -3,29 +3,34 @@
 写入 `agent/AGENTS-前端.md` 时必须有 **「全局基底样式」**、**「全站 UI 统一」** 与 **「PC / 手机」** 三节（可用本文件结构）。下列条目是**类别举例**，新项目按场景增删，禁止当成封闭清单；也禁止各页另造平行皮肤。  
 **禁止**写入销售/采购等业务模块专属交互；只收壳、令牌、布局与通用控件纪律。
 
-## 与 ui-skill-router 的职责边界（硬 · 防打架）
+## 与 ui-skill-router / DESIGN.md 种子的职责边界（硬 · 防打架）
 
-| | **本专册 `frontend-ui`** | **`ui-skill-router`** |
-|---|---|---|
-| **管什么** | 项目内硬约束：令牌、壳、公共组件、PC/手机、操作者文案、已定案 UI 闸；写入 `AGENTS-前端` | 外部 UI skill 编排：在 taste / ui-ux-pro-max / impeccable / jakubkrehel 里**选一个主驱动**并跑流水线 |
-| **产物** | Harness 条款 + 代码落点（`styles/` / `layouts/` / `components/common/`） | 路由结论 + 被选 skill 的方案/评审/质检报告 |
-| **默认谁接管** | **B 端/ERP 日常写页、改表单表格、对齐金样、修样式一致性** → **只读本专册**，不启动 router | 仅当任务明确要「外部视觉生成 / UX 评审仪式 / 无障碍专项审计」时 |
+三层各管一段，**禁止**把 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 当成第 5 个并行「生成 skill」：
 
-**本专册独占（禁止因此去读 router / 加载 4 个 UI skill）：**
+| | **`design-md-seed`（awesome）** | **本专册 `frontend-ui`** | **`ui-skill-router`** |
+|---|---|---|---|
+| **管什么** | 从真实品牌目录**选定一份** `DESIGN.md` 作视觉语种种子 | 项目内硬约束：令牌、壳、公共组件、PC/手机、操作者文案、已定案 UI 闸；写入 `AGENTS-前端` | 外部 UI skill 编排：在 taste / ui-ux-pro-max / impeccable / jakubkrehel 里**选一个主驱动**并跑流水线 |
+| **产物** | 项目根（或登记路径）`DESIGN.md` + SELECTION `frontend.design_md` | Harness 条款 + 代码落点（`styles/` / `layouts/` / `components/common/`） | 路由结论 + 被选 skill 的方案/评审/质检报告 |
+| **默认谁接管** | 绿场/大改视觉且**无客户 VI**、要「像某品牌」时先选种 | **B 端/ERP 日常写页、改表单表格、对齐金样、修样式一致性** → **只读本专册**，不启动 router | 仅当任务明确要「外部视觉生成 / UX 评审仪式 / 无障碍专项审计」时 |
 
-- 写/改 `AGENTS-前端`、定令牌与样式入口、落全局基底
+细则与选种表见 [design-md-seed.md](design-md-seed.md)。优先级：`AGENTS-前端` / 令牌闸 **>** 已落地 `DESIGN.md` **>** 主 UI skill **>** 辅助 skill。
+
+**本专册独占（禁止因此去读 router / 加载 4 个 UI skill / 重翻 awesome 换品牌）：**
+
+- 写/改 `AGENTS-前端`、定令牌与样式入口、落全局基底（若已有 DESIGN.md 种子，令牌须映射该文件，不另起主色）
 - 业务页按已有壳/commons/金样实现或微调（列表、抽屉、筛选、单据皮）
 - 修平行皮肤、控件重叠截断、操作者文案、已定案 UI 闸
 - arch 选型步骤里「有前端 → 写入前端 AGENT UI 节」
 
-**才交给 router（本专册只作资产约束，不代替路由）：**
+**才交给种子专册 / router（本专册只作资产约束，不代替选种或路由）：**
 
+- 无 VI、要定视觉语种 → Read [design-md-seed.md](design-md-seed.md)，落入 `DESIGN.md` 后再写令牌
 - 用户点名 `ui-skill-router` / UI 路由
 - 营销落地页、品牌官网、要「去 AI 模板感」的视觉重做
 - 从零搭一套可长期迭代的后台设计系统（且用户明确要外部 skill，而非只写 AGENT）
 - 对已有界面做正式 UX 评审 / 交付前无障碍·对比度·排版专项质检
 
-交接规则：命中上表「交给 router」时，Read [ui-skill-router.md](ui-skill-router.md)；router 与一切外部 UI skill 的输出**不得覆盖**本专册与项目前端 AGENT 已定令牌/壳/commons/已定案闸。日常 B 端写页**禁止**「为了好看」自动拉起 taste / ui-ux-pro-max。
+交接规则：命中「交给 router」时，Read [ui-skill-router.md](ui-skill-router.md)；router 与一切外部 UI skill 的输出**不得覆盖**本专册与项目前端 AGENT 已定令牌/壳/commons/已定案闸，也**不得**在已有 `DESIGN.md` 时另起语种。日常 B 端写页**禁止**「为了好看」自动拉起 taste / ui-ux-pro-max，也**禁止**擅自换 awesome 品牌种子。
 
 ## 总原则
 

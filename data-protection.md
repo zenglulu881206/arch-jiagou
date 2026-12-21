@@ -50,12 +50,26 @@
 - 业务只认业务日字段；`created_at` 不作超期/默认业务排序。  
 - 迁入映射旧业务日，禁止用导入时刻冒充。
 
+### 7.1 数据修复禁止改业务更新时间（硬）
+
+界面「更新时间」只认真实业务办理写路径留下的头表 `updated_at`（或项目等价列）。
+
+**禁止**下列路径把它写成修复时刻或 `now()`：
+
+- 一次性 SQL / 清洗 / 改号 / 补挂链脚本  
+- 启动 Ensure / Backfill / 幂等补数（只改业务字段或状态摘要时）  
+- 运维拨回以外的「顺便戳一下」
+
+误戳须从改前备份 / 旧 dump 按主键拨回，并走 [prod-data-repair.md](prod-data-repair.md) 工序。  
+真实确认、保存草稿、用户编辑等业务写路径仍可正常更新 `updated_at`。
+
 ## 8. 迁移与补数边界（举例）
 
 - 自动迁移：结构 + 幂等运行种子；禁自动删业务数据。  
 - 历史环节补数：启动 Ensure / 迁入钩子；禁读路径顺带 Ensure；禁迁移 SQL 补客户业务单。  
 - 预置种子被客户删除后：登记已删锚点，后续 Ensure/补种跳过（见 pitfalls P-BE-10）。  
-- **库级容灾**（异地镜像、清空硬闸、密钥成对）见 [data-disaster-recovery.md](data-disaster-recovery.md)，不在本册展开。
+- **库级容灾**（异地镜像、清空硬闸、密钥成对）见 [data-disaster-recovery.md](data-disaster-recovery.md)，不在本册展开。  
+- **动生产库修数**（备份→本地还原→测通→Excel 底账）见 [prod-data-repair.md](prod-data-repair.md)，不在本册展开工序全文。
 
 ## 9. 账号与 search_path（举例，PG 多 schema）
 

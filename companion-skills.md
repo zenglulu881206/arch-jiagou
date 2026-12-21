@@ -13,6 +13,7 @@
 | 模块边界/加深设计 | 有 scaffold 分层 | **codebase-design** / **domain-modeling** |
 | React/组合式前端性能 | 本 skill 默认 Vue 金样，跨栈前端仍要主流实践 | **vercel-react-best-practices** 等 |
 | 外部 UI skill 编排（落地页/评审/质检） | `frontend-ui` 只管项目壳令牌，不选 taste 等 | **ui-skill-router**；日常写页不触发 |
+| 无 VI 时定视觉语种 | frontend-ui 不管品牌目录；taste 不宜凭空造语种 | **awesome-design-md** → `DESIGN.md` 种子（[design-md-seed.md](design-md-seed.md)；Stage 0，非主 Skill） |
 | 编码行为底线 | 继承准则已含 Karpathy 精神 | **karpathy-guidelines** 作可点名 skill |
 
 ## 2. 默认必装包（Required）
@@ -40,10 +41,12 @@
 | **vercel-react-best-practices** | React/Next 性能与写法 | `vercel-labs/agent-skills@vercel-react-best-practices` |
 | **vercel-composition-patterns** | 组件组合 API、布尔 prop 膨胀 | `vercel-labs/agent-skills@vercel-composition-patterns` |
 | **ui-skill-router** | 前端 UI/UX 任务选主 skill 与流水线 | 本仓库 `companion/ui-skill-router/`（见 [ui-skill-router.md](ui-skill-router.md)） |
+| **awesome-design-md** | 无 VI 时选品牌 `DESIGN.md` 种子（Stage 0） | 上游 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)；**不**装成 skill，见 [design-md-seed.md](design-md-seed.md) |
 | **code-editing** | Codex/多 Agent 改码路径声明 | 作者 Codex 技能树（按环境） |
 
 Vue 为主的项目仍建议装 Vercel React 两包作**跨栈参考**，不强制改栈；写 Vue / B 端页时优先本 skill 的 `frontend-ui.md` / `frontend-engineering.md`，**不要**为此打开 ui-skill-router。  
-仅落地页质感、外部设计系统、正式 UX 评审、无障碍专项（或用户点名）时触发 `ui-skill-router`，再进入其选定的 managed skill；缺包则 `find-skills` 或按路由降级。
+仅落地页质感、外部设计系统、正式 UX 评审、无障碍专项（或用户点名）时触发 `ui-skill-router`，再进入其选定的 managed skill；缺包则 `find-skills` 或按路由降级。  
+无客户 VI、要定「像某品牌」的语种时：先按 design-md-seed 从 awesome-design-md **拷一份** `DESIGN.md`，再交给 router / frontend-ui；**禁止**把 awesome 与 taste / ui-ux-pro-max 当成同类主 Skill 并行。
 
 ## 4. 真实可用判定（硬）
 
@@ -93,3 +96,5 @@ bash <arch-jiagou>/scaffold/install-companion-skills.sh
 - [ ] 与 arch-jiagou 同会话：选型仍走 arch；压测走 grill；实现极简走 ponytail  
 - [ ] 用户说「做个落地页 / 正式评审这个页 / 无障碍走查」→ 先读 `ui-skill-router` 再进选定 UI skill  
 - [ ] 用户说「按金样改销售订单抽屉 / 补 AGENTS-前端 UI 表」→ **只**走 `frontend-ui`，不加载 ui-skill-router  
+- [ ] 用户说「视觉想像 Linear / 从 awesome-design-md 选种子」→ 先读 `design-md-seed`，落入 `DESIGN.md`；不把 awesome 当主生成 skill  
+

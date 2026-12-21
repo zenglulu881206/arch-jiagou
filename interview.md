@@ -131,7 +131,7 @@
 | 轴 | 题 | 默认 | 何时必问 |
 |---|---|---|---|
 | 2 业务流程 | 主业务链从哪开始到哪结束？哪些下推是自动的、哪些要手动？有长进度条吗？ | 没有主观决策就自动下推；进度现算 | 始终 |
-| 3 样式 | 客户有 VI 色或现成的设计规范吗？ | UI 库默认样式 + 设计令牌 | 客户给了规范时 |
+| 3 样式 | 客户有 VI 色或现成的设计规范吗？无则是否从 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 选一份 `DESIGN.md` 作语种种子（B 端常见 Retool/Linear/Notion/SAP）？ | UI 库默认样式 + 设计令牌；有种子则落项目根 `DESIGN.md` 并写 `frontend.design_md` | 客户给了规范时必问映射；绿场/大改视觉且无 VI、要品牌气质时必问选种（见 [design-md-seed.md](design-md-seed.md)） |
 | 4 调研 | 旧系统能只读访问吗？现有样表有哪些？ | 按只读四段采集 | F4 要迁入时 |
 | 5 对象 | 有哪些部门和岗位？各自管什么？ | — | 始终 |
 | 6 权限 | 员工按什么收窄可见数据？主管看全部吗？ | 员工按经办人收窄，主管看全部 | 有多角色时 |
@@ -213,7 +213,8 @@
   "admin_zone": true,
   "frontend": {
     "dir": "vue", "port": 5173, "create_vue": "3.24.0",
-    "features": ["ts", "router", "eslint", "prettier"], "element_plus": "2.14.8"
+    "features": ["ts", "router", "eslint", "prettier"], "element_plus": "2.14.8",
+    "design_md": null
   },
   "backend": {
     "dir": "server", "module": "acme-quote", "port": 8000, "goframe": "v2.10.5",
@@ -236,6 +237,8 @@
       "conditional": [
         {"name": "grill-with-docs", "trigger": "压测并落 ADR", "availability": "推荐"},
         {"name": "vercel-react-best-practices", "trigger": "React/前端性能写法", "availability": "推荐"},
+        {"name": "ui-skill-router", "trigger": "落地页/外部设计系统/正式 UX 评审/无障碍专项", "availability": "companion/ui-skill-router"},
+        {"name": "awesome-design-md", "trigger": "无 VI 选品牌 DESIGN.md 种子（Stage 0）", "availability": "https://github.com/VoltAgent/awesome-design-md · design-md-seed.md"},
         {"name": "code-editing", "trigger": "实际修改代码时", "availability": "按执行环境确认"},
         {"name": "arch-jiagou/test-acceptance.md", "trigger": "制定或执行验收时", "availability": "技能内置专册"}
       ]
@@ -249,7 +252,7 @@
 }
 ```
 
-★ init.py 读取的键：`frontend.*`、`backend.*`、`database.engine/name/user`、`deploy.os/os_version`（Win7 校验）。`capabilities.*`、`engineering.*` 用于选型记录和验收约束，不触发代码生成。skills 记录名称、适用触发条件与可用性；工作流记录路径、阶段和审查方式，不得只列工具名。旧字段 `admin_zone` 被忽略；所有项目统一生成 `admin/`，E2E 入口固定为 `admin/scripts/e2e_launch.py`。
+★ init.py 读取的键：`frontend.*`、`backend.*`、`database.engine/name/user`、`deploy.os/os_version`（Win7 校验）。`frontend.design_md`（可选：`{ "source": "awesome-design-md", "brand": "<slug>", "path": "DESIGN.md", "url": "…" }`）只作选型与 AGENT 登记，**不**由 init 自动下载上游 md。`capabilities.*`、`engineering.*` 用于选型记录和验收约束，不触发代码生成。skills 记录名称、适用触发条件与可用性；工作流记录路径、阶段和审查方式，不得只列工具名。旧字段 `admin_zone` 被忽略；所有项目统一生成 `admin/`，E2E 入口固定为 `admin/scripts/e2e_launch.py`。
 
 - 后端托管前端（单 exe 交付，无 nginx）：`"deploy": { …, "shape": "single-binary" }`。
 - 浏览器下限：`"clients": { …, "browser_min": "chrome-109" }` 会写进前端 `build.target`。

@@ -65,6 +65,7 @@
 | 滚动条占位 | `html { scrollbar-gutter: stable; }` |
 | 主滚动 | 壳内滚主内容，不靠 body 滚业务 |
 | 设计令牌 | 只认 `{{FE_ROOT}}/src/styles/tokens.css`（或项目等价）；禁页内写死另一套主色 |
+| 视觉语种（可选） | 若选型启用 awesome-design-md 种子：项目根（或登记路径）`DESIGN.md` 为语种唯一事实；令牌须映射该文件；换种须征得同意。无种子则本行写「未启用」 |
 | 样式入口 | `main` 只引入 `styles/index`；窄屏单文件放最后 |
 | 已定案闸 | `admin/scripts/check-agreed-ui-defaults.py`；改默认可观察行为须先同意并登记 |
 

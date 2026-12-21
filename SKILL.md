@@ -5,7 +5,7 @@ description: >-
   再生成标准架构图套装（docs/架构图 01–09 Mermaid）、分层 AGENTS.md 约束（Agent Harness），
   并用「官方 init + 经验增量」生成可运行的项目脚手架（Vue 3 + Element Plus、GoFrame、Python 侧车、轻后端），
   配套 verify 验收与 check-harness 机器自检。适用：新项目定栈与目录、存量项目补齐 AGENTS 与架构图、换栈前选型。
-  点名使用：arch-jiagou、架构选型、选型访谈、生成 AGENTS、架构图套装、agent harness、项目脚手架、Web Push、手机 PDF、钉钉企业应用、数据容灾、异地备份、部署深合并、马尾辫、ponytail、grillme、伴生 skills。
+  点名使用：arch-jiagou、架构选型、选型访谈、生成 AGENTS、架构图套装、agent harness、项目脚手架、Web Push、手机 PDF、钉钉企业应用、数据容灾、异地备份、部署深合并、动生产库、修数底账、updated_at、马尾辫、ponytail、grillme、伴生 skills、DESIGN.md、awesome-design-md、视觉语种种子。
 disable-model-invocation: true
 ---
 
@@ -242,9 +242,11 @@ disable-model-invocation: true
 - 手机端 PDF 下载（Chrome Headless）：[mobile-print-pdf.md](mobile-print-pdf.md) 〔A〕
 - 钉钉企业内部应用（免登/工作通知）：[dingtalk-corp-app.md](dingtalk-corp-app.md) 〔A〕
 - 样式与 UI（项目壳/令牌/双端硬闸）：[frontend-ui.md](frontend-ui.md) 〔A〕
+- DESIGN.md 视觉语种种子（awesome-design-md；Stage 0）：[design-md-seed.md](design-md-seed.md) 〔A〕
 - 外部 UI skill 路由（落地页/评审/质检；日常写页不读）：[ui-skill-router.md](ui-skill-router.md) 〔B〕
 - 前端工程横切：[frontend-engineering.md](frontend-engineering.md) 〔A〕
 - 后端工程横切：[backend-engineering.md](backend-engineering.md) 〔A〕
+- 动生产库修复纪律（备份·本地还原·Excel）：[prod-data-repair.md](prod-data-repair.md) 〔B〕
 - 规范调研：[research-survey.md](research-survey.md) 〔A〕
 - 对象约束：[audience.md](audience.md) 〔A〕
 - 复用与手术刀：[surgical-reuse.md](surgical-reuse.md) 〔A/B〕
