@@ -11,7 +11,7 @@
 |---|---|---|---|
 | **管什么** | 从真实品牌目录**选定一份** `DESIGN.md` 作视觉语种种子 | 项目内硬约束：令牌、壳、公共组件、PC/手机、操作者文案、已定案 UI 闸；写入 `AGENTS-前端` | 外部 UI skill 编排：在 taste / ui-ux-pro-max / impeccable / jakubkrehel 里**选一个主驱动**并跑流水线 |
 | **产物** | 项目根（或登记路径）`DESIGN.md` + SELECTION `frontend.design_md` | Harness 条款 + 代码落点（`styles/` / `layouts/` / `components/common/`） | 路由结论 + 被选 skill 的方案/评审/质检报告 |
-| **默认谁接管** | 绿场/大改视觉且**无客户 VI**、要「像某品牌」时先选种 | **B 端/ERP 日常写页、改表单表格、对齐金样、修样式一致性** → **只读本专册**，不启动 router | 仅当任务明确要「外部视觉生成 / UX 评审仪式 / 无障碍专项审计」时 |
+| **默认谁接管** | **无 VI·要气质**或**重构前端视觉**时先走调研+HTML 选项板再选种 | **B 端/ERP 日常写页、改表单表格、对齐金样、修样式一致性** → **只读本专册**，不启动 router | 仅当任务明确要「外部视觉生成 / UX 评审仪式 / 无障碍专项审计」时 |
 
 细则与选种表见 [design-md-seed.md](design-md-seed.md)。优先级：`AGENTS-前端` / 令牌闸 **>** 已落地 `DESIGN.md` **>** 主 UI skill **>** 辅助 skill。
 
@@ -24,7 +24,7 @@
 
 **才交给种子专册 / router（本专册只作资产约束，不代替选种或路由）：**
 
-- 无 VI、要定视觉语种 → Read [design-md-seed.md](design-md-seed.md)，落入 `DESIGN.md` 后再写令牌
+- 无 VI·要气质，或用户要求重构前端视觉 → Read [design-md-seed.md](design-md-seed.md) §5（调研纪要 + HTML 选项板 + 择定），落入 `DESIGN.md` 后再写令牌；禁止口头点名一个品牌就落库
 - 用户点名 `ui-skill-router` / UI 路由
 - 营销落地页、品牌官网、要「去 AI 模板感」的视觉重做
 - 从零搭一套可长期迭代的后台设计系统（且用户明确要外部 skill，而非只写 AGENT）

@@ -12,9 +12,9 @@
 | **永不覆盖** | 现场已有 `config.yaml`、密钥 env、license、数据目录 → 更新包不得用包内文件直接盖掉 |
 | **深合并补缺** | 按包内 `config.example.yaml`（或等价）递归补**没有的键**，已有值不动 |
 | **新键只改模板** | 禁止为每个新配置在 `deploy.sh` 里堆一次性补丁；只加进 example，合并脚本统一处理 |
-| **search_path 等同构清单** | DB 业务 schema 清单与代码常量同轮对齐，合并后仍完整 |
+| **search_path 等同构清单** | schema 与代码同轮对齐；**GoFrame `pgsql:…@tcp/db` link 禁止空格拼 `search_path=`**；优先 `schema.table` |
 
-反例：整文件覆盖导致现场域名/密钥/开关被打回开发默认。
+反例：整文件覆盖 config；往 gf link 拼 search_path 导致后端起不来。
 
 ## 2. 静默切换与失败回滚
 
@@ -52,6 +52,21 @@
 - [ ] 故意弄坏新包健康检查 → 自动回到上一版且 `/hello`（或等价）通  
 - [ ] 一键部署全程有流式日志；人为拉长步骤时本机仍持续有输出  
 
+
+## 7. Go + Vue 一键包常见坑（2026-12 实锤）
+
+| 坑 | 正确做法 |
+|---|---|
+| root 下 `$SUDO_CMD -u postgres` → `-u: command not found` | `runuser` / `psql_as_postgres` |
+| `re.sub(..., rf'\\1{password}')` 密码以数字开头炸 | lambda 拼接 |
+| 深合并给 gf link 加 `search_path=` | 禁止；全限定表名；合并脚本剥离误拼 |
+| `"/tmp/gsessions/default" is not writable` | `server.sessionPath` → `/opt/<app>/data/sessions` 并 chown |
+| 健康检查失败无日志 | `wait_backend` 失败打 `journalctl`/`systemctl status` |
+| 密码想写进一键脚本又进 git | `admin/release/.deploy.env`（gitignore）`SSHPASS=`；禁入口令入库 |
+
+绿场最小集：`pack.sh` / `pack-and-deploy.sh` / `ubuntu/deploy.sh` + nginx/service/example/merge；migrations 进包。
+
 ## 当前依据
 
 样板 ERP：`merge_field_config` 深合并；`xt-go.new` / `web.prev` 静默切换；失败回滚；部署 `tee`；清空前容灾闸与本册并行。
+在线名片（businesscard）：GoFrame linux/amd64 + Vue dist；`/opt/businesscard`；§7 坑位。

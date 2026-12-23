@@ -34,6 +34,7 @@
 | P-UI-07 | 数值输入框对齐混乱 | UI 库默认居中/右齐与后台习惯冲突 | 全站输入框对齐在主题入口统一；列表只读列可另定 |
 | P-UI-08 | 界面出现「本期不做 / 自动出草稿 / 实现说明 / 不挡确认 / 深链 / 硬闸」等非客户立场文案；或抽屉/空态选品另造平行皮 | 把 PRD/设计/测试备注写进操作者可见文案；无机器硬闸；业务页私造 DocPickEmbed 皮 | **目标客户立场 + commons 优先**：旁注/空态/确认框/Alert/引导/API 错语只写业务提示；禁研发/测试黑话；须 `check-operator-copy`；抽屉/空态加品/选择器只认 commons；范围与设计依据只进 PRD/log/注释 |
 | P-UI-09 | 筛栏/选择器控件互相压盖、文案裁切、候选项 ellipsis | 各页私写宽度/溢出；未统一「看全」 | **筛控件布局**：相邻控件不得重叠/溢出/截断；放不下整项换行、行内尽量铺满；候选项全文看全；选择器 live 搜索区勿套列表「回车交给查询钮」的 filter-bar |
+| P-UI-10 | 无 VI 或视觉重构时口头点一个品牌就换皮 | 跳过调研与可视化择定 | **风格选项板硬闸**：`docs/前端风格调研.md` + `docs/前端风格选项板.html`（3～4 候选）→ 客户择定后再落 `DESIGN.md`（design-md-seed §5） |
 
 ## 3. 前端工程行为（通用）
 
@@ -77,6 +78,11 @@
 | P-OPS-10 | 本机库未起或未还原，仅生产 `BEGIN…ROLLBACK` 后就 `COMMIT` 修数 | 把 dry-run 当本地测通 | 对齐 P-BEH-05a；prod-data-repair 全工序 |
 | P-OPS-11 | 修数无动前/动后 Excel，事后无法核对「动了谁」 | 只报条数；写完补假动前 | **每次**交同口径动前+动后表；动前须先于写库 |
 | P-OPS-12 | 在备份机业务同名库上当生产写 | 镜像机仍挂旧站入口 | 只动生产实例或专用 `*_bk`；禁动备份机业务同名库 |
+| P-OPS-13 | root 跑 deploy 报 `-u: command not found` | 空 `$SUDO_CMD` 仍拼 `-u postgres` | root 用 `runuser`/`psql_as_postgres` |
+| P-OPS-14 | 灌库密 `re.sub` 报 invalid group reference | `\1`+数字开头密码变成 `\16` | lambda 拼接 |
+| P-OPS-15 | gf 后端起不来：link 被拼 search_path | 空格拼进 `pgsql:…@tcp/db` | 禁拼；SQL 全限定；合并脚本剥离 |
+| P-OPS-16 | `/tmp/gsessions` is not writable 服务崩溃循环 | 默认会话目录被其它用户占用 | `server.sessionPath` 指到业务 data 目录并 chown |
+| P-OPS-17 | Agent 自测 SSH 失败、人在 Terminal 能部署 | 口令错 / 无 ssh-agent | `.deploy.env`(gitignore)+先探活；禁把口令写进入库脚本 |
 
 ## 6. 测试与验收（通用）
 

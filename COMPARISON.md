@@ -59,7 +59,7 @@
 | 轴 2/6/9/10 指针与模板摘要 | `axes.md`、`templates/AGENTS.*.md` |
 | 自动调研硬闸（打开≠完成、四段、按钮矩阵、截图命名） | `research-survey.md`（抽自万鑫「Codex 自动调研」等可移植机制） |
 | 公共组件 + 弹窗/抽屉 A/B/C + 跨域金样复刻 | `frontend-ui.md`、`module-gold.md`、前端/流程模板 |
-| DESIGN.md 语种种子（awesome）与 UI skill 分工 | `design-md-seed.md`（Stage 0）+ `ui-skill-router`（生成/评审）+ `frontend-ui`（壳令牌闸） |
+| DESIGN.md 语种种子（awesome）与 UI skill 分工；无 VI/重构须调研+HTML 选项板择定 | `design-md-seed.md`（Stage 0 §5）+ 模板调研/选项板 + `ui-skill-router` + `frontend-ui` |
 | 动生产库修数 + Excel 底账 + 禁戳 updated_at | `prod-data-repair.md` + 继承准则 §3.20/§3.21 + 研发流程专节 + pitfalls P-BEH-05a/b、P-OPS-10～12 |
 | 高复用低冗余 + 前后端函数/组件复用 + 公共源同源唯一源 | `surgical-reuse.md`、前后端/数据/根/流程模板 |
 

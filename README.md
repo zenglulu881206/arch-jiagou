@@ -1,8 +1,10 @@
 # arch-jiagou · 架构选型落地与 Agent 约束方法
 
-把「怎么做架构选型」固化成 AI Agent 能照着执行、能被脚本检查的一套方法。它是一个 Agent Skill（技能名 `arch-jiagou`），在 Claude Code、Codex 等支持 SKILL.md 的工具里点名使用。
+把「怎么做架构选型」固化成 AI Agent 能照着执行、能被脚本检查的一套方法。支持 Agent Skills 的客户端共用 [SKILL.md](SKILL.md)。可直接点名 `arch-jiagou`，支持自动匹配的客户端也可根据任务描述选择它。
 
-一次架构交付包含以下产物，并附填写后的[标准验收清单](templates/标准验收清单.xlsx)。
+从 [SKILL.md](SKILL.md) 进入。局部改造、只读评审、迁移核对可单独使用。比如“用 arch-jiagou 评审付款断网后重试，只给验证方案”，只核对原请求、流水、撤权与并发，不启动脚手架。
+
+[完整架构交付](architecture-steps.md)包含以下产物，并附填写后的[标准验收清单](templates/标准验收清单.xlsx)。
 
 | 产物 | 内容 | 落点 |
 |---|---|---|
@@ -53,7 +55,7 @@ python3 ~/.agents/skills/arch-jiagou/scaffold/update-skill.py
 python3 ~/.agents/skills/arch-jiagou/scaffold/update-skill.py --check
 ```
 
-跑 `arch-jiagou` 时 Agent 应先执行更新脚本（见 SKILL 步骤 0）。可选本机定时任务见 [docs/安装与更新.md](docs/安装与更新.md)。  
+普通任务使用当前版本。仅在维护时按 [安装与更新](docs/安装与更新.md) 检查并按授权更新。
 注意：更新的是 **skill 仓库**，不会自动改写已生成业务项目里的 AGENTS。
 
 ## 快速开始
@@ -74,8 +76,10 @@ python3 $S/scaffold/verify.py --selection $S/examples/dry-run-acme-quote/SELECTI
 
 | 路径 | 内容 |
 |---|---|
-| `SKILL.md` | 技能入口：硬闸门、步骤、自检清单 |
-| `interview.md` | 选型访谈题库（A–M 节、联动规则、原型映射、SELECTION.json 字段） |
+| `SKILL.md` | 按目标、权限与风险选取工作范围 |
+| `architecture-steps.md` | 架构交付步骤与自检清单 |
+| [企业业务指南](enterprise-delivery.md) | 数据建模、权限、审批、结算、界面契约、迁移与验证，配套[业务验收表](templates/企业业务验收.md)和[列核对 SQL](templates/entity-column-check.sql) |
+| `interview.md` | 选型访谈题库（分岔题、联动规则、原型映射、SELECTION.json 字段） |
 | `axes.md` / `archetypes.md` | 13 个决策轴 / 6 个原型 |
 | `diagrams/` | 9 幅标准架构图模板与质量闸门 |
 | `templates/` | 分层 AGENT 模板 |
@@ -88,5 +92,7 @@ python3 $S/scaffold/verify.py --selection $S/examples/dry-run-acme-quote/SELECTI
 | `examples/` | 绿场演练（acme-quote）与样板 ERP 金样说明 |
 
 ## 来源
+
+企业系统部分参考 [enterprise-admin-system 的固定版本](https://github.com/ma417045834/enterprise-admin-system/tree/5ef9a2a07777b27c86ec202127b2854553709e1a)，按本仓的选型轴、分层 AGENT 和验收流程重新编写。运行时不依赖上游仓库。
 
 方法和默认值来自作者的多个真实项目：ERP、单人办公项目、AI 审核（Go + Python AI 侧车）、AI 问答（一客户一实例）、授权签发后台、Win7 内网单 exe 交付。所有清单都是**举例而非穷举**，遇到新场景按同样格式增补。

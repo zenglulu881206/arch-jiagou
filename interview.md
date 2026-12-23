@@ -9,7 +9,7 @@
 2. **预填默认值**：先按第 2 节的联动规则推出默认值，整张表预填好，只问「何时必问」命中的题，每轮 ≤5 题。用户说「按默认」可取其余题的默认；**A1 称呼除外——始终必问，禁止用全局规则或举例称呼冒充实填**。
 3. **一题一判定**：每题的答案都要落到「影响」列写的产物上：选型表某轴、`SELECTION.json` 某键、某份 AGENT、某幅图。答案不影响任何产物的题，删掉不问。
 4. **双写**：答案同时写进 `SELECTION.md`（13 轴：选定 / 否决 / 代价，以及工程工具、skills、工作流）和 `SELECTION.json`（第 3 节字段）。
-5. **惯例不问**：与金样同构的决策（闸门、回写、幂等下推、弹窗三类、公共组件复用、跨域按金样复刻、函数复用与同源唯一源等）不进访谈，直接按默认定案。**不适用于 A1。**
+5. **惯例不问**：与金样同构的决策（闸门、回写、幂等下推、弹窗三类、公共组件复用、跨域按金样复刻、函数复用与同源唯一源等）不进访谈，直接按默认定案。**不适用于 A1，以及尚无项目依据的岗位授权、自动审批和资金口径。**
 
 ## 1. 题库
 
@@ -131,10 +131,10 @@
 | 轴 | 题 | 默认 | 何时必问 |
 |---|---|---|---|
 | 2 业务流程 | 主业务链从哪开始到哪结束？哪些下推是自动的、哪些要手动？有长进度条吗？ | 没有主观决策就自动下推；进度现算 | 始终 |
-| 3 样式 | 客户有 VI 色或现成的设计规范吗？无则是否从 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 选一份 `DESIGN.md` 作语种种子（B 端常见 Retool/Linear/Notion/SAP）？ | UI 库默认样式 + 设计令牌；有种子则落项目根 `DESIGN.md` 并写 `frontend.design_md` | 客户给了规范时必问映射；绿场/大改视觉且无 VI、要品牌气质时必问选种（见 [design-md-seed.md](design-md-seed.md)） |
+| 3 样式 | 客户有 VI 色或现成的设计规范吗？**无 VI 且要品牌气质**，或**用户要求重构前端视觉**时：须走调研纪要 → HTML 选项板（3～4 候选）→ 客户择定后再落 `DESIGN.md`（见 [design-md-seed.md](design-md-seed.md) §5） | UI 库默认样式 + 设计令牌；有 VI 直接映射；走种子时落 `docs/前端风格调研.md` + `docs/前端风格选项板.html` + 根 `DESIGN.md`，并写 `frontend.design_md` | 客户给了规范时必问映射；无 VI·要气质 **或** 重构前端视觉时必走选项板（禁止口头点名一个品牌就落库） |
 | 4 调研 | 旧系统能只读访问吗？现有样表有哪些？ | 按只读四段采集 | F4 要迁入时 |
 | 5 对象 | 有哪些部门和岗位？各自管什么？ | — | 始终 |
-| 6 权限 | 员工按什么收窄可见数据？主管看全部吗？ | 员工按经办人收窄，主管看全部 | 有多角色时 |
+| 6 权限 | 谁能看、办、回看、导出哪些单据？兼岗、无绑定、撤权后怎么算？ | 先查授权依据，未确认不扩大范围。主管全量须有明确授权 | 有受限数据或多角色时 |
 | 6 枚举 | 哪些下拉选项要让客户自己维护（新增、排序、删除前检查有没有被引用）？ | 状态类写死，业务分类可维护 | 始终（单人办公项目的教训） |
 | 12 验收 | 哪些帐必须核对：库存、金额、计数、工资？ | 按主链列出 | 有过账类业务时 |
 | 13 能力装配 | 不同客户的流程/交互有差异吗？要否设置页开闭已登记能力？（若做：入口称「能力装配」，可分流程/可视化/全局；见 capability-assembly.md；勿与 N 节技术能力库混名） | 不做 | 一套代码给多家客户时 |
@@ -238,7 +238,7 @@
         {"name": "grill-with-docs", "trigger": "压测并落 ADR", "availability": "推荐"},
         {"name": "vercel-react-best-practices", "trigger": "React/前端性能写法", "availability": "推荐"},
         {"name": "ui-skill-router", "trigger": "落地页/外部设计系统/正式 UX 评审/无障碍专项", "availability": "companion/ui-skill-router"},
-        {"name": "awesome-design-md", "trigger": "无 VI 选品牌 DESIGN.md 种子（Stage 0）", "availability": "https://github.com/VoltAgent/awesome-design-md · design-md-seed.md"},
+        {"name": "awesome-design-md", "trigger": "无 VI·要气质或重构前端视觉：调研+HTML选项板+择定 DESIGN.md（Stage 0）", "availability": "https://github.com/VoltAgent/awesome-design-md · design-md-seed.md"},
         {"name": "code-editing", "trigger": "实际修改代码时", "availability": "按执行环境确认"},
         {"name": "arch-jiagou/test-acceptance.md", "trigger": "制定或执行验收时", "availability": "技能内置专册"}
       ]
@@ -246,13 +246,13 @@
     "agent_workflow": {
       "path": "按风险选择单 Agent 或完整多 Agent",
       "stages": ["澄清", "只读调研", "任务书/PRD", "实现", "真实验收", "独立审查"],
-      "review": "遵循继承准则的模型差异要求；不满足时明确降级"
+      "review": "遵循继承准则的模型差异要求；不满足时明确降级；接受同模降级后须角色/立场切换做实，禁自圆其说"
     }
   }
 }
 ```
 
-★ init.py 读取的键：`frontend.*`、`backend.*`、`database.engine/name/user`、`deploy.os/os_version`（Win7 校验）。`frontend.design_md`（可选：`{ "source": "awesome-design-md", "brand": "<slug>", "path": "DESIGN.md", "url": "…" }`）只作选型与 AGENT 登记，**不**由 init 自动下载上游 md。`capabilities.*`、`engineering.*` 用于选型记录和验收约束，不触发代码生成。skills 记录名称、适用触发条件与可用性；工作流记录路径、阶段和审查方式，不得只列工具名。旧字段 `admin_zone` 被忽略；所有项目统一生成 `admin/`，E2E 入口固定为 `admin/scripts/e2e_launch.py`。
+★ init.py 读取的键：`frontend.*`、`backend.*`、`database.engine/name/user`、`deploy.os/os_version`（Win7 校验）。`frontend.design_md`（可选：`{ "source": "awesome-design-md", "brand": "<slug>", "path": "DESIGN.md", "url": "…", "research": "docs/前端风格调研.md", "options_board": "docs/前端风格选项板.html" }`）只作选型与 AGENT 登记，**不**由 init 自动下载上游 md；命中选种流程时 `research` / `options_board` 须指向已落文件。`capabilities.*`、`engineering.*` 用于选型记录和验收约束，不触发代码生成。skills 记录名称、适用触发条件与可用性；工作流记录路径、阶段和审查方式，不得只列工具名。旧字段 `admin_zone` 被忽略；所有项目统一生成 `admin/`，E2E 入口固定为 `admin/scripts/e2e_launch.py`。
 
 - 后端托管前端（单 exe 交付，无 nginx）：`"deploy": { …, "shape": "single-binary" }`。
 - 浏览器下限：`"clients": { …, "browser_min": "chrome-109" }` 会写进前端 `build.target`。

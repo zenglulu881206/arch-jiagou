@@ -9,7 +9,10 @@
 | 文件 | 何时读 |
 |---|---|
 | `SKILL.md` | 点名本 skill 后始终先读 |
-| `docs/安装与更新.md` / `scaffold/update-skill.py` | 步骤 0 对齐 GitHub；分发安装说明 |
+| `architecture-steps.md` | 完整架构交付或按委托补齐某一步，步骤编号见本册 |
+| `enterprise-delivery.md` | 企业系统只读所涉小节，按 SKILL 入口选择，可叠加 |
+| `templates/企业业务验收.md` / `templates/entity-column-check.sql` | 按风险选用契约、权限、资金或割接用例。实体列核对限 PostgreSQL 隔离库 |
+| `docs/安装与更新.md` / `scaffold/update-skill.py` | 仅安装、维护或更新技能时 |
 | `global-agents.md` | 生成/审查「§2–4 完整继承」时 |
 | `templates/AGENTS.inherited.md` | 生成 `agent/AGENTS-继承准则.md` 时**整份采用** |
 | `archetypes.md` | 定场景 / 锁原型 |
@@ -29,7 +32,7 @@
 | `companion-skills.md` | 默认伴生 skill（马尾辫/grillme/调研前端）安装、自检、真实可用判定时 |
 | `companion/ponytail/SKILL.md` | 安装或审查 ponytail（马尾辫）伴生包时 |
 | `ui-skill-router.md` / `companion/ui-skill-router/SKILL.md` | **仅**落地页质感/外部设计系统/正式 UX 评审/无障碍专项或点名 UI 路由时读；日常 B 端写页与写前端 AGENT **不读**（走 frontend-ui） |
-| `design-md-seed.md` | 无客户 VI、要从 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 选 `DESIGN.md` 语种种子，或选型轴 3 登记 `frontend.design_md` 时；日常写页不读 |
+| `design-md-seed.md` | 无 VI·要品牌气质，或用户要求重构前端视觉，或选型轴 3 登记 `frontend.design_md` 时（含调研纪要 + HTML 选项板）；日常写页不读 |
 | `crypto-license.md` | 轴 11 或出图 07 |
 | `flow-family.md` | ERP/多单据链；写流程摘要进 harness |
 | `capability-assembly.md` | 轴 13 选定「开闭已登记能力」、写能力装配设置页/三分 Tab/四套同源，或样板 ERP 回写轴 13 时 |

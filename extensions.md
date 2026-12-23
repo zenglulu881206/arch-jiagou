@@ -15,7 +15,7 @@
 | 前端工程横切（分页/异步竞态/队列/鉴权态/防抖防重/缓存） | [frontend-engineering.md](frontend-engineering.md) | 有独立前端即读；类别可扩展 |
 | 后端工程横切（并发锁/负载资源/性能高效/对抗审查） | [backend-engineering.md](backend-engineering.md) | 有独立后端即读；类别可扩展 |
 | 全局样式基底 + 已定案 UI 闸 | [frontend-ui.md](frontend-ui.md)、`check-agreed-ui-defaults.py` | 有前端即写入；开局即用；日常写页只认本条 |
-| DESIGN.md 视觉语种种子（awesome-design-md） | [design-md-seed.md](design-md-seed.md) | 无客户 VI、要「像某品牌」时先选种；Stage 0，不与 taste/ui-ux-pro-max 抢生成 |
+| DESIGN.md 视觉语种种子（awesome-design-md） | [design-md-seed.md](design-md-seed.md)；模板 `templates/前端风格调研.md` + `templates/style-options-board.html` | 无 VI·要气质 **或** 重构前端视觉：调研→HTML 选项板→择定；Stage 0，不与 taste/ui-ux-pro-max 抢生成 |
 | 外部 UI skill 路由（防与 frontend-ui / 种子打架） | [ui-skill-router.md](ui-skill-router.md)、`companion/ui-skill-router/` | 仅落地页/外部设计系统/正式评审/无障碍专项；不替代壳令牌；服从已有 DESIGN.md |
 | 定稿锁（询问入锁 + 硬闸） | `admin/sealed/`、`check-sealed-locks.py`；继承准则 §3.23；研发流程 | 绿场即写入空 registry；功能完善后询问入锁 |
 | 通用踩坑 + 约束结晶 | [pitfalls.md](pitfalls.md)、[constraint-crystallization.md](constraint-crystallization.md) | 绿场即建 QA 手册；第 2 次同类坑升格 |

@@ -30,7 +30,7 @@ license: MIT
 | 场景 | 谁接管 | 本路由行为 |
 |---|---|---|
 | 写/改 `AGENTS-前端`、定令牌/壳/commons、业务页按金样实现、修平行皮肤/操作者文案/已定案闸 | **`frontend-ui` + 项目前端 AGENT** | **立即退出**，输出：`路由结论：非 router 场景，交 frontend-ui；不加载外部 UI skill` |
-| 仅选/更换品牌视觉语种（无客户 VI，要「像 Linear/Retool…」） | **[design-md-seed.md](../../design-md-seed.md)** | **退出生成**，输出：`路由结论：先 Stage 0 选种（awesome-design-md），落入 DESIGN.md 后再路由；不加载主 Skill` |
+| 仅选/更换品牌视觉语种（无 VI·要气质，或重构前端视觉） | **[design-md-seed.md](../../design-md-seed.md)** §5 | **退出生成**，输出：`路由结论：先 Stage 0（调研+HTML选项板+择定），落入 DESIGN.md 后再路由；不加载主 Skill` |
 | 营销落地页、品牌官网、去 AI 模板感视觉重做 | 本路由 → 通常 `taste-skill` | 正常路由；**有 DESIGN.md 则严格服从，禁止另起语种** |
 | 明确要求用外部 skill 从零搭后台/SaaS 设计系统 | 本路由 → 通常 `ui-ux-pro-max` | 正常路由；产出仍服从 AGENT/令牌/**已有 DESIGN.md**；无种子时先建议 Stage 0 |
 | 已有界面正式 UX 评审 / polish 清单 | 本路由 → `impeccable` | 正常路由（引用已有规范，不再选种） |
@@ -81,13 +81,15 @@ license: MIT
 
 ### Stage 0：视觉语种种子（awesome-design-md）
 
-仅当：**新建/重构视觉** + 本地**无**生效 `DESIGN.md` + 用户未拒绝选种。
+仅当：**新建/重构视觉** + 本地**无**生效 `DESIGN.md`（或用户要求换种）+ 用户未拒绝选种。  
+**硬闸**：须走 [design-md-seed.md](../../design-md-seed.md) §5，禁止口头丢一个品牌名落库。
 
-1. 按产品类型推荐候选（细则 [design-md-seed.md](../../design-md-seed.md) §4）：B 端优先 Retool / Linear / Notion / SAP 等；营销按行业翻目录。  
-2. 用户确认品牌 slug 后：指导拷贝该站 `DESIGN.md` 到项目登记路径；写清服从约束。  
-3. **然后**再选主 Skill；主 Skill 只落地/扩展该语种。  
-4. 用户明确跳过选种：路由结论标注 `【无种子·主 skill 自建】`，才允许 taste / ui-ux-pro-max 自建语种。  
-5. 评审/质检流水线**跳过** Stage 0（只引用已有规范）。
+1. 写/补 `docs/前端风格调研.md`（产品类型、VI/忌讳、密度）；按 §4 筛 **3～4** 候选。  
+2. 用模板生成 `docs/前端风格选项板.html`（色板 + 字体样 + 壳示意），交客户浏览器打开择定。  
+3. 客户确认 slug 后：拷贝该站 `DESIGN.md` 到登记路径；登记 `frontend.design_md`（含 research / options_board）；写清服从约束。  
+4. **然后**再选主 Skill；主 Skill 只落地/扩展该语种。  
+5. 用户明确跳过选种：路由结论标注 `【无种子·主 skill 自建】`，才允许 taste / ui-ux-pro-max 自建语种。  
+6. 评审/质检流水线**跳过** Stage 0（只引用已有规范）。
 
 ## 前置判断维度（资产探测完成后采集）
 
