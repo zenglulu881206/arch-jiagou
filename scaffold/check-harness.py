@@ -94,7 +94,8 @@ def check_required(root: Path, sel: dict):
                 "admin/sealed/registry.yaml",
                 "admin/sealed/active-unlocks.yaml",
                 "agent/AGENTS-继承准则.md", "admin/AGENTS.md",
-                "agent/AGENTS-数据.md", "agent/AGENTS-测试.md", "agent/AGENTS-研发流程.md"]
+                "agent/AGENTS-数据.md", "agent/AGENTS-测试.md", "agent/AGENTS-研发流程.md",
+                "log/反馈沉淀/记录模板.md", "admin/scripts/check-feedback-record.py"]
     # 有跨模块长链选型时须项目内流程全文；无则登记表标不适用即可（不强制缺文件）
     if (sel.get("axes") or {}).get("flow_family") or sel.get("flow_family"):
         required.append("agent/AGENTS-流程.md")
@@ -117,7 +118,7 @@ def check_required(root: Path, sel: dict):
             fail(f"[必备文件] 缺 {rel}")
     directories = [
         "admin/scripts", "admin/release", "docs/架构图", "docs/PRD及测试用例",
-        "docs/项目特化", "docs/旧低代码系统调研记录", "docs/QA手册",
+        "docs/项目特化", "docs/旧低代码系统调研记录", "docs/QA手册", "log/反馈沉淀",
         "agent", "log", "scripts", "tests",
     ]
     for rel in directories:

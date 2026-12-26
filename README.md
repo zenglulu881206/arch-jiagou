@@ -13,6 +13,7 @@
 | Agent 约束（Harness） | 根 `AGENTS.md`（按需加载）+ 分层 AGENT；含行为铁律、样式基底、项目内流程全文（有长链时） | `AGENTS.md`、`agent/` |
 | 项目特化入口 | 词表、角色细表、脚本清单，与架构约束隔离 | `docs/项目特化/` |
 | 踩坑与结晶 | QA 手册 + 已定案 UI 闸 + 定稿锁硬闸；同类坑升格硬约束 | `docs/QA手册/`、`admin/scripts/check-agreed-ui-defaults.py`、`admin/sealed/` + `check-sealed-locks.py` |
+| 反馈沉淀与回流 | 需求纠偏、验收返工、用户反馈、事故和可复用技术/Agent 规则的结构化记录、检查与跨项目候选登记 | `log/反馈沉淀/`、`learning-loop.md`、`docs/技能改进登记.md` |
 | 代码脚手架 | 官方 init 基线 + 经验增量，生成后用浏览器真实验收 | `vue/`、`server/` 等 |
 
 ## 流程
@@ -78,13 +79,15 @@ python3 $S/scaffold/verify.py --selection $S/examples/dry-run-acme-quote/SELECTI
 |---|---|
 | `SKILL.md` | 按目标、权限与风险选取工作范围 |
 | `architecture-steps.md` | 架构交付步骤与自检清单 |
+| `learning-loop.md` | 需求纠偏、验收与事故反馈、可复用技术和 Agent 经验的分流、验证与回流流程 |
+| `docs/技能改进登记.md` | 脱敏的跨项目技能改进候选、证据层级、待验证条件和处理状态 |
 | [企业业务指南](enterprise-delivery.md) | 数据建模、权限、审批、结算、界面契约、迁移与验证，配套[业务验收表](templates/企业业务验收.md)和[列核对 SQL](templates/entity-column-check.sql) |
 | `interview.md` | 选型访谈题库（分岔题、联动规则、原型映射、SELECTION.json 字段） |
 | `axes.md` / `archetypes.md` | 13 个决策轴 / 6 个原型 |
 | `diagrams/` | 9 幅标准架构图模板与质量闸门 |
 | `templates/` | 分层 AGENT 模板 |
 | `global-agents.md` + `templates/AGENTS.inherited.md` | **完整继承**§2/§3/§4（GitHub 用户不依赖作者 `~/AGENTS.md`） |
-| `scaffold/` | 脚手架说明、overlay 增量、`init.py` / `verify.py` / `check-harness.py` / **`update-skill.py`** |
+| `scaffold/` | 脚手架说明、overlay 增量、`init.py` / `verify.py` / `check-harness.py` / `check-feedback-record.py` / **`update-skill.py`** |
 | `docs/安装与更新.md` | 分发契约、clone 安装、对齐 GitHub、可选定时任务 |
 | 其余 `*.md` | 专册：流程族、**能力装配**（业务开闭三分 Tab）、模块金样、双说明书、数据保护、**数据容灾**、**部署运维**、**伴生 skills**、前后端工程横切、Web Push、手机 PDF、钉钉、**对象存储读图缓存**、测试验收、踩坑、活文档等 |
 | `companion/ponytail/` | 马尾辫（ponytail）随仓分发；`install-companion-skills.sh` 链到各 Agent |

@@ -281,7 +281,7 @@ def init_root(target: Path, sel=None):
     directories = [
         "admin/scripts", "admin/release", "docs/架构图",
         "docs/PRD及测试用例", "docs/项目特化", "docs/旧低代码系统调研记录",
-        "docs/QA手册",
+        "docs/QA手册", "log/反馈沉淀",
         "agent", "log", "scripts", "tests",
     ]
     for rel in directories:
@@ -316,9 +316,15 @@ def init_root(target: Path, sel=None):
     constraints = target / "docs/约束登记表.md"
     if not constraints.exists():
         shutil.copy2(TEMPLATES / "约束登记表.md", constraints)
+    feedback_checker = target / "admin/scripts/check-feedback-record.py"
+    if not feedback_checker.exists():
+        shutil.copy2(HERE / "check-feedback-record.py", feedback_checker)
     qa_readme = target / "docs/QA手册/README.md"
     if not qa_readme.exists():
         shutil.copy2(TEMPLATES / "QA手册.README.md", qa_readme)
+    feedback_template = target / "log/反馈沉淀/记录模板.md"
+    if not feedback_template.exists():
+        shutil.copy2(TEMPLATES / "反馈沉淀记录.md", feedback_template)
     claude = target / "CLAUDE.md"
     if not claude.exists() and not claude.is_symlink():
         claude.symlink_to("AGENTS.md")

@@ -17,6 +17,8 @@
 | `docs/旧低代码系统调研记录/` | 旧系统只读调研的唯一落点 | 目录预留；有调研时按模块分子目录 |
 | `agent/AGENTS-流程.md` | 跨模块衔接全文（有长链时） | Agent 从 `templates/AGENTS.flow.md` 写入；禁外挂 skill |
 | `log/` | 实质性变更摘要和验收留痕 | 空目录预留；按项目规则记录 |
+| `log/反馈沉淀/` | 需求纠偏、验收返工、用户反馈、事故和可复用实践的结构化记录 | init 提供 `记录模板.md`；只在有写入授权时新增记录 |
+| `admin/scripts/check-feedback-record.py` | 反馈记录结构检查，验证原验收、根因、处置、复验和经验归属字段 | init 从 `scaffold/check-feedback-record.py` 复制；有记录时纳入项目验收或 CI |
 | `scripts/` | 通用开发辅助脚本 | 空目录预留 |
 | `tests/` | 根级集成或端到端测试 | 空目录预留；单元测试优先放各技术栈惯用位置 |
 | `CLAUDE.md` | Claude 兼容入口 | 指向根 `AGENTS.md` 的软链，不覆盖已有文件 |

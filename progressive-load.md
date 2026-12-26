@@ -9,6 +9,9 @@
 | 文件 | 何时读 |
 |---|---|
 | `SKILL.md` | 点名本 skill 后始终先读 |
+| `learning-loop.md` | 出现需求纠偏、验收失败/返工、用户反馈、生产事故、可复用技术方案或 Agent 规则问题时；维护本 skill 的反馈沉淀闭环时 |
+| `docs/技能改进登记.md` | 获授权维护本 skill 且需要登记、复核或关闭跨项目改进候选时 |
+| `templates/反馈沉淀记录.md` | 需要在已授权项目中记录需求纠偏、验收返工、用户反馈、事故或可复用实践时；只读任务不创建记录 |
 | `architecture-steps.md` | 完整架构交付或按委托补齐某一步，步骤编号见本册 |
 | `enterprise-delivery.md` | 企业系统只读所涉小节，按 SKILL 入口选择，可叠加 |
 | `templates/企业业务验收.md` / `templates/entity-column-check.sql` | 按风险选用契约、权限、资金或割接用例。实体列核对限 PostgreSQL 隔离库 |
@@ -44,7 +47,7 @@
 | `extensions.md` | 根 AGENTS 演进索引行 |
 | `project-specific.md` | 生成/检查项目特化隔离时 |
 | `scaffold.md` | 写/审任一分层 AGENT 深度时 |
-| `constraint-engineering.md` | 生成/逆向补齐 Harness、约束登记表或审查约束是否可执行时 |
+| `constraint-engineering.md` | 生成/逆向补齐 Harness、约束登记表或审查约束是否可执行时；从反馈提炼 Agent 约束时与 `learning-loop.md` 配合 |
 | `constraint-crystallization.md` | 写结晶协议进研发流程、升格踩坑为硬约束或 checker 时；含定稿锁升格 |
 | `constraint-baseline.md` | 反证审查 harness 成熟度、宣称 L3/L4、全盘补强自检时（含定稿锁） |
 | `pitfalls.md` | 写入 QA 手册开局索引、强化样式/行为少走弯路条款时；**禁止**把业务模块词表抄进通用 AGENT |

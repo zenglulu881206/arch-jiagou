@@ -39,9 +39,9 @@
 2. **标准架构图**：写入目标项目 `docs/架构图/`（见 [diagrams/README.md](diagrams/README.md)）
 3. **完整约束工程**：根 `AGENTS.md` + 按需分层 `agent/AGENTS-*.md` + 必备 `admin/AGENTS.md` + `docs/约束登记表.md`；必须把选型/客户规范/仓库证据转成有触发条件、唯一入口、验证方式的项目约束（见 [constraint-engineering.md](constraint-engineering.md)）。仅复制通用模板不算完成。
 4. **项目特化入口（与架构 Agent 隔离）**：`docs/项目特化/README.md`（见 [project-specific.md](project-specific.md)）——只登记/索引，**禁止**把特化正文写入架构 AGENT
-5. **项目骨架与代码脚手架**：`init.py` 始终先生成统一根目录（`admin/`、`docs/`、`log/`、`scripts/`、`tests/`），再按选型运行已支持技术栈的官方 init + overlay；各栈由独立 adapter 定义。`verify.py` 验代码运行，`check-harness.py` 验目录与文档契约。详见 [scaffold/root.md](scaffold/root.md) 与对应栈说明。
+5. **项目骨架与代码脚手架**：`init.py` 始终先生成统一根目录（`admin/`、`docs/`、`log/`、`log/反馈沉淀/`、`scripts/`、`tests/`），并放入反馈记录模板和结构检查脚本，再按选型运行已支持技术栈的官方 init + overlay；各栈由独立 adapter 定义。`verify.py` 验代码运行，`check-harness.py` 验目录与文档契约。详见 [scaffold/root.md](scaffold/root.md) 与对应栈说明。
 
-架构、脚手架或功能开发交付时一并提交填写后的[标准验收清单](templates/标准验收清单.xlsx)。按第 8 步提交实际证据和结论。
+架构、脚手架或功能开发交付时一并提交填写后的[标准验收清单](templates/标准验收清单.xlsx)。按第 8 步提交实际证据和结论。若本轮有需求纠偏、验收返工、用户反馈、事故或可复用实践，完成前按[反馈沉淀闭环](learning-loop.md)修复、复验并确定经验落点。
 
 
 ## 按需读取（硬闸门）
@@ -191,7 +191,7 @@
 - [ ] 已建 `docs/项目特化/README.md`；按需加载与文档入口已登记
 - [ ] 架构 AGENT 无大段项目词表/ROLE 细表（特化内容在项目特化目录）
 
-适用项未通过不得宣称完整交付。**目录齐 ≠ 图质量通过 ≠ 活文档已跟开发。**
+适用项未通过不得宣称完整交付。**目录齐 ≠ 图质量通过 ≠ 活文档已跟开发。** 有反馈或事故时还须按 `learning-loop.md` 保留脱敏事实、原验收口径、根因和复验结论，并明确经验是否只适用于本项目。
 
 ### 8. 提交验收清单
 
