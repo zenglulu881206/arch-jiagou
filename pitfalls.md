@@ -83,6 +83,7 @@
 | P-OPS-15 | gf 后端起不来：link 被拼 search_path | 空格拼进 `pgsql:…@tcp/db` | 禁拼；SQL 全限定；合并脚本剥离 |
 | P-OPS-16 | `/tmp/gsessions` is not writable 服务崩溃循环 | 默认会话目录被其它用户占用 | `server.sessionPath` 指到业务 data 目录并 chown |
 | P-OPS-17 | Agent 自测 SSH 失败、人在 Terminal 能部署 | 口令错 / 无 ssh-agent | `.deploy.env`(gitignore)+先探活；禁把口令写进入库脚本 |
+| P-OPS-18 | 对象存储流量随列表打开次数涨 | 私有桶每次签发新 GET URL，浏览器缓存失效；列表拉原图；打印 HTML 上桶 | **稳定本机读图地址** + 本机缓存 + 列表缩略图；HTML 留本机。见 object-store-media-cache |
 
 ## 6. 测试与验收（通用）
 

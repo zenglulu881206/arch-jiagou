@@ -123,7 +123,7 @@
 | K1 | 怎么登录：账号密码、钉钉 / 企业微信、单点登录？ | 账号密码 + JWT | 客户有统一身份系统时 | 样板 ERP 接了钉钉登录；选钉钉时读 dingtalk-corp-app.md 并问 N4；轻后端在 URL 不公开时可以先不做登录（单人办公项目），但暴露到公网前必须补 | `auth.login` |
 | K2 | 要给第三方系统开放接口吗？ | 否 | 有对接方时 | AppId + HMAC 签名 + 按 scope 限定路径（授权签发后台、Win7 内网项目）；行业有标准数据协议时优先用标准，不另起私有模型（AI 审核项目、AI 问答项目） | `integration.third_party` |
 | K3 | 要推送消息吗？推到哪里：站内、手机通知栏、邮件、钉钉？ | 站内消息 | 有待办、到期提醒时 | 手机通知栏见 E2 / web-push-pwa.md；钉钉工作通知见 N4 / dingtalk-corp-app.md；到期提醒可以用定时任务发邮件（授权签发后台用 gcron） | `integration.push` |
-| K4 | 文件和附件存在哪：本地磁盘还是对象存储？单个文件最大多大？ | 本地磁盘 | 附件多或要长期留档时 | nginx 的 `client_max_body_size` 要和后端上限一致（单人办公项目都是 100MB） | `storage.files` |
+| K4 | 文件和附件存在哪：本地磁盘还是对象存储？单个文件最大多大？ | 本地磁盘 | 附件多或要长期留档时 | nginx 的 `client_max_body_size` 要和后端上限一致（单人办公项目都是 100MB）。选了私有对象存储且页面要反复读图时，接着问 N6 | `storage.files` |
 | K5 | 要打印、Excel 导入导出、定时任务吗？ | 导入导出要 | 始终 | 导入模板对齐客户现有表格；打印凭证要不要归档 | `features.io` |
 
 ### L. 业务与组织（原型定了之后再问）
@@ -158,6 +158,7 @@
 | N3 | 手机是否必须下载/转发 PDF（含微信）？服务器能否预装 Chrome 与中文字体？ | 不需要；若只要 PC 打印则不上服务端 PDF | E1 含手机且有单据打印/下载时 | `capabilities.mobile_print_pdf`；专册 mobile-print-pdf.md；部署禁 snap 装浏览器 |
 | N4 | 是否要钉钉工作台免登？是否要钉钉工作通知？收件人是否与站内消息同一套事件？ | 不需要 | K1 含钉钉，或 K3 含钉钉推送时 | `capabilities.dingtalk_corp_app`；专册 dingtalk-corp-app.md；四键 + userid 映射；项目 SOP |
 | N5 | 生产库是否要异地镜像 + 清空前备份硬闸？密钥是否与库成对备份？ | 有云/客户生产库则要 | B1 为云或客户侧且有持久化库时 | `capabilities.data_disaster_recovery`；专册 data-disaster-recovery.md；与 F5/J8 联动 |
+| N6 | 附件若进私有对象存储，列表读图是否每次回源？打印 HTML 是否还要上传？ | 私有对象存储则要稳定地址 + 本机缓存 + 列表缩略图；打印 HTML 留本机 | K4 为对象存储，或已出现流量账单/签名地址抖动时 | `capabilities.object_store_media_cache`；专册 object-store-media-cache.md；上传根相对路径各现场一致 |
 
 ## 2. 联动规则（先推默认值，再决定问哪些题）
 
@@ -208,7 +209,8 @@
     "contract_pdf_redaction": false,
     "warehouse_2_5d": false,
     "mobile_print_pdf": false,
-    "dingtalk_corp_app": false
+    "dingtalk_corp_app": false,
+    "object_store_media_cache": false
   },
   "admin_zone": true,
   "frontend": {

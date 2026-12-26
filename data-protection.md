@@ -69,6 +69,7 @@
 - 历史环节补数：启动 Ensure / 迁入钩子；禁读路径顺带 Ensure；禁迁移 SQL 补客户业务单。  
 - 预置种子被客户删除后：登记已删锚点，后续 Ensure/补种跳过（见 pitfalls P-BE-10）。  
 - **库级容灾**（异地镜像、清空硬闸、密钥成对）见 [data-disaster-recovery.md](data-disaster-recovery.md)，不在本册展开。  
+- **对象存储读图**（稳定地址、本机缓存、HTML 留本机）见 [object-store-media-cache.md](object-store-media-cache.md)，不在本册展开。  
 - **动生产库修数**（备份→本地还原→测通→Excel 底账）见 [prod-data-repair.md](prod-data-repair.md)，不在本册展开工序全文。
 
 ## 9. 账号与 search_path（举例，PG 多 schema）

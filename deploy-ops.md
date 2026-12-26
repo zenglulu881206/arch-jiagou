@@ -3,7 +3,7 @@
 通用部署约束：一键升级时**少打断生产、少丢配置、失败能回到上一版**。  
 升格时机：有 `admin/release` 或等价一键包、云/客户机重复部署。写 admin AGENT、架构图 08、访谈 J 节时读本文件。
 
-与 [data-disaster-recovery.md](data-disaster-recovery.md) 分工：本册管**应用二进制 / 前端静态 / config**；容灾册管**业务库与解密密钥**。与 [mobile-print-pdf.md](mobile-print-pdf.md) 叠加：部署禁 snap 装浏览器、日志流式可见。
+与 [data-disaster-recovery.md](data-disaster-recovery.md) 分工：本册管**应用二进制 / 前端静态 / config**；容灾册管**业务库与解密密钥**。与 [mobile-print-pdf.md](mobile-print-pdf.md) 叠加：部署禁 snap 装浏览器、日志流式可见。与 [object-store-media-cache.md](object-store-media-cache.md) 叠加：上传根目录进 example、部署建目录，现场 config 仍只深合并。
 
 ## 1. 现场配置：保留且深合并
 

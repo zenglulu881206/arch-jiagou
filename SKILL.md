@@ -1,6 +1,6 @@
 ---
 name: arch-jiagou
-description: "用于项目架构选型、架构图、分层 AGENTS.md 和脚手架生成，以及 ERP、TMS、OA、CRM 等企业后台的设计、改造、评审与迁移验收。按任务选用 13 轴访谈、数据权限与审批、结算幂等、前后端契约、数据对账、部署容灾、DESIGN.md 风格调研与选项板、Web Push、手机 PDF、钉钉接入及伴生技能。"
+description: "用于项目架构选型、架构图、分层 AGENTS.md 和脚手架生成，以及 ERP、TMS、OA、CRM 等企业后台的设计、改造、评审与迁移验收。按任务选用 13 轴访谈、数据权限与审批、结算幂等、前后端契约、数据对账、部署容灾、DESIGN.md 风格调研与选项板、Web Push、手机 PDF、钉钉接入、对象存储读图缓存及伴生技能。"
 ---
 
 # arch-jiagou

@@ -24,6 +24,7 @@
 | 手机端 PDF 下载（Chrome Headless） | [mobile-print-pdf.md](mobile-print-pdf.md) | 手机/微信要下载或转发 PDF；或生产中文方框、部署因装浏览器卡住 |
 | 钉钉企业内部应用（免登 / 工作通知） | [dingtalk-corp-app.md](dingtalk-corp-app.md) | 钉钉工作台免登或工作通知；跨项目移植四键与 userid 映射 |
 | 数据容灾与备份（双轨 · 密钥成对） | [data-disaster-recovery.md](data-disaster-recovery.md) | 有生产持久化库；清空/异地镜像/成对恢复 |
+| 对象存储读图缓存（稳定地址 · 本机缓存 · 缩略图） | [object-store-media-cache.md](object-store-media-cache.md) | 私有对象存储 + 页面反复读图；或 OSS 流量账单、签名地址抖动、打印 HTML 上桶 |
 | 动生产库修复纪律（备份·本地还原·Excel） | [prod-data-repair.md](prod-data-repair.md) | 凡写生产库修数/改号/清洗；与排障「答部署」分轨 |
 | 打包部署运维（深合并 · 静默切换） | [deploy-ops.md](deploy-ops.md) | 有一键部署；升级保 config、短切、失败回滚 |
 | 默认伴生 skills（马尾辫 · Grill · 前端） | [companion-skills.md](companion-skills.md) | 装 arch 后必检；真实场景可触发 |
