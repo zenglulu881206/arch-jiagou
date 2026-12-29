@@ -15,13 +15,14 @@
 | 前端工程横切（分页/异步竞态/队列/鉴权态/防抖防重/缓存） | [frontend-engineering.md](frontend-engineering.md) | 有独立前端即读；类别可扩展 |
 | 后端工程横切（并发锁/负载资源/性能高效/对抗审查） | [backend-engineering.md](backend-engineering.md) | 有独立后端即读；类别可扩展 |
 | 全局样式基底 + 已定案 UI 闸 | [frontend-ui.md](frontend-ui.md)、`check-agreed-ui-defaults.py` | 有前端即写入；开局即用；日常写页只认本条 |
+| 选择器/可滚清单表头固定 | [frontend-ui.md](frontend-ui.md)、`check-picker-header-pin.py` | 有表格选择器或可滚清单即写入；新页用登记壳自动遵守 |
 | DESIGN.md 视觉语种种子（awesome-design-md） | [design-md-seed.md](design-md-seed.md)；模板 `templates/前端风格调研.md` + `templates/style-options-board.html` | 无 VI·要气质 **或** 重构前端视觉：调研→HTML 选项板→择定；Stage 0，不与 taste/ui-ux-pro-max 抢生成 |
 | 外部 UI skill 路由（防与 frontend-ui / 种子打架） | [ui-skill-router.md](ui-skill-router.md)、`companion/ui-skill-router/` | 仅落地页/外部设计系统/正式评审/无障碍专项；不替代壳令牌；服从已有 DESIGN.md |
 | 定稿锁（询问入锁 + 硬闸） | `admin/sealed/`、`check-sealed-locks.py`；继承准则 §3.23；研发流程 | 绿场即写入空 registry；功能完善后询问入锁 |
 | 通用踩坑 + 约束结晶 | [pitfalls.md](pitfalls.md)、[constraint-crystallization.md](constraint-crystallization.md) | 绿场即建 QA 手册；第 2 次同类坑升格 |
 | 项目内流程全文（禁外挂 skill） | [templates/AGENTS.flow.md](templates/AGENTS.flow.md) | 有长链即写入 `agent/AGENTS-流程.md` |
 | 主屏幕 Web Push（苹果 / PWA） | [web-push-pwa.md](web-push-pwa.md) | 要做系统通知栏推送或事件总线加苹果通道 |
-| 手机端 PDF 下载（Chrome Headless） | [mobile-print-pdf.md](mobile-print-pdf.md) | 手机/微信要下载或转发 PDF；或生产中文方框、部署因装浏览器卡住 |
+| 手机端 PDF 下载（Chrome Headless） | [mobile-print-pdf.md](mobile-print-pdf.md) | 手机/微信要下载或转发 PDF；或生产中文方框、部署因装浏览器卡住；或改打印分页/行高/表内图高 |
 | 钉钉企业内部应用（免登 / 工作通知） | [dingtalk-corp-app.md](dingtalk-corp-app.md) | 钉钉工作台免登或工作通知；跨项目移植四键与 userid 映射 |
 | 数据容灾与备份（双轨 · 密钥成对） | [data-disaster-recovery.md](data-disaster-recovery.md) | 有生产持久化库；清空/异地镜像/成对恢复 |
 | 对象存储读图缓存（稳定地址 · 本机缓存 · 缩略图） | [object-store-media-cache.md](object-store-media-cache.md) | 私有对象存储 + 页面反复读图；或 OSS 流量账单、签名地址抖动、打印 HTML 上桶 |

@@ -82,6 +82,7 @@
 - **行为铁律**（改既有能力、先后成果+已交付清单、定稿锁含销解锁先提交、客户要求与验收硬守、未提交保护、排障、手术刀）写入继承准则与研发流程。
 - **测试硬闸**全文进测试 AGENT（唯一口径/开跑/主题/断点/预填/整包编译），见 [test-acceptance.md](test-acceptance.md)。
 - **全局样式基底**写入前端 AGENT + overlay，并用 `check-agreed-ui-defaults` 守住；定稿锁硬闸 `check-sealed-locks` 绿场即备。
+- **表体滚动、表头固定**写入前端 AGENT；overlay 始终提供 `check-picker-header-pin.py`（无 Vue 表则跳过）。选择器表壳类名、树表头共用 css 由项目登记进闸门常量；无对应类名则跳过，禁止把某一项目的树组件名写成通用默认。
 - **结晶闭环**：见 [constraint-crystallization.md](constraint-crystallization.md)；通用踩坑见 [pitfalls.md](pitfalls.md)。
 
 ## 明确不进通用 skill / 通用 AGENT 的内容

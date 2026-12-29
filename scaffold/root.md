@@ -14,6 +14,7 @@
 | `docs/项目特化/` | 项目词表、角色细表、脚本索引 | 目录预留；始终生成 README 索引 |
 | `docs/QA手册/README.md` | 踩坑复盘库（通用模式 + 项目追加） | init 复制模板；开发中按结晶协议追加 |
 | `admin/scripts/check-agreed-ui-defaults.py` | 已定案交互/样式基底静态闸 | root overlay；项目追加登记项 |
+| `admin/scripts/check-picker-header-pin.py` | 选择器/可滚清单表头固定静态闸 | root overlay；项目登记表壳类名与树表头 css |
 | `docs/旧低代码系统调研记录/` | 旧系统只读调研的唯一落点 | 目录预留；有调研时按模块分子目录 |
 | `agent/AGENTS-流程.md` | 跨模块衔接全文（有长链时） | Agent 从 `templates/AGENTS.flow.md` 写入；禁外挂 skill |
 | `log/` | 实质性变更摘要和验收留痕 | 空目录预留；按项目规则记录 |

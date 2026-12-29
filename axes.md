@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | 1 | 技术栈 | FE/BE/DB/**接口接入**/加解密/授权/形态；**前后端脚手架必须写入 AGENT**；前后端工程横切（分页/异步/竞态/队列/鉴权态/防抖；并发锁/负载/性能/安全） | 02,03,04,07；[scaffold.md](scaffold.md)；[frontend-engineering.md](frontend-engineering.md)；[backend-engineering.md](backend-engineering.md)；[crypto-license.md](crypto-license.md) | 按 [interview.md](interview.md) B–F 节联动规则定（客户侧首选 Go；数据大选 PG、小选 SQLite）；默认 Vue3+EP+Vite+TS + GoFrame + PG；接口契约进 api/；AGENT 禁缩成口号；工程横切唯一入口须落 AGENT |
 | 2 | 业务流程 | 主链；下推自动/手动；**唯一进度事实**；流程衔接/回跳/进行态/行按钮；权限不越界 | 09；[flow-family.md](flow-family.md) | 禁止 BPM 当进度真相；无主观决策→自动下推；第二跨模块链起强制写入流程族 |
-| 3 | 样式统一 | 设计令牌唯一入口；header/侧栏/表/钮/报错/标题/抽屉/弹窗/tooltip…；PC+手机；无 VI·要气质或重构前端视觉时：调研→HTML 选项板→择定 awesome `DESIGN.md` | 04；[frontend-ui.md](frontend-ui.md)；[design-md-seed.md](design-md-seed.md) | 弹窗三类写死入口；举例非穷举；禁平行皮肤；禁口头点名落库；种子与生成 skill 分工不重叠 |
+| 3 | 样式统一 | 设计令牌唯一入口；header/侧栏/表/钮/报错/标题/抽屉/弹窗/tooltip…；PC+手机；选择器/选择池表头固定（Vue+EP 默认表定高）；无 VI·要气质或重构前端视觉时：调研→HTML 选项板→择定 awesome `DESIGN.md` | 04；[frontend-ui.md](frontend-ui.md)；[design-md-seed.md](design-md-seed.md) | 弹窗三类写死入口；举例非穷举；禁平行皮肤；禁口头点名落库；种子与生成 skill 分工不重叠；表头固定否决整窗滚走表头与页内 sticky |
 | 4 | 规范调研 | 菜单路径、字段集(编码/名称/示例/含义)、布局、交互；有旧系统则只读四段 | 01；[research-survey.md](research-survey.md) | 生产零写入；字段进 PRD/说明书不进通用 AGENT |
 | 5 | 对象约束 | 行业、专业视角、部门、岗位；读者=操作者 | 01,06；[audience.md](audience.md) | 对象错则文案/权限/验收全漂；细表进特化 |
 | 6 | 权限 | 菜单粗线、按钮、字段分组、**数据范围金样**（员/主管） | 06；[module-gold.md](module-gold.md) | 按动作和实际授权确定范围，角色名不授予全量；双闸；第二域复用先立金样 |
@@ -22,7 +22,7 @@
 
 ```text
 轴2 业务流程 | 选定: 唯一进度事实+流程族A–H; 下推按主观决策; 讲解图≠进度 | 否决: 可写process_status; BPM引擎 | 代价: 须维护链builder与升级补数
-轴12 | 选定: 先脚本(正/反/部分/超量…)→Chrome有头0.5s；验收含样式/计算/同步/多帐；测完即清 | 否决: 无脚本点测; API造中段冒充交互 | 代价: 脚本维护
+轴12 | 选定: 先脚本(正/反/极限/非正常同矩阵)→Chrome真实交互默认无头(点名有头0.5s)；验收含样式/计算/同步/多帐/细节；测完即清 | 否决: 无脚本点测; API造中段冒充交互; 草草验收 | 代价: 脚本维护
 轴9/10 | 选定: docs/数据库说明书.md + docs/计算公式说明书.md 双事实源 | 否决: PRD内抄可执行公式; 平行数据字典 | 代价: 改表/改算法必须同轮更新说明书
 轴6 | 选定: 模块金样承载数据范围与列表分型 | 否决: 各域私造范围哲学 | 代价: 第二域前先写金样PRD
 ```

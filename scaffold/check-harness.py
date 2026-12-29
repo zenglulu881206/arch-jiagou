@@ -90,6 +90,7 @@ def check_required(root: Path, sel: dict):
                 "docs/约束登记表.md", "docs/QA手册/README.md",
                 "admin/scripts/e2e_launch.py",
                 "admin/scripts/check-agreed-ui-defaults.py",
+                "admin/scripts/check-picker-header-pin.py",
                 "admin/scripts/check-sealed-locks.py",
                 "admin/sealed/registry.yaml",
                 "admin/sealed/active-unlocks.yaml",
@@ -270,6 +271,8 @@ def check_semantic_anchors(root: Path, sel: dict):
             fail("[前端语义] AGENTS-前端.md 缺少弹窗三类或公共组件复用硬闸")
         if "复用" not in fe and "低冗余" not in fe:
             fail("[前端语义] AGENTS-前端.md 缺少复用/低冗余硬句")
+        if "表头固定" not in fe:
+            fail("[前端语义] AGENTS-前端.md 缺少选择器/可滚清单「表头固定」硬句")
     data_agent = read(root / "agent/AGENTS-数据.md")
     if data_agent and "源头同步" not in data_agent and "唯一源" not in data_agent:
         fail("[数据语义] AGENTS-数据.md 缺少源头同步或唯一源硬句")

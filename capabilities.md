@@ -44,7 +44,7 @@
 | 可复用实现模式 | 宽屏 `window.print`；窄屏先选 PDF/图片 → `POST` prepare → Chrome headless → 短时 HTTPS `/download/{token}`（对齐签名 URL，可不带 Bearer）同页打开/长按/Web Share；禁止 blob 弹窗主路径；`chromePath` / 环境变量 / 常见路径查找 |
 | 访问边界 | 打印接口必须登录鉴权，并按单据读权限校验；禁止「知道 URL 就能打任意单」 |
 | 主要取舍 | 服务端出文件可稳定保存/转发；代价是服务器须预装 Chrome（禁部署脚本 snap 装浏览器）+ CJK 字体（`fonts-noto-cjk` + CSS Noto 回退），否则中文方框或一键部署假死 |
-| 必验 | 微信/手机能打开 PDF 且文件名含单号；中文非 tofu；缺 Chrome 时失败原因可读且主站仍可用；部署日志流式可见、不因装浏览器挂死；越权直调拒绝 |
+| 必验 | 微信/手机能打开 PDF 且文件名含单号；中文非 tofu；缺 Chrome 时失败原因可读且主站仍可用；部署日志流式可见、不因装浏览器挂死；越权直调拒绝；空间够时按纸面高度装满，表内图不超过现行最高 |
 | 当前依据 | 样板 ERP（xterp）生产打印：窄屏 PDF 接口、`print.chromePath`、Noto CJK、部署禁 snap chromium、SSH `tee` 流式日志；已在 Linux 生产验证「缺字体 → 方框」「snap 安装 → 部署卡住」 |
 | 生成支持 | 技术方案参考；专册 [mobile-print-pdf.md](mobile-print-pdf.md)；`scaffold/init.py` 不生成此能力 |
 

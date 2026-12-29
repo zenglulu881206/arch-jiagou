@@ -27,7 +27,7 @@
 | `scaffold/overlay/**` | 只在改增量文件时读；生成时由 init.py 拷贝，不必预读 |
 | `axes.md` | 填选型表 |
 | `capabilities.md` | 访谈 N 节或项目需要合同 PDF 脱敏 / 仓储 2.5D / 手机 PDF / 钉钉企业应用 / 数据容灾 / 对象存储读图缓存时；只读被选能力对应段落 |
-| `mobile-print-pdf.md` | 手机下载 PDF / Chrome Headless / 中文方框 / 部署禁 snap 装浏览器时 |
+| `mobile-print-pdf.md` | 手机下载 PDF / Chrome Headless / 中文方框 / 部署禁 snap 装浏览器时；或改单据打印分页、行高、表内图片高度时 |
 | `object-store-media-cache.md` | 对象存储/OSS 流量、私有桶签名地址抖动、列表缩略图、本机读图缓存、打印 HTML 停传对象存储时 |
 | `dingtalk-corp-app.md` | 钉钉免登 / 工作通知 / 四键配置 / 跨项目移植时 |
 | `data-disaster-recovery.md` | 异地备份 / 清空前硬闸 / 密钥与库成对 / 生产→备用镜像时 |

@@ -81,15 +81,17 @@ vue//
 | 底栏 / 分页 | 摘要+pager、默认 page size | 首个列表页时建 `components/common/ListPager.vue` 并回填本格 |
 | 按钮 | 主/次/行内图标钮 | Element Plus `el-button`；图标钮首次出现时建 `components/common/IconActionButton.vue` |
 | 消息 / 加载 | Toast、全屏加载 | `vue/src/api/request.ts`（ElMessage 统一报错） |
-| 表格 | 字号、表头、对齐、排序列宽 | `el-table`；公共表格皮首次出现时建 `styles/table.css` |
+| 表格 | 字号、表头、对齐、排序列宽；表体滚时表头固定 | `el-table`；公共表格皮首次出现时建 `styles/table.css` |
 | 筛选栏 | 间距与控件高度 | 首个筛选栏时建 `components/common/FilterBar.vue` |
-| 弹窗 / 抽屉 | 三类壳、宽度档位、遮罩关；**只认公共组件** | 首个弹窗时建 `styles/dialog.css`；壳组件进 `components/common/` |
+| 选择器 / 选择池表头 | 表区锁高、只滚表体、表头固定 | 首个选择器时：`styles/dialog.css` 锁表区高度，`el-table` 写 `height="100%"`；硬闸 `admin/scripts/check-picker-header-pin.py` |
+| 弹窗 / 抽屉 | 三类壳、宽度档位、遮罩关；**只认公共组件**；C 类表头固定 | 首个弹窗时建 `styles/dialog.css`；壳组件进 `components/common/` |
 | 公共组件目录 | 全站壳/按钮/选择器等 | `vue/src/components/common/` |
 | 单据表单 | 信息卡、产品行、进度条 | 首张单据（报价单）时建 `styles/doc-form.css` |
-| 列表外壳 | 铺满、表体滚、底栏钉底 | `vue/src/components/common/PageCard.vue` |
+| 列表外壳 | 铺满、表体滚、表头固定、底栏钉底 | `vue/src/components/common/PageCard.vue` |
 | （其它） | 页签/KPI/上传/树… | 先检索 styles 再扩展本表 |
 
-禁止：为图省事在单页 scoped 复制一套平行 class；禁止业务页私造第二套弹窗/抽屉皮。
+禁止：为图省事在单页 scoped 复制一套平行 class；禁止业务页私造第二套弹窗/抽屉皮。  
+禁止：选择器/选择池/可滚清单整窗带走表头；业务页私写表头 sticky；表格写死像素高度凑滚动。表体滚动、表头固定只认登记表壳；本项目 Vue + Element Plus 默认 `height="100%"`。硬闸只认 `admin/scripts/check-picker-header-pin.py`。
 
 ## 高复用 · 统一样式 · 同源只读（硬）
 
@@ -115,7 +117,7 @@ vue//
 
 | 端 | 策略（举例） | 本项目约定 |
 |---|---|---|
-| **PC** | 表体内部滚+底栏钉底；抽屉宽度视口档位；短列定宽、长列吃剩余宽；大表分页+列设置 | 表体内部滚动 + 底栏钉底；抽屉宽度按视口分档 |
+| **PC** | 表体内部滚+表头固定+底栏钉底；选择器/选择池同口径；抽屉宽度视口档位；短列定宽、长列吃剩余宽；大表分页+列设置 | 表体内部滚动 + 表头固定 + 底栏钉底；抽屉宽度按视口分档 |
 | **手机 H5 壳** | 断点（如 ≤768）；侧栏进汉堡；顶栏简化；**只认唯一 layouts 壳** | `vue/src/layouts/AppLayout.vue`（≤768 侧栏进汉堡） |
 | **窄屏样式** | 列表/筛选/表/弹窗/单据等窄屏规则集中单文件，main 末引入 | `vue/src/styles/mobile-h5.css`（首次做窄屏时建，`styles/index.css` 末尾 @import） |
 | **宽表数据多** | **横向滑动**看全列；慎改卡片列表（易丢对齐与批量） | 宽表横向滑动，不改卡片列表 |

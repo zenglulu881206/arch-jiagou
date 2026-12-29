@@ -1,6 +1,6 @@
 # 样板 ERP ↔ arch-jiagou 对照
 
-更新日期：2026-12-09（运行时约束补强：项目内自洽 / 行为铁律 / 样式基底 / 结晶 / QA；仍禁业务词表灌入）
+更新日期：2026-12-28（增补选择器/可滚清单表头固定：规范、选型、闸门；仍禁业务词表灌入）
 
 用法：逆向或回写前先读本表；生成 harness 不得静默覆盖样板 ERP。
 
@@ -62,5 +62,6 @@
 | DESIGN.md 语种种子（awesome）与 UI skill 分工；无 VI/重构须调研+HTML 选项板择定 | `design-md-seed.md`（Stage 0 §5）+ 模板调研/选项板 + `ui-skill-router` + `frontend-ui` |
 | 动生产库修数 + Excel 底账 + 禁戳 updated_at | `prod-data-repair.md` + 继承准则 §3.20/§3.21 + 研发流程专节 + pitfalls P-BEH-05a/b、P-OPS-10～12 |
 | 高复用低冗余 + 前后端函数/组件复用 + 公共源同源唯一源 | `surgical-reuse.md`、前后端/数据/根/流程模板 |
+| 选择器/选择池/可滚清单表头固定 + 定高表/共用 sticky + 静态闸 | `frontend-ui.md`、前端模板、`check-picker-header-pin.py`、pitfalls P-UI-11 |
 
 仍留在列表 A 的，是**项目特化正文**或**下一层演进能力**，不应全部灌进通用 skill 正文。

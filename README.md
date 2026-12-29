@@ -12,7 +12,7 @@
 | 标准架构图 | 上下文、容器、后端分层、前端外壳、数据域、权限、授权、部署、业务主链共 9 幅 Mermaid，索引里标明每幅的状态 | `docs/架构图/` |
 | Agent 约束（Harness） | 根 `AGENTS.md`（按需加载）+ 分层 AGENT；含行为铁律、样式基底、项目内流程全文（有长链时） | `AGENTS.md`、`agent/` |
 | 项目特化入口 | 词表、角色细表、脚本清单，与架构约束隔离 | `docs/项目特化/` |
-| 踩坑与结晶 | QA 手册 + 已定案 UI 闸 + 定稿锁硬闸；同类坑升格硬约束 | `docs/QA手册/`、`admin/scripts/check-agreed-ui-defaults.py`、`admin/sealed/` + `check-sealed-locks.py` |
+| 踩坑与结晶 | QA 手册 + 已定案 UI 闸 + 表头固定闸 + 定稿锁硬闸；同类坑升格硬约束 | `docs/QA手册/`、`admin/scripts/check-agreed-ui-defaults.py`、`admin/scripts/check-picker-header-pin.py`、`admin/sealed/` + `check-sealed-locks.py` |
 | 反馈沉淀与回流 | 需求纠偏、验收返工、用户反馈、事故和可复用技术/Agent 规则的结构化记录、检查与跨项目候选登记 | `log/反馈沉淀/`、`learning-loop.md`、`docs/技能改进登记.md` |
 | 代码脚手架 | 官方 init 基线 + 经验增量，生成后用浏览器真实验收 | `vue/`、`server/` 等 |
 

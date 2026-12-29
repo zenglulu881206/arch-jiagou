@@ -127,6 +127,7 @@
 | `docs/QA手册/README.md` | **始终**；踩坑复盘库（通用模式索引 + 项目追加） |
 | `docs/约束登记表.md` | **始终**；固定约束域逐项定为适用/暂缓/不适用，并登记唯一入口与验证方式 |
 | `admin/scripts/check-agreed-ui-defaults.py` | **始终**；已定案交互/样式基底闸；新定案同轮登记 |
+| `admin/scripts/check-picker-header-pin.py` | **始终**（无 Vue 表则闸门跳过）；选择器/可滚清单表头固定；项目登记表壳类名与树表头 css |
 | `admin/scripts/check-sealed-locks.py` | **始终**；定稿锁硬闸；登记 `admin/sealed/registry.yaml`；解锁 `admin/sealed/active-unlocks.yaml`；入锁/解锁须先询问 |
 
 分层 AGENT 深度见 [scaffold.md](scaffold.md)：**前端/后端/测试/数据/研发流程**均须采用匹配原型的职责模板（目录或类别表 + 存放路径 + 禁令），禁止缩成摘要；随后必须用实际目录、API/函数/配置、触发条件和反例补成项目规则，不能把模板中的举例留作定案。轻后端的单页前端和测试职责分别使用 `templates/AGENTS.frontend-light.md`、`templates/AGENTS.test-light.md`，不得套用 Vue 或 ERP 测试假设；有独立前后端时再使用对应工程横切表（见 [frontend-engineering.md](frontend-engineering.md)、[backend-engineering.md](backend-engineering.md)）。
@@ -172,6 +173,7 @@
 - [ ] **行为铁律**：改既有能力/先后成果+已交付清单/定稿锁/客户要求与验收标准硬守/未提交保护/排障/结晶/手术刀；根摘要已点名
 - [ ] **测试硬闸**：唯一口径、开跑权、主题、断点双端（视口）、**已通过落档与步骤断点续测**、预填、真实进页、整包编译、测完即清已写入测试 AGENT（非一句摘要；两「断点」须分词）
 - [ ] **样式基底**：前端 AGENT 有全局基底节；`styles` 含 margin 重置与 scrollbar-gutter；`check-agreed-ui-defaults` 可跑
+- [ ] **表头固定**：前端 AGENT 含选择器/可滚清单表头固定；`check-picker-header-pin.py` 可跑
 - [ ] **视觉语种（若触发）**：无 VI·要气质或重构前端视觉时，已有 `docs/前端风格调研.md` + `docs/前端风格选项板.html` + 择定后的 `DESIGN.md` / `frontend.design_md`（见 design-md-seed §5）
 - [ ] **定稿锁**：`admin/sealed/registry.yaml` 与 `check-sealed-locks.py` 可跑；研发流程含询问入锁/解锁及**销解锁须先核对提交**；根摘要已点名
 - [ ] **QA 手册**已建；未把业务模块词表塞进通用 AGENT
