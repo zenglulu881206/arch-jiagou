@@ -14,6 +14,7 @@
 | `templates/反馈沉淀记录.md` | 需要在已授权项目中记录需求纠偏、验收返工、用户反馈、事故或可复用实践时；只读任务不创建记录 |
 | `architecture-steps.md` | 完整架构交付或按委托补齐某一步，步骤编号见本册 |
 | `enterprise-delivery.md` | 企业系统只读所涉小节，按 SKILL 入口选择，可叠加 |
+| `ruoyi-essence.md` | 企业后台选型、出图、用户/角色/菜单/数据范围、登录会话、安全加固、系统管理底座时；借本质不抄皮 |
 | `templates/企业业务验收.md` / `templates/entity-column-check.sql` | 按风险选用契约、权限、资金或割接用例。实体列核对限 PostgreSQL 隔离库 |
 | `docs/安装与更新.md` / `scaffold/update-skill.py` | 仅安装、维护或更新技能时 |
 | `global-agents.md` | 生成/审查「§2–4 完整继承」时 |
@@ -32,7 +33,7 @@
 | `dingtalk-corp-app.md` | 钉钉免登 / 工作通知 / 四键配置 / 跨项目移植时 |
 | `data-disaster-recovery.md` | 异地备份 / 清空前硬闸 / 密钥与库成对 / 生产→备用镜像时 |
 | `prod-data-repair.md` | 写生产库修数/改号/清洗：备份→本地还原→测通→Excel 底账；或升格「动生产库」进研发流程/继承准则时 |
-| `deploy-ops.md` | 一键升级、config 深合并、静默切换与回滚、SSH 流式日志时 |
+| `deploy-ops.md` | 一键升级、config 深合并、静默切换与回滚、SSH 流式日志、上传进度、部署节点管理与首次配置时 |
 | `companion-skills.md` | 默认伴生 skill（马尾辫/grillme/调研前端）安装、自检、真实可用判定时 |
 | `companion/ponytail/SKILL.md` | 安装或审查 ponytail（马尾辫）伴生包时 |
 | `ui-skill-router.md` / `companion/ui-skill-router/SKILL.md` | **仅**落地页质感/外部设计系统/正式 UX 评审/无障碍专项或点名 UI 路由时读；日常 B 端写页与写前端 AGENT **不读**（走 frontend-ui） |

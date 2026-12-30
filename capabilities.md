@@ -80,7 +80,7 @@
 | 当前依据 | 样板 ERP：生产→`*_bk` 每日同步；`pre-clear` + `clearBackup` 失败拒清；密钥与 dump 成对 |
 | 生成支持 | 技术方案参考；专册 [data-disaster-recovery.md](data-disaster-recovery.md)；`init.py` 不生成真实主机脚本 |
 
-**推荐触发：** 容灾、异地备份、清空前备份、密钥与库一起恢复。无生产持久化时可在选型否决并写理由。部署升级本身见 [deploy-ops.md](deploy-ops.md)（深合并/静默切换），不单开能力键。
+**推荐触发：** 容灾、异地备份、清空前备份、密钥与库一起恢复。无生产持久化时可在选型否决并写理由。部署升级本身见 [deploy-ops.md](deploy-ops.md)（深合并/静默切换/节点隔离/上传进度），不单开能力键。
 
 ## 对象存储读图缓存
 

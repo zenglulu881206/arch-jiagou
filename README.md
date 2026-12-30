@@ -82,6 +82,7 @@ python3 $S/scaffold/verify.py --selection $S/examples/dry-run-acme-quote/SELECTI
 | `learning-loop.md` | 需求纠偏、验收与事故反馈、可复用技术和 Agent 经验的分流、验证与回流流程 |
 | `docs/技能改进登记.md` | 脱敏的跨项目技能改进候选、证据层级、待验证条件和处理状态 |
 | [企业业务指南](enterprise-delivery.md) | 数据建模、权限、审批、结算、界面契约、迁移与验证，配套[业务验收表](templates/企业业务验收.md)和[列核对 SQL](templates/entity-column-check.sql) |
+| [若依架构本质](ruoyi-essence.md) | 企业后台默认参考的分层、身份、权限、安全与系统管理机制；借本质，不抄界面与技术栈 |
 | `interview.md` | 选型访谈题库（分岔题、联动规则、原型映射、SELECTION.json 字段） |
 | `axes.md` / `archetypes.md` | 13 个决策轴 / 6 个原型 |
 | `diagrams/` | 9 幅标准架构图模板与质量闸门 |
@@ -89,7 +90,7 @@ python3 $S/scaffold/verify.py --selection $S/examples/dry-run-acme-quote/SELECTI
 | `global-agents.md` + `templates/AGENTS.inherited.md` | **完整继承**§2/§3/§4（GitHub 用户不依赖作者 `~/AGENTS.md`） |
 | `scaffold/` | 脚手架说明、overlay 增量、`init.py` / `verify.py` / `check-harness.py` / `check-feedback-record.py` / **`update-skill.py`** |
 | `docs/安装与更新.md` | 分发契约、clone 安装、对齐 GitHub、可选定时任务 |
-| 其余 `*.md` | 专册：流程族、**能力装配**（业务开闭三分 Tab）、模块金样、双说明书、数据保护、**数据容灾**、**部署运维**、**伴生 skills**、前后端工程横切、Web Push、手机 PDF、钉钉、**对象存储读图缓存**、测试验收、踩坑、活文档等 |
+| 其余 `*.md` | 专册：流程族、**能力装配**（业务开闭三分 Tab）、模块金样、双说明书、数据保护、**若依架构本质**、**数据容灾**、**部署运维**（节点管理 · 上传进度）、**伴生 skills**、前后端工程横切、Web Push、手机 PDF、钉钉、**对象存储读图缓存**、测试验收、踩坑、活文档等 |
 | `companion/ponytail/` | 马尾辫（ponytail）随仓分发；`install-companion-skills.sh` 链到各 Agent |
 | `scaffold/install-companion-skills.sh` / `check-companion-skills.py` | 默认安装/自检 grillme、马尾辫、find-skills 等 |
 | `examples/` | 绿场演练（acme-quote）与样板 ERP 金样说明 |
@@ -97,5 +98,7 @@ python3 $S/scaffold/verify.py --selection $S/examples/dry-run-acme-quote/SELECTI
 ## 来源
 
 企业系统部分参考 [enterprise-admin-system 的固定版本](https://github.com/ma417045834/enterprise-admin-system/tree/5ef9a2a07777b27c86ec202127b2854553709e1a)，按本仓的选型轴、分层 AGENT 和验收流程重新编写。运行时不依赖上游仓库。
+
+企业后台的身份、权限、安全与系统管理默认对照若依（RuoYi / RuoYi-Vue / 必要时 RuoYi-Cloud）已经跑通的机制，见 [ruoyi-essence.md](ruoyi-essence.md)。只借分层、授权、数据范围、会话失效和审计，不搬其界面、表名或默认 Java 技术栈。
 
 方法和默认值来自作者的多个真实项目：ERP、单人办公项目、AI 审核（Go + Python AI 侧车）、AI 问答（一客户一实例）、授权签发后台、Win7 内网单 exe 交付。所有清单都是**举例而非穷举**，遇到新场景按同样格式增补。

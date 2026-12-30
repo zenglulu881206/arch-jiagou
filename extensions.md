@@ -6,6 +6,7 @@
 
 | 主题 | skill 文件 | 升格时机 |
 |---|---|---|
+| 若依架构本质（身份 · 权限 · 安全 · 系统管理） | [ruoyi-essence.md](ruoyi-essence.md) | 多人企业后台选型、出图、用户权限或安全加固；借本质不抄皮 |
 | 流程族 + 唯一进度事实 | [flow-family.md](flow-family.md) | 第二条跨模块链或长进度条 |
 | 模块金样 PRD | [module-gold.md](module-gold.md) | 第二域复用范式 / 数据范围 |
 | 公式 + 数据库双事实源 | [dual-source-docs.md](dual-source-docs.md) | ERP/账本类立项即建骨架 |
@@ -27,7 +28,7 @@
 | 数据容灾与备份（双轨 · 密钥成对） | [data-disaster-recovery.md](data-disaster-recovery.md) | 有生产持久化库；清空/异地镜像/成对恢复 |
 | 对象存储读图缓存（稳定地址 · 本机缓存 · 缩略图） | [object-store-media-cache.md](object-store-media-cache.md) | 私有对象存储 + 页面反复读图；或 OSS 流量账单、签名地址抖动、打印 HTML 上桶 |
 | 动生产库修复纪律（备份·本地还原·Excel） | [prod-data-repair.md](prod-data-repair.md) | 凡写生产库修数/改号/清洗；与排障「答部署」分轨 |
-| 打包部署运维（深合并 · 静默切换） | [deploy-ops.md](deploy-ops.md) | 有一键部署；升级保 config、短切、失败回滚 |
+| 打包部署运维（深合并 · 静默切换 · 节点隔离 · 上传进度） | [deploy-ops.md](deploy-ops.md) | 有一键部署；部署节点选择、管理与首次配置；上传进度可见；升级保 config、短切、失败回滚 |
 | 默认伴生 skills（马尾辫 · Grill · 前端） | [companion-skills.md](companion-skills.md) | 装 arch 后必检；真实场景可触发 |
 
 ## 仍属「长大再升格」（仅索引）

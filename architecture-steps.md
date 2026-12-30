@@ -74,6 +74,7 @@
 对 [axes.md](axes.md) 每一轴给出：**选定 / 否决项 / 代价一句**。加密见 [crypto-license.md](crypto-license.md)。
 
 若项目有持久化数据：必读 [dual-source-docs.md](dual-source-docs.md)，按客户既有规范或底座模板建立唯一入口与字段词典；若为 ERP/多单据链，另读 [flow-family.md](flow-family.md)、[module-gold.md](module-gold.md)、[data-protection.md](data-protection.md)、[test-acceptance.md](test-acceptance.md)；若轴 13 选定开闭已登记业务能力，另读 [capability-assembly.md](capability-assembly.md)（设置页「能力装配」三分 Tab、四套同源；与 [capabilities.md](capabilities.md) 技术能力库分轨）；
+多人企业后台必读 [ruoyi-essence.md](ruoyi-essence.md)：对照若依的分层、身份、权限、数据范围、会话失效、审计与安全暴露面，写回轴 5/6/11 与图 03/05/06。借本质，不抄界面、不改默认技术栈、不搬演示账号。
 有独立前端：读 [frontend-engineering.md](frontend-engineering.md)（分页 / 异步竞态 / 队列 / 鉴权态 / 防抖防重 / 缓存）；有独立后端：读 [backend-engineering.md](backend-engineering.md)（并发锁 / 负载资源 / 性能 / 对抗审查）。
 选型表轴 1/2/6/9/10/11/12 写明升格范围。**清单均为举例，按场景扩展，禁止当成封闭枚举。**
 若要做手机系统通知 / 主屏幕推送：必读 [web-push-pwa.md](web-push-pwa.md)，前后端 AGENT 写入投递总线、订阅跟账号、深链同口径；事件目录与 openPath 落项目特化，禁止把业务事件码抄进通用 AGENT。
@@ -81,13 +82,13 @@
 若要做钉钉工作台免登或工作通知：必读 [dingtalk-corp-app.md](dingtalk-corp-app.md)（能力键 `dingtalk_corp_app`），四键配置、userid 映射、投递失败不回滚写入系统设置/消息 PRD 与后端 AGENT；项目内另留一份实施 SOP，Secret 禁止进文档样例。电脑端打印还须核客户端「链接/工作台页外开」（§4.1），否则 openLink 会吞成端内页。
 若有生产持久化库、整库清空或跨机同步：必读 [data-disaster-recovery.md](data-disaster-recovery.md)（能力键 `data_disaster_recovery`），异地镜像 + 清空前定点包硬闸、密钥与库成对、镜像库名隔离写入 admin AGENT 与架构图 08；项目内另留 CLOUD/部署备忘，凭据禁止进文档样例。
 若附件进私有对象存储且页面反复读图：必读 [object-store-media-cache.md](object-store-media-cache.md)（能力键 `object_store_media_cache`），稳定读图地址、本机缓存、列表缩略图、打印 HTML 留本机、上传根相对路径写入前后端 AGENT、数据说明书与部署说明。
-若有一键打包升级：必读 [deploy-ops.md](deploy-ops.md)，config 深合并、静默切换与失败回滚、SSH 流式日志写入 admin AGENT；与容灾册叠加、不互相替代。
+若有一键打包升级：必读 [deploy-ops.md](deploy-ops.md)，config 深合并、静默切换与失败回滚、SSH 流式日志、上传进度、部署节点选择、管理与首次配置写入 admin AGENT；与容灾册叠加、不互相替代。
 若用户需要合同 PDF 岗位脱敏或仓储货位空间可视化：按 [capabilities.md](capabilities.md) 推荐候选方案，选用后写入选型表、对应架构边界和验收项；能力库中的 Demo 经验不等同生产能力，且不触发 `init.py` 生成代码。
 
 同时在 `SELECTION.md` 与 `SELECTION.json` 的 `engineering` 中登记工程工具、skills（名称 + 触发条件 + 可用性）和研发工作流（路径 + 阶段 + 审查方式）；不得把「使用某技术/skill」当成完整选型。
 **默认伴生 skills（硬）**：必装 ponytail（马尾辫）、grill-me、grilling、find-skills、karpathy-guidelines、codebase-design；按 [companion-skills.md](companion-skills.md) 写入 `engineering.skills.required`，并跑 `scaffold/check-companion-skills.py`（缺项列出，获准安装时再用 `install-companion-skills.sh`）。「列表有名」但断链/不可读 = 未装好。完成准则：13 轴无空格；工程工具、skill 与工作流已定案并映射到 AGENT/验收入口；伴生自检通过；前后矛盾已消解。
 
-**企业后台**按 [企业业务指南](enterprise-delivery.md) §1 确定首条业务链，再按风险选读。把结论写回现有 13 轴和图，按 §6 生成对应规则。影响授权、资金和迁移的未决事项阻塞相应定案，禁止以原型默认补齐。
+**企业后台**按 [企业业务指南](enterprise-delivery.md) §1 确定首条业务链，并按 [若依架构本质](ruoyi-essence.md) 先立身份与授权底座，再按风险选读。把结论写回现有 13 轴和图，按 §6 生成对应规则。影响授权、资金和迁移的未决事项阻塞相应定案，禁止以原型默认补齐。
 
 ### 4. 锁定 archetype
 
@@ -187,6 +188,7 @@
 - [ ] 数据 AGENT：模式表 + 双事实源 + ID/落表类别表 + 资产路径
 - [ ] 研发流程 AGENT：阶段表 + 访谈默认 + 文档落点 + **活文档同轮更新** + 完成审查清单
 - [ ] ERP：流程族/唯一进度事实已写入或显式「短链暂缓」
+- [ ] 多人企业后台：已按若依架构本质核对身份域、功能权限、数据范围、会话失效与安全暴露面；图 03/05/06 能看出认证→授权→范围→业务；未把若依界面或默认技术栈当成本项目定案
 - [ ] 有持久化数据：数据库说明书 + 公式说明书入口已登记；**开发中随改表/改算法同轮完善**（非一次生成了事）
 - [ ] 字段命名：同一业务语义只有一个活动规范名；新增字段已查重并登记跨层映射/兼容别名
 - [ ] 有第二域或已规划：模块金样入口已登记

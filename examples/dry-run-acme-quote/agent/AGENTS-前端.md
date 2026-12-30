@@ -132,7 +132,7 @@ vue//
 | 分页 / 列表口径 | 唯一 pager；服务端 / 本地分页；筛选重置页码 | `vue/src/constants/` 下建 `pager.ts`（首个列表页时） |
 | 异步请求 / 竞态 | 统一 request 封装；在途取消 / 过期响应忽略；加载三态 | `vue/src/api/request.ts` |
 | 队列 / 长任务 | 批量提交口径；轮询 / SSE / 推送同源；离页取消 | 暂无长任务；出现导入/批量时在 `composables/` 建唯一入口 |
-| 鉴权态 | token 刷新；路由守卫；401 回跳；范围判断以后端为准 | `vue/src/router/index.ts` beforeEach + `api/request.ts` 401 处理（登录功能时建） |
+| 鉴权态 | token 刷新；动态菜单由后端下发；路由守卫；401 回跳；范围判断以后端为准；撤权后清旧菜单与旧列表 | `vue/src/router/index.ts` beforeEach + `api/request.ts` 401 处理（登录功能时建） |
 | 防抖 / 节流 / 防重 | 防抖节流工具入口；提交禁用 + 幂等键；离页清定时器 | `vue/src/utils/debounce.ts` |
 | 状态 / 缓存 | 服务端为真相；字典缓存失效口径；共享状态唯一 store | 服务端为真相；不引入 Pinia（选型 B2） |
 

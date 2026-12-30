@@ -13,7 +13,7 @@
 | 4 调研 | `docs/旧低代码系统调研记录/`；生产零写入 |
 | 5 对象 | 制造业 ERP；读者=业务操作者；岗位含销售/采购/仓/质检/财务/工艺/管理员 |
 | 6 权限 | 页面 can_view/can_edit + 字段分组；员按 bill_manager/inspector 等收窄，主管全量 |
-| 7 部署 | `admin/release` 打包；目标机 deploy；config 深合并；静默切换；**容灾双轨**（生产→`*_bk` + pre-clear）；PG15+ |
+| 7 部署 | `admin/release` 打包；按 IP 选节点与节点管理；目标机 deploy；config 深合并；静默切换；上传进度；**容灾双轨**（生产→`*_bk` + pre-clear）；PG15+ |
 | 8 手术刀 | agent 分层 AGENT；复用优先；禁止平行造轮子 |
 | 9 数据 | 单据落表、nanoid24、删除作废、源头同步、公式说明书 |
 | 10 文档入口 | AGENTS 按需加载表 + docs 唯一入口 |
@@ -170,15 +170,16 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  Dev[开发机 Mac] -->|"pack.sh"| Art[tar.gz]
-  Art -->|"scp"| Target[Ubuntu]
+  Dev[开发机 Mac] -->|"选节点"| Pack[pack.sh]
+  Pack --> Art[tar.gz]
+  Art -->|"上传并显示进度"| Target[Ubuntu]
   Target --> Deploy[deploy.sh]
   Deploy --> Nginx[nginx站点]
   Deploy --> App["/opt/erp"]
   Deploy --> PG[(PG15+)]
 ```
 
-config.yaml 保留且按 example 深合并补缺键。
+config.yaml 保留且按 example 深合并补缺键。节点按 IP 选择，配置按节点绑定。
 
 ### 09 业务主链（销售履约例）
 

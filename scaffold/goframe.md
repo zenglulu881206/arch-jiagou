@@ -28,7 +28,7 @@
 | `internal/logic/common/` | 跨业务、带业务含义的公共代码（错误码、状态筛选…） | `bizerror.go` | 不放无业务色彩的工具 |
 | `internal/pkg/` | 无业务色彩的库（ID、加解密、文件…） | `README.md` | 不引用 logic/dao |
 | `internal/pkg/webhost/` | 后端进程托管前端构建产物，history 路由回 index.html，`/api` 404 不吞 | `webhost.go` | 只在 `config web.root` 非空时生效；`deploy.shape=single-binary` 时 init.py 填 `resource/public/html` |
-| `internal/middleware/` | 鉴权、数据范围、日志等中间件 | `README.md` | 鉴权必须后端强制 |
+| `internal/middleware/` | 鉴权、功能权限、数据范围、日志等中间件 | `README.md` | 鉴权必须后端强制；请求先认证再授权再进业务 |
 | `internal/cmd/cmd.go` | 路由注册：业务接口统一挂 `/api`；启动 Ensure 挂这里 | `cmd.go` | 不写业务规则正文 |
 | `api/health` + `controller/health` | 存活探针 `GET /api/health` | 同名文件 | 不碰库 |
 | `manifest/config/config.example.yaml` | 配置示例（入库）；init 复制成 `config.yaml`（gitignore） | 同名 | 部署时保留现场配置，按示例深合并补缺键 |
